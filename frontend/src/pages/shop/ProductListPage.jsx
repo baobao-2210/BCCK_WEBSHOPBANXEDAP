@@ -101,9 +101,9 @@ export default function ProductListPage() {
 
   return (
     <div className="pb-20">
-      {/* Clean Frosted Glass Header */}
-      <section className="px-4 pt-6 sm:px-8 lg:px-10">
-        <div className="glass-ice mx-auto max-w-[1280px] px-6 py-9 sm:px-10">
+      {/* Frameless Open Catalog Header */}
+      <section className="px-5 pt-4 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[1280px] py-6">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-neutral-500">
             <Link to="/" className="transition hover:text-[#111214]">
               Trang chủ
@@ -130,10 +130,10 @@ export default function ProductListPage() {
                     key={cat.id}
                     type="button"
                     onClick={() => setFilters((prev) => ({ ...prev, category: cat.slug, page: 1 }))}
-                    className={`px-4 py-2 text-xs font-medium transition ${
+                    className={`vz-btn-asym px-4 py-2 text-xs font-medium transition ${
                       active
                         ? 'bg-[#111214] text-white'
-                        : 'border border-white/90 bg-white/80 text-[#374151] hover:bg-white hover:text-[#111214]'
+                        : 'glass-panel text-[#374151] hover:bg-white hover:text-[#111214]'
                     }`}
                   >
                     {cat.name}
@@ -154,7 +154,7 @@ export default function ProductListPage() {
 
           <div className="lg:col-span-9">
             {/* Toolbar */}
-            <div className="glass-panel mb-5 flex flex-wrap items-center justify-between gap-4 px-5 py-3.5">
+            <div className="glass-panel vz-asym-sm mb-5 flex flex-wrap items-center justify-between gap-4 px-5 py-3.5">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -256,7 +256,7 @@ export default function ProductListPage() {
                 ))}
               </div>
             ) : (
-              <div className="glass-panel px-6 py-16 text-center">
+              <div className="glass-panel vz-asym px-6 py-16 text-center">
                 <p className="font-display text-base font-medium text-[#111214]">
                   Không tìm thấy sản phẩm phù hợp
                 </p>

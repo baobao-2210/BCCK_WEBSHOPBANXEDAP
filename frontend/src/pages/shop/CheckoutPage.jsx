@@ -81,7 +81,7 @@ export default function CheckoutPage() {
   if (completedOrder) {
     return (
       <div className="px-5 py-20 sm:px-8">
-        <div className="glass-panel mx-auto max-w-2xl p-8 sm:p-12">
+        <div className="glass-panel vz-asym mx-auto max-w-2xl p-8 sm:p-12">
           <div className="flex h-12 w-12 items-center justify-center bg-[#D9F95F] text-[#111214]">
             <CheckCircle2 className="h-6 w-6" />
           </div>
@@ -137,14 +137,14 @@ export default function CheckoutPage() {
 
   return (
     <div className="pb-24">
-      <section className="px-4 pt-6 sm:px-8 lg:px-10">
-        <div className="glass-ice mx-auto max-w-[1280px] px-6 py-9 sm:px-10">
+      <section className="px-5 pt-4 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[1280px] py-6">
           <nav aria-label="Tiến trình thanh toán" className="flex flex-wrap items-center gap-3 text-xs">
             <Link to="/cart" className="text-neutral-500 transition hover:text-[#111214]">
               01. Giỏ hàng
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span aria-current="step" className="bg-[#D9F95F] px-2.5 py-0.5 font-semibold text-[#111214]">
+            <span aria-current="step" className="vz-btn-asym bg-[#D9F95F] px-3 py-1 font-semibold text-[#111214]">
               02. Giao hàng &amp; Thanh toán
             </span>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
@@ -174,7 +174,7 @@ export default function CheckoutPage() {
           <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-12">
             {/* Left: Shipping & Payment Form */}
             <div className="space-y-6 lg:col-span-7">
-              <fieldset className="glass-panel p-6 sm:p-8">
+              <fieldset className="glass-panel vz-asym p-6 sm:p-8">
                 <legend className="font-display text-sm font-medium text-[#111214]">
                   Thông tin giao hàng
                 </legend>
@@ -287,7 +287,7 @@ export default function CheckoutPage() {
                 </div>
               </fieldset>
 
-              <fieldset className="glass-panel p-6 sm:p-8">
+              <fieldset className="glass-panel vz-asym-alt p-6 sm:p-8">
                 <legend className="font-display text-sm font-medium text-[#111214]">
                   Phương thức thanh toán
                 </legend>
@@ -413,7 +413,7 @@ export default function CheckoutPage() {
 
             {/* Right: Order Summary */}
             <aside className="lg:col-span-5">
-              <div className="glass-panel sticky top-24 space-y-6 p-6 sm:p-8">
+              <div className="glass-panel vz-asym sticky top-24 space-y-6 p-6 sm:p-8">
                 <h2 className="font-display text-sm font-medium text-[#111214]">
                   Đơn hàng ({items.length} mục)
                 </h2>
@@ -472,7 +472,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex w-full items-center justify-center gap-2 bg-[#111214] py-4 font-display text-xs font-medium text-white transition hover:bg-[#1f2937] disabled:opacity-60"
+                  className="vz-btn-asym flex w-full items-center justify-center gap-2 bg-[#111214] py-4 font-display text-xs font-medium text-white transition hover:opacity-90 disabled:opacity-60"
                 >
                   <Lock className="h-3.5 w-3.5 text-[#D9F95F]" />
                   {submitting

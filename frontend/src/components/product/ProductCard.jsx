@@ -26,14 +26,14 @@ export default function ProductCard({ product }) {
   }
 
   return (
-    <article className="glass-panel group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-0.5">
+    <article className="glass-panel vz-asym group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-0.5">
       <Link
         to={`/products/${product?.slug || ''}`}
-        className="relative block aspect-[4/3] w-full overflow-hidden bg-white/55 p-6"
+        className="relative block aspect-[4/3] w-full overflow-hidden bg-white/50 p-6"
       >
         {product?.badge && (
           <span
-            className={`absolute left-3.5 top-3.5 z-10 px-2.5 py-0.5 text-[11px] font-semibold ${
+            className={`vz-btn-asym absolute left-3.5 top-3.5 z-10 px-2.5 py-0.5 text-[11px] font-semibold ${
               product.badge.startsWith('-')
                 ? 'bg-[#D9F95F] text-[#111214]'
                 : 'bg-white/90 text-[#111214]'
@@ -61,7 +61,7 @@ export default function ProductCard({ product }) {
         <button
           type="button"
           onClick={handleQuickAdd}
-          className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 bg-[#111214] px-3 py-2 text-[11px] font-medium text-white opacity-95 transition hover:bg-[#1f2937] sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+          className="vz-btn-asym absolute bottom-3 right-3 z-10 flex items-center gap-1.5 bg-[#111214] px-3.5 py-2 text-[11px] font-medium text-white opacity-95 transition hover:opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
           aria-label={`Thêm nhanh ${product.name} vào giỏ`}
         >
           <Plus className="h-3.5 w-3.5 text-[#D9F95F]" />
