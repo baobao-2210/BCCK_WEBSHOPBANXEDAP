@@ -40,7 +40,7 @@ export default function LoginPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 lg:py-20">
-      <div className="glass-panel vz-asym mx-auto grid max-w-[1040px] overflow-hidden lg:grid-cols-12">
+      <div className="glass-panel mx-auto grid max-w-[1040px] overflow-hidden rounded-2xl lg:grid-cols-12">
         {/* Left Ice-Blue Frosted Glass Panel */}
         <div className="glass-ice relative hidden flex-col justify-between p-10 text-[#111214] lg:col-span-5 lg:flex">
           <div>
@@ -58,7 +58,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <div className="vz-asym-sm my-8 flex items-center justify-center bg-white/65 p-6">
+          <div className="my-8 flex items-center justify-center rounded-xl bg-white/65 p-6">
             <img
               src="/clean/homesheel-b1.png"
               alt="Homesheel Trailblazer B1"
@@ -150,7 +150,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="vz-btn-asym w-full bg-[#111214] py-3.5 font-display text-xs font-medium text-white transition hover:opacity-90"
+              className="w-full rounded-lg bg-[#111214] py-3.5 font-display text-xs font-medium text-white transition hover:opacity-90"
             >
               Đăng nhập
             </button>
@@ -159,7 +159,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={handleQuickDemo}
-            className="vz-btn-asym mt-3 flex w-full items-center justify-center gap-2 bg-[#D9F95F] py-3 text-xs font-semibold text-[#111214] transition hover:bg-[#cde954]"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#D9F95F] py-3 text-xs font-semibold text-[#111214] transition hover:bg-[#cde954]"
           >
             <Sparkles className="h-3.5 w-3.5" />
             Đăng nhập nhanh với tài khoản Demo

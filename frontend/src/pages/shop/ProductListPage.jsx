@@ -130,7 +130,7 @@ export default function ProductListPage() {
                     key={cat.id}
                     type="button"
                     onClick={() => setFilters((prev) => ({ ...prev, category: cat.slug, page: 1 }))}
-                    className={`vz-btn-asym px-4 py-2 text-xs font-medium transition ${
+                    className={`rounded-lg px-4 py-2 text-xs font-medium transition ${
                       active
                         ? 'bg-[#111214] text-white'
                         : 'glass-panel text-[#374151] hover:bg-white hover:text-[#111214]'
@@ -154,7 +154,7 @@ export default function ProductListPage() {
 
           <div className="lg:col-span-9">
             {/* Toolbar */}
-            <div className="glass-panel vz-asym-sm mb-5 flex flex-wrap items-center justify-between gap-4 px-5 py-3.5">
+            <div className="glass-panel mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-3.5">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -256,7 +256,7 @@ export default function ProductListPage() {
                 ))}
               </div>
             ) : (
-              <div className="glass-panel vz-asym px-6 py-16 text-center">
+              <div className="glass-panel rounded-2xl px-6 py-16 text-center">
                 <p className="font-display text-base font-medium text-[#111214]">
                   Không tìm thấy sản phẩm phù hợp
                 </p>

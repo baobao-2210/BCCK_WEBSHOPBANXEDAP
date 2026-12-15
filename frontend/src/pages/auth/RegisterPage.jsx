@@ -36,7 +36,7 @@ export default function RegisterPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 lg:py-20">
-      <div className="glass-panel vz-asym-alt mx-auto grid max-w-[1040px] overflow-hidden lg:grid-cols-12">
+      <div className="glass-panel mx-auto grid max-w-[1040px] overflow-hidden rounded-2xl lg:grid-cols-12">
         {/* Left Mint-Sage Frosted Glass Panel */}
         <div className="glass-sage relative hidden flex-col justify-between p-10 text-[#111214] lg:col-span-5 lg:flex">
           <div>
@@ -55,7 +55,7 @@ export default function RegisterPage() {
             </ul>
           </div>
 
-          <div className="vz-asym-sm my-8 flex items-center justify-center bg-white/65 p-6">
+          <div className="my-8 flex items-center justify-center rounded-xl bg-white/65 p-6">
             <img
               src="/clean/fascino-328-black.png"
               alt="Fascino 328 All-Terrain Pro"
@@ -183,7 +183,7 @@ export default function RegisterPage() {
 
             <button
               type="submit"
-              className="vz-btn-asym w-full bg-[#111214] py-3.5 font-display text-xs font-medium text-white transition hover:opacity-90"
+              className="w-full rounded-lg bg-[#111214] py-3.5 font-display text-xs font-medium text-white transition hover:opacity-90"
             >
               Tạo tài khoản
             </button>

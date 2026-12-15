@@ -20,7 +20,7 @@ export default function VariantSelector({ variants = [], selectedId, onSelect })
               disabled={outOfStock}
               onClick={() => onSelect?.(variant)}
               aria-pressed={isSelected}
-              className={`vz-btn-asym flex items-start justify-between gap-3 px-4 py-3 text-left transition ${
+              className={`flex items-start justify-between gap-3 rounded-xl px-4 py-3 text-left transition ${
                 isSelected
                   ? 'bg-[#CFE4D5]/75 text-[#111214] ring-1 ring-[#111214]'
                   : 'bg-white/80 text-[#374151] hover:bg-white'

@@ -18,7 +18,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="rounded-tl-[44px] bg-[#111214] text-neutral-300">
+    <footer className="bg-[#111214] text-neutral-300">
       <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div>
@@ -86,7 +86,7 @@ export default function Footer() {
                   key={label}
                   href="/#moments"
                   aria-label={label}
-                  className="vz-btn-asym flex h-8 w-8 items-center justify-center bg-white/10 text-neutral-200 transition hover:bg-[#D9F95F] hover:text-[#111214]"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-neutral-200 transition hover:bg-[#D9F95F] hover:text-[#111214]"
                 >
                   <Icon className="h-3.5 w-3.5" />
                 </a>
@@ -134,11 +134,11 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email của bạn"
-                className="vz-btn-asym w-full bg-white/10 px-4 py-2.5 text-xs text-white placeholder:text-neutral-400 focus:bg-white/15 focus:outline-none"
+                className="w-full rounded-lg bg-white/10 px-4 py-2.5 text-xs text-white placeholder:text-neutral-400 focus:bg-white/15 focus:outline-none"
               />
               <button
                 type="submit"
-                className="vz-btn-asym w-full bg-[#D9F95F] py-2.5 font-display text-xs font-semibold text-[#111214] transition hover:bg-white"
+                className="w-full rounded-lg bg-[#D9F95F] py-2.5 font-display text-xs font-semibold text-[#111214] transition hover:bg-white"
               >
                 Đăng ký
               </button>

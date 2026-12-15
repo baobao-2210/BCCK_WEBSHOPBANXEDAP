@@ -18,7 +18,7 @@ export default function Toast() {
     <div
       role="status"
       aria-live="polite"
-      className="glass-dark vz-btn-asym fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 px-5 py-3 text-sm text-white"
+      className="glass-dark fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl px-5 py-3 text-sm text-white"
     >
       {toast.type === 'info' ? (
         <Info className="h-4 w-4 shrink-0 text-[#D9F95F]" />

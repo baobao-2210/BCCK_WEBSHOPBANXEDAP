@@ -31,11 +31,10 @@ export default function Header() {
   const isCatActive = (cat) => location.pathname === '/products' && currentCat === cat
   const isAllCatalogActive = location.pathname === '/products' && !currentCat
 
-  // Completely borderless floating nav items blended straight onto the canvas!
   const navClass = (active) =>
-    `whitespace-nowrap px-3.5 py-2 text-xs font-medium transition-all ${
+    `whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
       active
-        ? 'vz-btn-asym bg-[#111214] text-white'
+        ? 'bg-[#111214] text-white'
         : 'text-[#374151] hover:text-[#111214]'
     }`
 
@@ -48,8 +47,8 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
-        scrolled ? 'bg-[#F3F5F9]/75 backdrop-blur-xl' : 'bg-transparent'
+      className={`sticky top-0 z-40 transition-colors duration-200 ${
+        scrolled ? 'bg-[#F3F5F9]/88 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
       <div className="mx-auto flex h-[78px] max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
@@ -99,7 +98,7 @@ export default function Header() {
           <button
             type="button"
             onClick={toggleEditor}
-            className="vz-btn-asym hidden items-center gap-1.5 whitespace-nowrap bg-white/55 px-3.5 py-2 text-xs font-medium text-[#111214] backdrop-blur-md transition hover:bg-[#D9F95F] sm:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-lg bg-white/65 px-3.5 py-2 text-xs font-medium text-[#111214] transition-colors hover:bg-[#D9F95F] sm:inline-flex"
             title="Chỉnh sửa nhanh nội dung Mock UI"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -150,7 +149,7 @@ export default function Header() {
 
           <Link
             to="/cart"
-            className="vz-btn-asym relative flex h-9 w-9 items-center justify-center bg-[#111214] text-white transition hover:opacity-85"
+            className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-[#111214] text-white transition hover:opacity-85"
             aria-label={`Giỏ hàng (${totalQuantity} sản phẩm)`}
           >
             <ShoppingBag className="h-[17px] w-[17px] stroke-[1.75]" />
@@ -176,7 +175,7 @@ export default function Header() {
       {/* Floating Glass Search Bar */}
       {searchOpen && (
         <div className="px-5 pb-4 sm:px-8 lg:px-10">
-          <search className="glass-panel vz-asym-sm mx-auto max-w-[1280px] px-4 py-2.5">
+          <search className="glass-panel mx-auto max-w-[1280px] rounded-xl px-4 py-2.5">
             <form onSubmit={handleSearchSubmit} className="flex items-center gap-2.5">
               <label htmlFor="header-search" className="visually-hidden">
                 Tìm kiếm xe đạp và phụ kiện
@@ -196,7 +195,7 @@ export default function Header() {
               />
               <button
                 type="submit"
-                className="vz-btn-asym bg-[#111214] px-5 py-2 text-xs font-medium text-white transition hover:opacity-85"
+                className="rounded-lg bg-[#111214] px-5 py-2 text-xs font-medium text-white transition hover:opacity-85"
               >
                 Tìm
               </button>
@@ -216,7 +215,7 @@ export default function Header() {
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
         <div className="px-5 pb-4 lg:hidden">
-          <nav className="glass-panel vz-asym flex flex-col gap-2 p-5">
+          <nav className="glass-panel flex flex-col gap-2 rounded-2xl p-5">
             {[
               { to: '/', label: 'Trang chủ' },
               { to: '/products?category=bikes', label: 'Xe đạp' },
@@ -237,14 +236,14 @@ export default function Header() {
               <Link
                 to="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="vz-btn-asym flex-1 bg-white/80 py-2.5 text-center text-xs font-medium text-[#111214]"
+                className="flex-1 rounded-lg bg-white/80 py-2.5 text-center text-xs font-medium text-[#111214]"
               >
                 Đăng nhập
               </Link>
               <Link
                 to="/register"
                 onClick={() => setMobileMenuOpen(false)}
-                className="vz-btn-asym flex-1 bg-[#111214] py-2.5 text-center text-xs font-medium text-white"
+                className="flex-1 rounded-lg bg-[#111214] py-2.5 text-center text-xs font-medium text-white"
               >
                 Đăng ký
               </Link>
@@ -255,7 +254,7 @@ export default function Header() {
                 setMobileMenuOpen(false)
                 toggleEditor()
               }}
-              className="vz-btn-asym mt-1 flex items-center justify-center gap-2 bg-[#CFE4D5] py-2.5 text-xs font-medium text-[#111214]"
+              className="mt-1 flex items-center justify-center gap-2 rounded-lg bg-[#CFE4D5] py-2.5 text-xs font-medium text-[#111214]"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Mở trình chỉnh sửa UI Mock

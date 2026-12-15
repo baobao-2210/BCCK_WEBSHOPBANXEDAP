@@ -106,12 +106,12 @@ export default function ProductDetailPage() {
       </div>
 
       <section className="mx-auto max-w-[1280px] px-4 pt-5 sm:px-8 lg:px-10">
-        <div className="glass-panel vz-asym grid gap-10 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+        <div className="glass-panel grid gap-10 rounded-2xl p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
           {/* Left: Frosted Ice Glass Gallery */}
           <div className="lg:col-span-7">
-            <div className="glass-ice vz-asym-alt relative flex aspect-[4/3] items-center justify-center overflow-hidden p-8 sm:p-12">
+            <div className="glass-ice relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl p-8 sm:p-12">
               {product.badge && (
-                <span className="vz-btn-asym absolute left-5 top-5 z-10 bg-[#D9F95F] px-3 py-1 text-xs font-semibold text-[#111214]">
+                <span className="absolute left-5 top-5 z-10 rounded-md bg-[#D9F95F] px-3 py-1 text-xs font-semibold text-[#111214]">
                   {product.badge}
                 </span>
               )}
@@ -137,7 +137,7 @@ export default function ProductDetailPage() {
                     key={img.id}
                     type="button"
                     onClick={() => setActiveImageIdx(idx)}
-                    className={`vz-btn-asym aspect-[4/3] bg-white/75 p-3 transition ${
+                    className={`aspect-[4/3] rounded-xl bg-white/75 p-3 transition ${
                       idx === activeImageIdx
                         ? 'ring-1 ring-[#111214]'
                         : 'opacity-70 hover:opacity-100'
@@ -221,7 +221,7 @@ export default function ProductDetailPage() {
             {/* Quantity + CTAs */}
             <div className="mt-7 space-y-2.5">
               <div className="flex items-center gap-3">
-                <div className="vz-btn-asym flex h-12 items-center bg-white">
+                <div className="flex h-12 items-center rounded-lg bg-white">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -248,7 +248,7 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="vz-btn-asym flex h-12 flex-1 items-center justify-center gap-2 bg-[#111214] px-6 font-display text-xs font-medium text-white transition hover:opacity-90"
+                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#111214] px-6 font-display text-xs font-medium text-white transition hover:opacity-90"
                 >
                   <ShoppingBag className="h-4 w-4 text-[#D9F95F]" />
                   Thêm vào giỏ hàng
@@ -258,7 +258,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="vz-btn-asym flex h-12 w-full items-center justify-center bg-[#D9F95F] font-display text-xs font-semibold text-[#111214] transition hover:bg-[#cde954]"
+                className="flex h-12 w-full items-center justify-center rounded-lg bg-[#D9F95F] font-display text-xs font-semibold text-[#111214] transition hover:bg-[#cde954]"
               >
                 Mua ngay · Thanh toán
               </button>
@@ -283,7 +283,7 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Details / Specs / Reviews Glass Card */}
-        <div className="glass-panel vz-asym-alt mt-6 p-6 sm:p-8 lg:p-10">
+        <div className="glass-panel mt-6 rounded-2xl p-6 sm:p-8 lg:p-10">
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'description', label: 'Mô tả chi tiết' },
@@ -294,7 +294,7 @@ export default function ProductDetailPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`vz-btn-asym px-4 py-2.5 text-xs font-medium transition ${
+                className={`rounded-lg px-4 py-2.5 text-xs font-medium transition ${
                   activeTab === tab.id
                     ? 'bg-[#111214] text-white'
                     : 'bg-white/70 text-neutral-500 hover:bg-white hover:text-[#111214]'
@@ -316,7 +316,7 @@ export default function ProductDetailPage() {
                     đầu tiên.
                   </p>
                 </div>
-                <div className="glass-sage vz-asym p-6 lg:col-span-5">
+                <div className="glass-sage rounded-2xl p-6 lg:col-span-5">
                   <h3 className="font-display text-sm font-medium text-[#111214]">Điểm nổi bật</h3>
                   <ul className="mt-4 space-y-2.5 text-xs text-[#111214]">
                     {[
@@ -390,7 +390,7 @@ export default function ProductDetailPage() {
 
                 <form
                   onSubmit={handleReviewSubmit}
-                  className="glass-ice vz-asym space-y-4 p-6 lg:col-span-5"
+                  className="glass-ice space-y-4 rounded-2xl p-6 lg:col-span-5"
                 >
                   <h3 className="font-display text-sm font-medium text-[#111214]">
                     Viết đánh giá của bạn

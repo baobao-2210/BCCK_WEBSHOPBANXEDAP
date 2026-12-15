@@ -19,7 +19,7 @@ export default function ProductFilter({ filters = {}, onChange, onReset }) {
   }
 
   return (
-    <aside className="glass-panel vz-asym space-y-6 p-6">
+    <aside className="glass-panel space-y-6 rounded-2xl p-6">
       <div className="flex items-center justify-between">
         <h2 className="font-display text-sm font-medium text-[#111214]">Bộ lọc</h2>
         <button
@@ -48,7 +48,7 @@ export default function ProductFilter({ filters = {}, onChange, onReset }) {
             value={filters.search || ''}
             onChange={(e) => onChange?.({ ...filters, search: e.target.value, page: 1 })}
             placeholder="Tên xe, phụ kiện..."
-            className="vz-btn-asym w-full bg-white/85 py-2.5 pl-9 pr-3 text-xs text-[#111214] placeholder:text-neutral-400 focus:bg-white focus:outline-none"
+            className="w-full rounded-lg bg-white/90 py-2.5 pl-9 pr-3 text-xs text-[#111214] placeholder:text-neutral-400 focus:bg-white focus:outline-none"
           />
         </div>
       </search>
@@ -64,7 +64,7 @@ export default function ProductFilter({ filters = {}, onChange, onReset }) {
                 key={cat.id}
                 type="button"
                 onClick={() => onChange?.({ ...filters, category: cat.slug, page: 1 })}
-                className={`vz-btn-asym flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium transition ${
+                className={`flex w-full items-center justify-between rounded-lg px-3.5 py-2 text-left text-xs font-medium transition ${
                   active
                     ? 'bg-[#111214] text-white'
                     : 'bg-white/60 text-[#374151] hover:bg-white hover:text-[#111214]'
@@ -130,7 +130,7 @@ export default function ProductFilter({ filters = {}, onChange, onReset }) {
 
       {/* Discounted toggle */}
       <div className="border-t border-black/[0.05] pt-5">
-        <label className="vz-btn-asym flex cursor-pointer items-center gap-2.5 bg-[#CFE4D5]/75 px-3.5 py-2.5 text-xs font-medium text-[#111214]">
+        <label className="flex cursor-pointer items-center gap-2.5 rounded-lg bg-[#CFE4D5]/75 px-3.5 py-2.5 text-xs font-medium text-[#111214]">
           <input
             type="checkbox"
             checked={Boolean(filters.onSaleOnly)}

@@ -69,7 +69,7 @@ export default function CartPage() {
               Giỏ hàng của bạn{' '}
               <span className="font-normal text-neutral-400">({totalQuantity})</span>
             </h1>
-            <span className="vz-btn-asym bg-[#D9F95F] px-3.5 py-1 text-xs font-semibold text-[#111214]">
+            <span className="rounded-md bg-[#D9F95F] px-3.5 py-1 text-xs font-semibold text-[#111214]">
               Bước 01 / 03
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function CartPage() {
 
       <div className="mx-auto max-w-[1280px] px-4 pt-6 sm:px-8 lg:px-10">
         {items.length === 0 ? (
-          <div className="glass-panel vz-asym px-6 py-20 text-center">
+          <div className="glass-panel rounded-2xl px-6 py-20 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center bg-[#111214] text-[#D9F95F]">
               <ShoppingBag className="h-5 w-5" />
             </div>
@@ -113,7 +113,7 @@ export default function CartPage() {
             {/* Left: Cart Items */}
             <div className="space-y-4 lg:col-span-8">
               {/* Mint-Sage Frosted Glass Shipping Bar */}
-              <div className="glass-sage vz-asym-sm p-5">
+              <div className="glass-sage rounded-2xl p-5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2 font-medium text-[#111214]">
                     <Truck className="h-4 w-4 text-[#111214]" />
@@ -139,7 +139,7 @@ export default function CartPage() {
               </div>
 
               {/* Items List */}
-              <div className="glass-panel vz-asym divide-y divide-black/[0.05] overflow-hidden">
+              <div className="glass-panel divide-y divide-black/[0.05] overflow-hidden rounded-2xl">
                 {items.map((item) => (
                   <div
                     key={item.id}
@@ -242,7 +242,7 @@ export default function CartPage() {
 
             {/* Right: Order Summary */}
             <aside className="lg:col-span-4">
-              <div className="glass-panel vz-asym-alt sticky top-24 space-y-6 p-6">
+              <div className="glass-panel sticky top-24 space-y-6 rounded-2xl p-6">
                 <h2 className="font-display text-sm font-medium text-[#111214]">
                   Tóm tắt đơn hàng
                 </h2>
@@ -325,7 +325,7 @@ export default function CartPage() {
 
                 <Link
                   to="/checkout"
-                  className="vz-btn-asym flex w-full items-center justify-center gap-2 bg-[#111214] py-4 text-center font-display text-xs font-medium text-white transition hover:opacity-90"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#111214] py-4 text-center font-display text-xs font-medium text-white transition hover:opacity-90"
                 >
                   <span>Tiến hành thanh toán</span>
                   <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />
