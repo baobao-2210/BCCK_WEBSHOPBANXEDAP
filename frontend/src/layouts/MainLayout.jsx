@@ -29,7 +29,7 @@ export default function MainLayout() {
   }, [brandName])
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#111214]">
+    <div className="glass-canvas flex min-h-screen flex-col text-[#111214]">
       <Header />
       <main className="w-full flex-1">
         <Outlet />
