@@ -25,7 +25,7 @@ export default function Header() {
   const isAllCatalogActive = location.pathname === '/products' && !currentCat
 
   const navClass = (active) =>
-    `px-4 py-2 text-xs font-medium transition-all ${
+    `whitespace-nowrap px-3.5 py-2 text-xs font-medium transition-all ${
       active
         ? 'bg-[#111214] text-white'
         : 'bg-white/60 text-[#374151] hover:bg-white hover:text-[#111214]'
@@ -58,7 +58,7 @@ export default function Header() {
         </Link>
 
         {/* Center: Clean Minimal Squared Glass Nav Tabs (zero underlines, zero clutter) */}
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1.5 md:flex">
+        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1.5 lg:flex">
           <NavLink to="/" end className={({ isActive }) => navClass(isActive)}>
             Trang chủ
           </NavLink>
@@ -76,18 +76,18 @@ export default function Header() {
           </Link>
           <a
             href="/#about-us"
-            className="bg-white/60 px-4 py-2 text-xs font-medium text-[#374151] transition hover:bg-white hover:text-[#111214]"
+            className="whitespace-nowrap bg-white/60 px-3.5 py-2 text-xs font-medium text-[#374151] transition hover:bg-white hover:text-[#111214]"
           >
             Liên hệ
           </a>
         </nav>
 
         {/* Right: Clean Glass Action Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={toggleEditor}
-            className="hidden items-center gap-1.5 border border-white/90 bg-white/75 px-3.5 py-2 text-xs font-medium text-[#111214] backdrop-blur-md transition hover:bg-[#D9F95F] sm:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap border border-white/90 bg-white/75 px-3.5 py-2 text-xs font-medium text-[#111214] backdrop-blur-md transition hover:bg-[#D9F95F] sm:inline-flex"
             title="Chỉnh sửa nhanh nội dung Mock UI"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -152,7 +152,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center border border-white/90 bg-white/75 text-[#111214] md:hidden"
+            className="flex h-9 w-9 items-center justify-center border border-white/90 bg-white/75 text-[#111214] lg:hidden"
             aria-label="Mở menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -205,7 +205,7 @@ export default function Header() {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="border-t border-white/80 bg-white/90 px-5 py-5 backdrop-blur-xl md:hidden">
+        <div className="border-t border-white/80 bg-white/90 px-5 py-5 backdrop-blur-xl lg:hidden">
           <nav className="flex flex-col gap-2">
             {[
               { to: '/', label: 'Trang chủ' },
