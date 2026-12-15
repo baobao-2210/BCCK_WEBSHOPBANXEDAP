@@ -21,7 +21,7 @@ export default function LoginPage() {
     if (!email.trim() || !password) return
     const user = mockLogin({ email: email.trim() })
     showToast(`Chào mừng trở lại, ${user.name}!`)
-    navigate('/')
+    navigate(user.role === 'admin' ? '/admin' : '/')
   }
 
   const handleQuickDemo = () => {
