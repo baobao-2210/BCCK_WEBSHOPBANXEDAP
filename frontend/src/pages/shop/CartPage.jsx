@@ -113,7 +113,7 @@ export default function CartPage() {
             {/* Left: Cart Items */}
             <div className="space-y-4 lg:col-span-8">
               {/* Mint-Sage Frosted Glass Shipping Bar */}
-              <div className="glass-sage rounded-2xl p-5">
+              <div className="glass-sage vz-card-asym-alt p-5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2 font-medium text-[#111214]">
                     <Truck className="h-4 w-4 text-[#111214]" />
@@ -139,7 +139,7 @@ export default function CartPage() {
               </div>
 
               {/* Items List */}
-              <div className="glass-panel divide-y divide-black/[0.05] overflow-hidden rounded-2xl">
+              <div className="glass-panel vz-card-asym divide-y divide-black/[0.05] overflow-hidden">
                 {items.map((item) => (
                   <div
                     key={item.id}
@@ -242,7 +242,7 @@ export default function CartPage() {
 
             {/* Right: Order Summary */}
             <aside className="lg:col-span-4">
-              <div className="glass-panel sticky top-24 space-y-6 rounded-2xl p-6">
+              <div className="glass-panel vz-card-asym-alt sticky top-24 space-y-6 p-6">
                 <h2 className="font-display text-sm font-medium text-[#111214]">
                   Tóm tắt đơn hàng
                 </h2>
@@ -325,7 +325,7 @@ export default function CartPage() {
 
                 <Link
                   to="/checkout"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#111214] py-4 text-center font-display text-xs font-medium text-white transition hover:opacity-90"
+                  className="vz-cta-asym vz-btn-lime-shadow flex w-full items-center justify-center gap-2 bg-[#111214] py-4 text-center font-display text-xs font-medium text-white"
                 >
                   <span>Tiến hành thanh toán</span>
                   <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />

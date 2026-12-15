@@ -19,7 +19,7 @@ export default function ProductFilter({ filters = {}, onChange, onReset }) {
   }
 
   return (
-    <aside className="glass-panel space-y-6 rounded-2xl p-6">
+    <aside className="glass-panel vz-card-asym space-y-6 p-6">
       <div className="flex items-center justify-between">
         <h2 className="font-display text-sm font-medium text-[#111214]">Bộ lọc</h2>
         <button

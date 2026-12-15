@@ -121,18 +121,18 @@ export default function HomePage() {
                 {currentSlide.description}
               </p>
 
-              {/* Clean Disciplined Action Buttons */}
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              {/* Primary CTA with crisp lime offset shadow + secondary frosted CTA */}
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Link
                   to={`/products/${currentSlide.productSlug}`}
-                  className="inline-flex items-center gap-3 rounded-lg bg-[#111214] px-6 py-3.5 text-xs font-medium text-white shadow-[0_8px_20px_rgba(17,18,20,0.14)] transition hover:opacity-90"
+                  className="vz-cta-asym vz-btn-lime-shadow inline-flex items-center gap-3 bg-[#111214] px-6 py-3.5 text-xs font-medium text-white"
                 >
                   <span>{currentSlide.ctaText}</span>
                   <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />
                 </Link>
                 <Link
                   to="/products"
-                  className="glass-panel inline-flex items-center gap-1.5 rounded-lg px-5 py-3.5 text-xs font-medium text-[#111214] transition hover:bg-white"
+                  className="glass-panel vz-cta-asym vz-depth inline-flex items-center gap-1.5 px-5 py-3.5 text-xs font-medium text-[#111214]"
                 >
                   <span>{currentSlide.secondaryText}</span>
                   <ChevronRight className="h-3.5 w-3.5 text-neutral-500" />
@@ -151,7 +151,7 @@ export default function HomePage() {
               </span>
 
               {/* Floating Top-Right Glass Highlight Chip */}
-              <div className="glass-chip absolute right-0 top-2 z-20 hidden items-center gap-2.5 rounded-xl px-3.5 py-2.5 sm:flex">
+              <div className="glass-chip vz-cta-asym absolute right-0 top-2 z-20 hidden items-center gap-2.5 px-4 py-2.5 sm:flex">
                 <span className="rounded-md bg-[#D9F95F] px-2 py-0.5 text-[11px] font-semibold text-[#111214]">
                   {slideMeta.tag}
                 </span>
@@ -177,7 +177,7 @@ export default function HomePage() {
               </div>
 
               {/* Floating Bottom-Right Live Spec Glass Bar */}
-              <div className="glass-chip relative z-20 mt-2 grid w-full max-w-md grid-cols-3 divide-x divide-black/[0.06] rounded-xl px-2 py-3 sm:self-end">
+              <div className="glass-chip vz-cta-asym relative z-20 mt-2 grid w-full max-w-md grid-cols-3 divide-x divide-black/[0.07] px-2 py-3 sm:self-end">
                 {slideMeta.specs.map((spec) => (
                   <div key={spec.label} className="px-3 text-center sm:text-left">
                     <p className="text-[10px] text-neutral-500">{spec.label}</p>
@@ -201,10 +201,12 @@ export default function HomePage() {
                   key={slide.id}
                   type="button"
                   onClick={() => setSlideIdx(idx)}
-                  className={`group flex items-center gap-4 rounded-xl p-3 text-left transition-all ${
+                  className={`group flex items-center gap-4 p-3.5 text-left transition-all ${
+                    idx % 2 === 0 ? 'vz-cta-asym' : 'rounded-xl'
+                  } ${
                     active
-                      ? 'glass-panel ring-1 ring-[#111214]/15'
-                      : 'bg-white/40 hover:bg-white/75'
+                      ? 'glass-panel ring-1 ring-[#111214]/20'
+                      : 'border border-white/70 bg-white/50 hover:bg-white/85'
                   }`}
                 >
                   <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-white/80 p-1.5">
@@ -276,10 +278,10 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-2">
-            {/* Tall Left — Signature Focal Card (the ONLY asymmetric card in the grid) */}
+            {/* Tall Left — Asymmetric Ice Glass */}
             <Link
               to={fc.tall.link}
-              className="glass-ice vz-focal-asym group relative flex min-h-[380px] flex-col justify-between overflow-hidden p-7 transition-transform duration-200 hover:-translate-y-0.5 md:row-span-2"
+              className="glass-ice vz-card-asym vz-depth group relative flex min-h-[380px] flex-col justify-between overflow-hidden p-7 md:row-span-2"
             >
               <div className="flex items-start justify-between">
                 <div>
@@ -311,10 +313,10 @@ export default function HomePage() {
               </div>
             </Link>
 
-            {/* Middle Top — Mint-Sage Glass */}
+            {/* Middle Top — Counter-Asymmetric Mint-Sage Glass */}
             <Link
               to={fc.topMid.link}
-              className="glass-sage group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5"
+              className="glass-sage vz-card-asym-alt vz-depth group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6"
             >
               <div className="flex h-full flex-col justify-between">
                 <div>
@@ -338,10 +340,10 @@ export default function HomePage() {
               />
             </Link>
 
-            {/* Right Top — Frosted White Glass */}
+            {/* Right Top — Asymmetric White Glass */}
             <Link
               to={fc.topRight.link}
-              className="glass-panel group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5"
+              className="glass-panel vz-card-asym vz-depth group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6"
             >
               <div className="flex h-full flex-col justify-between">
                 <div>
@@ -363,10 +365,10 @@ export default function HomePage() {
               />
             </Link>
 
-            {/* Middle Bottom — Frosted White Glass */}
+            {/* Middle Bottom — Counter-Asymmetric White Glass */}
             <Link
               to={fc.bottomMid.link}
-              className="glass-panel group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5"
+              className="glass-panel vz-card-asym-alt vz-depth group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6"
             >
               <div className="flex h-full flex-col justify-between">
                 <div>
@@ -390,10 +392,10 @@ export default function HomePage() {
               />
             </Link>
 
-            {/* Right Bottom — Translucent Aqua Glass */}
+            {/* Right Bottom — Asymmetric Aqua Glass */}
             <Link
               to={fc.bottomRight.link}
-              className="glass-aqua group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5"
+              className="glass-aqua vz-card-asym vz-depth group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6"
             >
               <div className="flex h-full flex-col justify-between">
                 <div>
@@ -420,7 +422,7 @@ export default function HomePage() {
 
           <Link
             to="/products"
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#111214] py-4 font-display text-xs font-medium uppercase tracking-[0.18em] text-white transition hover:opacity-90"
+            className="vz-cta-asym vz-btn-depth mt-6 flex w-full items-center justify-center gap-2 bg-[#111214] py-4 font-display text-xs font-medium uppercase tracking-[0.18em] text-white"
           >
             <span>{siteConfig.featuredCta}</span>
             <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />
@@ -437,7 +439,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Left Large Story Card */}
-            <div className="group relative flex min-h-[350px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#111214] px-8 py-14 text-center text-white lg:col-span-7">
+            <div className="vz-card-asym glass-dark group relative flex min-h-[350px] flex-col items-center justify-center overflow-hidden px-8 py-14 text-center text-white lg:col-span-7">
               <img
                 src="/editorial/moment-trail.jpg"
                 alt="Hành trình Velozone Cycling"
@@ -463,7 +465,7 @@ export default function HomePage() {
 
             {/* Right Stacked Glass Cards */}
             <div className="grid gap-5 lg:col-span-5">
-              <div className="glass-sage flex min-h-[168px] flex-col items-center justify-center rounded-2xl px-6 py-8 text-center text-[#111214]">
+              <div className="glass-sage vz-card-asym-alt flex min-h-[168px] flex-col items-center justify-center px-6 py-8 text-center text-[#111214]">
                 <div className="w-full max-w-sm">
                   <h3 className="font-display text-base font-medium">
                     {siteConfig.newsletterTitle}
@@ -497,7 +499,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="glass-ice flex min-h-[168px] flex-col items-center justify-center rounded-2xl px-6 py-8 text-center text-[#111214]">
+              <div className="glass-ice vz-card-asym flex min-h-[168px] flex-col items-center justify-center px-6 py-8 text-center text-[#111214]">
                 <h3 className="font-display text-base font-medium">{siteConfig.communityTitle}</h3>
                 <p className="mt-1 text-xs text-neutral-500">
                   Kết nối cùng cộng đồng đạp xe Velozone mỗi tuần
@@ -532,12 +534,14 @@ export default function HomePage() {
           </h2>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {siteConfig.moments.map((item) => {
+            {siteConfig.moments.map((item, idx) => {
               const liked = Boolean(likedIds[item.id])
               return (
                 <article
                   key={item.id}
-                  className="glass-panel overflow-hidden rounded-2xl transition-transform duration-200 hover:-translate-y-0.5"
+                  className={`glass-panel vz-depth overflow-hidden ${
+                    idx % 2 === 0 ? 'vz-card-asym' : 'vz-card-asym-alt'
+                  }`}
                 >
                   <div className="flex items-center justify-between px-4 py-3">
                     <div className="flex items-center gap-2">

@@ -36,7 +36,7 @@ export default function RegisterPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 lg:py-20">
-      <div className="glass-panel mx-auto grid max-w-[1040px] overflow-hidden rounded-2xl lg:grid-cols-12">
+      <div className="glass-panel vz-card-asym-alt mx-auto grid max-w-[1040px] overflow-hidden lg:grid-cols-12">
         {/* Left Mint-Sage Frosted Glass Panel */}
         <div className="glass-sage relative hidden flex-col justify-between p-10 text-[#111214] lg:col-span-5 lg:flex">
           <div>
@@ -183,7 +183,7 @@ export default function RegisterPage() {
 
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#111214] py-3.5 font-display text-xs font-medium text-white transition hover:opacity-90"
+              className="vz-cta-asym vz-btn-lime-shadow w-full bg-[#111214] py-3.5 font-display text-xs font-medium text-white"
             >
               Tạo tài khoản
             </button>

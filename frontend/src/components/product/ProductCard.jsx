@@ -26,7 +26,7 @@ export default function ProductCard({ product }) {
   }
 
   return (
-    <article className="glass-panel group flex flex-col overflow-hidden rounded-2xl transition-transform duration-200 hover:-translate-y-0.5">
+    <article className="glass-panel vz-card-asym vz-depth group flex flex-col overflow-hidden">
       <Link
         to={`/products/${product?.slug || ''}`}
         className="relative block aspect-[4/3] w-full overflow-hidden bg-white/50 p-6"

@@ -106,10 +106,10 @@ export default function ProductDetailPage() {
       </div>
 
       <section className="mx-auto max-w-[1280px] px-4 pt-5 sm:px-8 lg:px-10">
-        <div className="glass-panel grid gap-10 rounded-2xl p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+        <div className="glass-panel vz-card-asym grid gap-10 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
           {/* Left: Frosted Ice Glass Gallery */}
           <div className="lg:col-span-7">
-            <div className="glass-ice relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl p-8 sm:p-12">
+            <div className="glass-ice vz-card-asym-alt relative flex aspect-[4/3] items-center justify-center overflow-hidden p-8 sm:p-12">
               {product.badge && (
                 <span className="absolute left-5 top-5 z-10 rounded-md bg-[#D9F95F] px-3 py-1 text-xs font-semibold text-[#111214]">
                   {product.badge}
@@ -248,7 +248,7 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#111214] px-6 font-display text-xs font-medium text-white transition hover:opacity-90"
+                  className="vz-cta-asym vz-btn-lime-shadow flex h-12 flex-1 items-center justify-center gap-2 bg-[#111214] px-6 font-display text-xs font-medium text-white"
                 >
                   <ShoppingBag className="h-4 w-4 text-[#D9F95F]" />
                   Thêm vào giỏ hàng
@@ -283,7 +283,7 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Details / Specs / Reviews Glass Card */}
-        <div className="glass-panel mt-6 rounded-2xl p-6 sm:p-8 lg:p-10">
+        <div className="glass-panel vz-card-asym-alt mt-6 p-6 sm:p-8 lg:p-10">
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'description', label: 'Mô tả chi tiết' },
@@ -316,7 +316,7 @@ export default function ProductDetailPage() {
                     đầu tiên.
                   </p>
                 </div>
-                <div className="glass-sage rounded-2xl p-6 lg:col-span-5">
+                <div className="glass-sage vz-card-asym p-6 lg:col-span-5">
                   <h3 className="font-display text-sm font-medium text-[#111214]">Điểm nổi bật</h3>
                   <ul className="mt-4 space-y-2.5 text-xs text-[#111214]">
                     {[
@@ -390,7 +390,7 @@ export default function ProductDetailPage() {
 
                 <form
                   onSubmit={handleReviewSubmit}
-                  className="glass-ice space-y-4 rounded-2xl p-6 lg:col-span-5"
+                  className="glass-ice vz-card-asym space-y-4 p-6 lg:col-span-5"
                 >
                   <h3 className="font-display text-sm font-medium text-[#111214]">
                     Viết đánh giá của bạn

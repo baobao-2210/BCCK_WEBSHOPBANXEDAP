@@ -52,97 +52,148 @@
   white-space: nowrap;
 }
 
-/*
- * GPU-friendly luminous ambient canvas (NO background-attachment: fixed!)
- * Zero scroll-repaint overhead — stays silky 60-120fps on all devices.
- */
+/* GPU-friendly luminous ambient canvas (NO background-attachment: fixed -> 120fps scroll) */
 .glass-canvas {
-  background-color: #f3f5f9;
+  background-color: #f2f4f8;
   background-image:
-    radial-gradient(ellipse 60% 42% at 8% 6%, rgba(208, 224, 250, 0.88) 0%, transparent 70%),
-    radial-gradient(ellipse 52% 38% at 92% 8%, rgba(190, 232, 210, 0.78) 0%, transparent 68%),
-    radial-gradient(ellipse 46% 32% at 58% 24%, rgba(114, 214, 210, 0.2) 0%, transparent 65%);
+    radial-gradient(ellipse 60% 42% at 8% 6%, rgba(206, 223, 250, 0.9) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 38% at 92% 8%, rgba(188, 232, 209, 0.8) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 32% at 58% 24%, rgba(114, 214, 210, 0.22) 0%, transparent 65%);
 }
 
-/* Reserved ONLY for occasional signature focal cards (never overused on small buttons) */
-.vz-focal-asym {
-  border-radius: 28px 10px 28px 10px;
+/* Balanced Asymmetric Card Geometry (applied to Cards & Hero Feature Panels, not tiny icons/badges) */
+.vz-card-asym {
+  border-radius: 26px 6px 26px 6px;
 }
 
-/*
- * High-FPS frosted glass surfaces:
- * Uses crisp translucent specular fills + soft diffuse shadows without heavy 24px
- * backdrop-filter readbacks on dozens of scrolling cards.
- */
+.vz-card-asym-alt {
+  border-radius: 6px 26px 6px 26px;
+}
+
+.vz-cta-asym {
+  border-radius: 14px 4px 14px 4px;
+}
+
+/* Tactile Offset Depth Shadows (100% GPU-fast, zero scroll lag) */
+.vz-depth {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.vz-depth:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    9px 11px 0 rgba(17, 18, 20, 0.08),
+    0 22px 38px -10px rgba(15, 23, 42, 0.14),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.vz-btn-depth {
+  box-shadow:
+    4px 5px 0 rgba(17, 18, 20, 0.18),
+    0 10px 20px -6px rgba(17, 18, 20, 0.22);
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.vz-btn-depth:hover {
+  transform: translate(-1px, -2px);
+  box-shadow:
+    6px 7px 0 rgba(17, 18, 20, 0.22),
+    0 14px 26px -6px rgba(17, 18, 20, 0.26);
+}
+
+.vz-btn-lime-shadow {
+  box-shadow:
+    5px 5px 0 #d9f95f,
+    0 14px 26px -8px rgba(17, 18, 20, 0.28);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.vz-btn-lime-shadow:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    7px 7px 0 #d9f95f,
+    0 18px 30px -8px rgba(17, 18, 20, 0.32);
+}
+
+/* High-FPS Frosted Glass Surfaces WITH Distinct Offset Shadows for 3D Depth */
 .glass-panel {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(255, 255, 255, 0.78) 100%
+    rgba(255, 255, 255, 0.93) 0%,
+    rgba(255, 255, 255, 0.8) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 18, 20, 0.075);
   box-shadow:
-    0 6px 22px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    6px 7px 0 rgba(17, 18, 20, 0.055),
+    0 14px 28px -8px rgba(15, 23, 42, 0.09),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .glass-ice {
   background: linear-gradient(
     145deg,
-    rgba(230, 238, 252, 0.92) 0%,
-    rgba(244, 247, 254, 0.88) 55%,
-    rgba(222, 233, 250, 0.92) 100%
+    rgba(229, 238, 252, 0.94) 0%,
+    rgba(244, 247, 254, 0.9) 55%,
+    rgba(220, 232, 250, 0.94) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(59, 89, 152, 0.12);
   box-shadow:
-    0 8px 26px rgba(59, 89, 152, 0.055),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    6px 7px 0 rgba(59, 89, 152, 0.085),
+    0 16px 32px -8px rgba(59, 89, 152, 0.12),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .glass-sage {
   background: linear-gradient(
     160deg,
-    rgba(205, 230, 213, 0.92) 0%,
-    rgba(193, 222, 203, 0.88) 100%
+    rgba(204, 230, 213, 0.95) 0%,
+    rgba(191, 222, 202, 0.91) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(16, 86, 52, 0.12);
   box-shadow:
-    0 8px 24px rgba(15, 65, 42, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    6px 7px 0 rgba(16, 86, 52, 0.09),
+    0 16px 30px -8px rgba(16, 86, 52, 0.12),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.88);
 }
 
 .glass-aqua {
   background: linear-gradient(
     145deg,
-    rgba(116, 212, 209, 0.36) 0%,
-    rgba(255, 255, 255, 0.86) 62%,
-    rgba(204, 229, 213, 0.48) 100%
+    rgba(112, 210, 207, 0.42) 0%,
+    rgba(255, 255, 255, 0.88) 62%,
+    rgba(202, 229, 212, 0.54) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(20, 120, 120, 0.13);
   box-shadow:
-    0 8px 24px rgba(20, 120, 120, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    6px 7px 0 rgba(20, 120, 120, 0.085),
+    0 16px 30px -8px rgba(20, 120, 120, 0.11),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.94);
 }
 
-/* Real frosted glass blur reserved strictly for small floating chips / overlays (fast GPU cost) */
+/* Floating Hero Glass Chips with crisp offset shadow + light blur */
 .glass-chip {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(17, 18, 20, 0.08);
+  box-shadow:
+    5px 6px 0 rgba(17, 18, 20, 0.065),
+    0 14px 28px -6px rgba(15, 23, 42, 0.12),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.98);
 }
 
 .glass-dark {
-  background: rgba(17, 18, 20, 0.94);
-  box-shadow: 0 14px 32px rgba(17, 18, 20, 0.18);
+  background: rgba(17, 18, 20, 0.95);
+  box-shadow:
+    6px 7px 0 rgba(17, 18, 20, 0.16),
+    0 18px 34px -8px rgba(17, 18, 20, 0.28);
 }
 
 .bike-floor-shadow {
   background: radial-gradient(
     ellipse at center,
-    rgba(17, 18, 20, 0.18) 0%,
-    rgba(17, 18, 20, 0.04) 48%,
+    rgba(17, 18, 20, 0.28) 0%,
+    rgba(17, 18, 20, 0.09) 46%,
     transparent 74%
   );
 }
