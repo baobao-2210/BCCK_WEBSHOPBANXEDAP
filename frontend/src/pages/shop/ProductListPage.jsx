@@ -100,12 +100,12 @@ export default function ProductListPage() {
   const activeCategoryObj = CATEGORIES.find((c) => c.slug === filters.category) || CATEGORIES[0]
 
   return (
-    <div className="bg-[#F5F6F8] pb-20">
-      {/* Modern Floating Header Banner */}
-      <section className="px-4 pt-5 sm:px-6 lg:px-8">
-        <div className="hero-studio-bg mx-auto max-w-[1280px] rounded-[28px] border border-black/[0.06] px-6 py-10 shadow-2xs sm:px-10 lg:px-14">
+    <div className="bg-[#F3F4F5] pb-20">
+      {/* Sharp Architectural Header Banner */}
+      <section className="hero-studio-bg border-b border-neutral-200">
+        <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 lg:px-14 lg:py-14">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-neutral-500">
-            <Link to="/" className="transition hover:text-[#111214]">
+            <Link to="/" className="transition hover:text-[#0A3D2E]">
               Trang chủ
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
@@ -114,27 +114,27 @@ export default function ProductListPage() {
 
           <div className="relative mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="relative z-10">
-              <span className="inline-block rounded-full bg-[#D9F95F] px-3 py-0.5 font-display text-[11px] font-bold text-[#111214]">
+              <span className="inline-block bg-[#0A3D2E] px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.22em] text-[#A3E635]">
                 Velozone Collection 2026
               </span>
-              <h1 className="font-display mt-3 text-3xl font-semibold tracking-tight text-[#111214] sm:text-4xl">
+              <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-[#111214] sm:text-4xl">
                 {activeCategoryObj.slug === 'all' ? 'Tất cả sản phẩm' : activeCategoryObj.name}
               </h1>
-              <p className="mt-2 max-w-xl text-sm text-[#6B7280]">
-                Tuyển chọn xe đạp địa hình, bộ truyền động và phụ kiện touring chính hãng với thiết kế
-                tối giản hiện đại.
+              <p className="mt-2 max-w-xl text-sm text-[#4B5563]">
+                Tuyển chọn xe đạp địa hình, bộ truyền động và phụ kiện touring chính hãng với độ hoàn
+                thiện sắc nét.
               </p>
             </div>
 
             <span
               aria-hidden="true"
-              className="editorial-watermark pointer-events-none hidden select-none text-6xl text-black/[0.04] lg:block lg:text-[82px]"
+              className="editorial-watermark pointer-events-none hidden select-none text-6xl text-[#0A3D2E]/[0.05] lg:block lg:text-[86px]"
             >
               {activeCategoryObj.en}
             </span>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-2">
+          <div className="mt-8 flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => {
               const active = filters.category === cat.slug
               return (
@@ -142,10 +142,10 @@ export default function ProductListPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setFilters((prev) => ({ ...prev, category: cat.slug, page: 1 }))}
-                  className={`rounded-full px-5 py-2 font-display text-xs font-semibold transition ${
+                  className={`border px-4 py-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] transition ${
                     active
-                      ? 'bg-[#111214] text-white shadow-xs'
-                      : 'bg-white text-[#4B5563] ring-1 ring-black/[0.06] hover:bg-[#EEF7F1] hover:text-[#15803D]'
+                      ? 'border-[#0A3D2E] border-b-2 border-b-[#A3E635] bg-[#0A3D2E] text-white'
+                      : 'border-neutral-300 bg-white text-[#4B5563] hover:border-[#059669] hover:text-[#059669]'
                   }`}
                 >
                   {cat.name}
@@ -157,39 +157,42 @@ export default function ProductListPage() {
       </section>
 
       {/* Main Catalog Layout */}
-      <div className="mx-auto max-w-[1280px] px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="grid gap-7 lg:grid-cols-12">
+      <div className="mx-auto max-w-[1280px] px-5 pt-10 sm:px-8 lg:px-14">
+        <div className="grid gap-8 lg:grid-cols-12">
           <div className="hidden lg:col-span-3 lg:block">
             <ProductFilter filters={filters} onChange={setFilters} onReset={handleReset} />
           </div>
 
           <div className="lg:col-span-9">
             {/* Toolbar */}
-            <div className="vz-card mb-6 flex flex-wrap items-center justify-between gap-4 px-5 py-3.5">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border border-neutral-200 bg-white px-5 py-3.5">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setMobileFilterOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F4F6] px-3.5 py-2 text-xs font-semibold text-[#111214] lg:hidden"
+                  className="inline-flex items-center gap-1.5 border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-[#111214] lg:hidden"
                 >
-                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#059669]" />
                   Bộ lọc
                 </button>
                 <p className="text-xs text-neutral-500">
-                  Hiển thị <strong className="text-[#111214]">{filteredProducts.length}</strong> sản
+                  Hiển thị <strong className="text-[#0A3D2E]">{filteredProducts.length}</strong> sản
                   phẩm
                 </p>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <label htmlFor="catalog-sort" className="text-xs font-medium text-neutral-500">
+                <label
+                  htmlFor="catalog-sort"
+                  className="text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500"
+                >
                   Sắp xếp
                 </label>
                 <select
                   id="catalog-sort"
                   value={filters.sort}
                   onChange={(e) => setFilters({ ...filters, sort: e.target.value, page: 1 })}
-                  className="rounded-full border border-black/[0.08] bg-[#F5F6F8] px-4 py-2 text-xs font-semibold text-[#111214] focus:border-[#16A34A] focus:bg-white focus:outline-none"
+                  className="border border-neutral-300 bg-[#F8FAF9] px-3 py-1.5 text-xs font-semibold text-[#111214] focus:border-[#059669] focus:outline-none"
                 >
                   <option value="featured">Nổi bật nhất</option>
                   <option value="price-asc">Giá: Thấp đến cao</option>
@@ -206,21 +209,21 @@ export default function ProductListPage() {
               filters.onSaleOnly) && (
               <div className="mb-5 flex flex-wrap items-center gap-2 text-xs">
                 {filters.search && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-medium ring-1 ring-black/[0.06]">
+                  <span className="inline-flex items-center gap-1.5 border border-neutral-300 bg-white px-3 py-1">
                     Từ khóa: &ldquo;{filters.search}&rdquo;
                     <button
                       type="button"
                       onClick={() => setFilters({ ...filters, search: '', page: 1 })}
                       aria-label="Xóa từ khóa"
                     >
-                      <X className="h-3.5 w-3.5" />
+                      <X className="h-3 w-3" />
                     </button>
                   </span>
                 )}
                 {filters.brands.map((b) => (
                   <span
                     key={b}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-semibold uppercase ring-1 ring-black/[0.06]"
+                    className="inline-flex items-center gap-1.5 border border-neutral-300 bg-white px-3 py-1 font-semibold uppercase"
                   >
                     {b}
                     <button
@@ -234,42 +237,41 @@ export default function ProductListPage() {
                       }
                       aria-label={`Bỏ lọc ${b}`}
                     >
-                      <X className="h-3.5 w-3.5" />
+                      <X className="h-3 w-3" />
                     </button>
                   </span>
                 ))}
                 {filters.onSaleOnly && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D9F95F] px-3.5 py-1.5 font-semibold text-[#111214]">
+                  <span className="inline-flex items-center gap-1.5 bg-[#A3E635] px-3 py-1 font-bold text-[#111214]">
                     Đang ưu đãi
                     <button
                       type="button"
                       onClick={() => setFilters({ ...filters, onSaleOnly: false, page: 1 })}
                       aria-label="Bỏ lọc ưu đãi"
                     >
-                      <X className="h-3.5 w-3.5" />
+                      <X className="h-3 w-3" />
                     </button>
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="ml-1 text-xs font-semibold text-[#16A34A] hover:underline"
+                  className="ml-1 text-xs font-bold text-[#059669] hover:underline"
                 >
                   Xóa tất cả
                 </button>
               </div>
             )}
 
-            {/* Grid */}
             {pagedProducts.length > 0 ? (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {pagedProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
             ) : (
-              <div className="vz-card px-6 py-16 text-center">
-                <p className="font-display text-base font-semibold text-[#111214]">
+              <div className="border border-neutral-200 bg-white px-6 py-16 text-center">
+                <p className="font-display text-base font-bold text-[#111214]">
                   Không tìm thấy sản phẩm phù hợp
                 </p>
                 <p className="mt-2 text-xs text-neutral-500">
@@ -278,7 +280,7 @@ export default function ProductListPage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="mt-6 rounded-full bg-[#111214] px-6 py-3 font-display text-xs font-semibold text-white transition hover:bg-[var(--color-accent)]"
+                  className="mt-6 bg-[#0A3D2E] px-6 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-[#059669]"
                 >
                   Xem toàn bộ danh mục
                 </button>
@@ -291,30 +293,29 @@ export default function ProductListPage() {
               limit={ITEMS_PER_PAGE}
               onPageChange={(p) => {
                 setFilters({ ...filters, page: p })
-                window.scrollTo({ top: 160, behavior: 'smooth' })
+                window.scrollTo({ top: 180, behavior: 'smooth' })
               }}
             />
           </div>
         </div>
       </div>
 
-      {/* Mobile Filter Drawer */}
       {mobileFilterOpen && (
         <div
-          className="fixed inset-0 z-50 flex bg-black/40 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-50 flex bg-black/45 lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Bộ lọc sản phẩm"
         >
-          <div className="h-full w-full max-w-xs overflow-y-auto bg-[#F5F6F8] p-4">
+          <div className="h-full w-full max-w-xs overflow-y-auto bg-white p-4">
             <div className="mb-3 flex justify-end">
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#111214] shadow-xs"
+                className="p-2 text-neutral-500 hover:text-[#111214]"
                 aria-label="Đóng bộ lọc"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               </button>
             </div>
             <ProductFilter

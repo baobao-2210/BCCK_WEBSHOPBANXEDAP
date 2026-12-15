@@ -35,45 +35,45 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="bg-[#F5F6F8] px-4 py-12 sm:px-6 lg:py-16">
-      <div className="mx-auto grid max-w-[1040px] overflow-hidden rounded-[32px] border border-black/[0.06] bg-white shadow-[0_20px_50px_rgba(17,18,20,0.06)] lg:grid-cols-12">
-        {/* Left Clean Dark Showcase Panel */}
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#111214] p-10 text-white lg:col-span-5 lg:flex">
+    <div className="bg-[#F3F4F5] px-5 py-12 sm:px-8 lg:py-20">
+      <div className="mx-auto grid max-w-[1040px] overflow-hidden border border-neutral-200 bg-white shadow-[0_20px_50px_rgba(10,61,46,0.08)] lg:grid-cols-12">
+        {/* Left Deep Forest Green Showcase Panel */}
+        <div className="relative hidden flex-col justify-between overflow-hidden border-r-4 border-[#A3E635] bg-[#0A3D2E] p-10 text-white lg:col-span-5 lg:flex">
           <div className="relative z-10">
             <img
               src="/brand/velozone-logo-light.png"
               alt={brandName}
               className="h-11 w-auto object-contain"
             />
-            <h2 className="font-display mt-6 text-2xl font-semibold leading-snug tracking-tight">
-              Gia nhập cộng đồng yêu xe đạp hiện đại.
+            <h2 className="font-display mt-6 text-2xl font-bold leading-snug tracking-tight">
+              Gia nhập cộng đồng yêu xe đạp tinh tuyển.
             </h2>
-            <ul className="mt-5 space-y-2.5 text-xs text-neutral-300">
+            <ul className="mt-5 space-y-2.5 text-xs text-emerald-100/90">
               <li>• Giảm ngay 10% đơn đầu tiên với mã VELO10</li>
               <li>• Miễn phí căn chỉnh &amp; bảo dưỡng năm đầu</li>
               <li>• Ưu tiên trải nghiệm các mẫu xe 2026 mới nhất</li>
             </ul>
           </div>
 
-          <div className="relative z-10 my-8 flex items-center justify-center rounded-3xl bg-[#DCECE2] p-6">
+          <div className="hero-studio-bg relative z-10 my-8 flex items-center justify-center p-6">
             <img
               src="/clean/fascino-328-black.png"
               alt="Fascino 328 All-Terrain Pro"
-              className="relative z-10 max-h-48 w-auto object-contain drop-shadow-[0_12px_16px_rgba(17,18,20,0.14)]"
+              className="relative z-10 max-h-48 w-auto object-contain drop-shadow-[0_12px_16px_rgba(10,61,46,0.16)]"
             />
           </div>
 
-          <p className="relative z-10 font-display text-[11px] font-medium uppercase tracking-[0.18em] text-[#D9F95F]">
+          <p className="relative z-10 font-display text-[10px] font-bold uppercase tracking-[0.22em] text-[#A3E635]">
             #velozone · Cycling Community
           </p>
         </div>
 
-        {/* Right Register Form */}
+        {/* Right Sharp Register Form */}
         <div className="p-8 sm:p-12 lg:col-span-7">
-          <span className="inline-block rounded-full bg-[#EEF7F1] px-3 py-1 font-display text-[11px] font-bold text-[#15803D]">
+          <span className="inline-block bg-[#0A3D2E] px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#A3E635]">
             Tạo tài khoản mới
           </span>
-          <h1 className="font-display mt-3 text-2xl font-semibold tracking-tight text-[#111214] sm:text-3xl">
+          <h1 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#111214] sm:text-3xl">
             Đăng ký
           </h1>
           <p className="mt-2 text-sm text-neutral-500">
@@ -95,7 +95,7 @@ export default function RegisterPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Trần Gia Huy"
-                className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-neutral-200 bg-[#F8F9FA] px-4 text-base focus:border-[#16A34A] focus:bg-white sm:text-sm"
+                className="mt-1.5 min-h-[48px] w-full border border-neutral-300 px-3.5 text-base focus:border-[#059669] sm:text-sm"
               />
             </div>
 
@@ -115,7 +115,7 @@ export default function RegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-neutral-200 bg-[#F8F9FA] px-4 text-base focus:border-[#16A34A] focus:bg-white sm:text-sm"
+                  className="mt-1.5 min-h-[48px] w-full border border-neutral-300 px-3.5 text-base focus:border-[#059669] sm:text-sm"
                 />
               </div>
 
@@ -132,7 +132,7 @@ export default function RegisterPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="0909 888 666"
-                  className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-neutral-200 bg-[#F8F9FA] px-4 text-base focus:border-[#16A34A] focus:bg-white sm:text-sm"
+                  className="mt-1.5 min-h-[48px] w-full border border-neutral-300 px-3.5 text-base focus:border-[#059669] sm:text-sm"
                 />
               </div>
             </div>
@@ -154,14 +154,14 @@ export default function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Tối thiểu 8 ký tự"
-                  className="min-h-[48px] w-full rounded-2xl border border-neutral-200 bg-[#F8F9FA] px-4 pr-12 text-base focus:border-[#16A34A] focus:bg-white sm:text-sm"
+                  className="min-h-[48px] w-full border border-neutral-300 px-3.5 pr-12 text-base focus:border-[#059669] sm:text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-pressed={showPassword}
                   aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-neutral-400 transition hover:bg-neutral-200/70 hover:text-[#111214]"
+                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-neutral-400 transition hover:text-[#111214]"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -177,7 +177,7 @@ export default function RegisterPage() {
                 required
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#16A34A]"
+                className="mt-0.5 h-4 w-4 accent-[#059669]"
               />
               <span>
                 Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của {brandName}.
@@ -186,14 +186,14 @@ export default function RegisterPage() {
 
             <button
               type="submit"
-              className="w-full rounded-full bg-[#111214] py-3.5 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--color-accent)]"
+              className="w-full border-b-[3px] border-[#A3E635] bg-[#0A3D2E] py-3.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:bg-[#059669]"
             >
               Tạo tài khoản
             </button>
           </form>
 
           <div className="relative my-6 text-center">
-            <span className="relative z-10 bg-white px-3 text-[11px] font-medium uppercase tracking-wider text-neutral-400">
+            <span className="relative z-10 bg-white px-3 text-[11px] uppercase tracking-[0.16em] text-neutral-400">
               Hoặc đăng ký bằng
             </span>
             <div className="absolute inset-x-0 top-1/2 h-px bg-neutral-200" />
@@ -203,14 +203,14 @@ export default function RegisterPage() {
             <button
               type="button"
               onClick={() => handleSocialMock('Google')}
-              className="rounded-full border border-neutral-200 bg-[#F8F9FA] py-3 font-display text-xs font-semibold text-[#111214] transition hover:border-[#111214] hover:bg-white"
+              className="border border-neutral-300 py-3 font-display text-xs font-semibold text-[#111214] transition hover:border-[#0A3D2E] hover:bg-[#F2F7F4]"
             >
               Google
             </button>
             <button
               type="button"
               onClick={() => handleSocialMock('Facebook')}
-              className="rounded-full border border-neutral-200 bg-[#F8F9FA] py-3 font-display text-xs font-semibold text-[#111214] transition hover:border-[#111214] hover:bg-white"
+              className="border border-neutral-300 py-3 font-display text-xs font-semibold text-[#111214] transition hover:border-[#0A3D2E] hover:bg-[#F2F7F4]"
             >
               Facebook
             </button>
@@ -220,7 +220,7 @@ export default function RegisterPage() {
             Đã có tài khoản?{' '}
             <Link
               to="/login"
-              className="font-semibold text-[#16A34A] underline-offset-4 hover:underline"
+              className="font-bold text-[#059669] underline-offset-4 hover:underline"
             >
               Đăng nhập
             </Link>
