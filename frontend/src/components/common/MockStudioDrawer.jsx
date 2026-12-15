@@ -3,11 +3,11 @@ import { useState } from 'react'
 import { useMockStore } from '@/store/useMockStore'
 
 const ACCENT_PRESETS = [
-  { name: 'Bronze (Mẫu gốc)', hex: '#A08264' },
-  { name: 'Warm Sand', hex: '#B08D57' },
-  { name: 'Forest Olive', hex: '#4F6354' },
-  { name: 'Deep Slate', hex: '#3B4D61' },
-  { name: 'Charcoal Black', hex: '#2B2B2B' },
+  { name: 'Fresh Green (Mặc định)', hex: '#16A34A' },
+  { name: 'Forest Emerald', hex: '#15803D' },
+  { name: 'Mint Teal', hex: '#0D9488' },
+  { name: 'Jet Black', hex: '#111214' },
+  { name: 'Leaf Lime', hex: '#65A30D' },
 ]
 
 export default function MockStudioDrawer() {
@@ -44,7 +44,7 @@ export default function MockStudioDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="mock-studio-title"
@@ -53,11 +53,13 @@ export default function MockStudioDrawer() {
         className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-black/[0.06] px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <SlidersHorizontal className="h-4 w-4 text-[var(--color-bronze)]" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EEF7F1] text-[#16A34A]">
+              <SlidersHorizontal className="h-4 w-4" />
+            </span>
             <div>
-              <h2 id="mock-studio-title" className="font-display text-sm font-semibold text-[#2B2B2B]">
+              <h2 id="mock-studio-title" className="font-display text-sm font-semibold text-[#111214]">
                 Chỉnh sửa giao diện Mock
               </h2>
               <p className="text-[11px] text-neutral-500">
@@ -68,44 +70,46 @@ export default function MockStudioDrawer() {
           <button
             type="button"
             onClick={() => setEditorOpen(false)}
-            className="p-1.5 text-neutral-400 transition hover:text-[#2B2B2B]"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3F4F6] text-neutral-500 transition hover:bg-[#111214] hover:text-white"
             aria-label="Đóng bảng chỉnh sửa"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Tabs */}
-        <div className="grid grid-cols-2 border-b border-neutral-200 bg-[#FAF9F7] text-xs font-medium">
-          <button
-            type="button"
-            onClick={() => setActiveTab('landing')}
-            className={`py-3 uppercase tracking-[0.14em] transition ${
-              activeTab === 'landing'
-                ? 'border-b-2 border-[var(--color-bronze)] bg-white text-[#2B2B2B]'
-                : 'text-neutral-500 hover:text-[#2B2B2B]'
-            }`}
-          >
-            Landing Page
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('products')}
-            className={`py-3 uppercase tracking-[0.14em] transition ${
-              activeTab === 'products'
-                ? 'border-b-2 border-[var(--color-bronze)] bg-white text-[#2B2B2B]'
-                : 'text-neutral-500 hover:text-[#2B2B2B]'
-            }`}
-          >
-            Sản phẩm ({products.length})
-          </button>
+        {/* Pill Tabs */}
+        <div className="p-4 pb-2">
+          <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F3F4F6] p-1 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => setActiveTab('landing')}
+              className={`rounded-full py-2 transition ${
+                activeTab === 'landing'
+                  ? 'bg-[#111214] text-white shadow-xs'
+                  : 'text-neutral-600 hover:text-[#111214]'
+              }`}
+            >
+              Landing Page
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('products')}
+              className={`rounded-full py-2 transition ${
+                activeTab === 'products'
+                  ? 'bg-[#111214] text-white shadow-xs'
+                  : 'text-neutral-600 hover:text-[#111214]'
+              }`}
+            >
+              Sản phẩm ({products.length})
+            </button>
+          </div>
         </div>
 
-        <div className="flex-1 space-y-6 overflow-y-auto p-6 text-sm">
+        <div className="flex-1 space-y-6 overflow-y-auto p-6 pt-4 text-sm">
           {activeTab === 'landing' ? (
             <>
               <div>
-                <label htmlFor="edit-brand" className="block text-xs font-medium uppercase tracking-[0.12em] text-neutral-500">
+                <label htmlFor="edit-brand" className="block text-xs font-semibold text-neutral-600">
                   Tên thương hiệu
                 </label>
                 <input
@@ -113,12 +117,12 @@ export default function MockStudioDrawer() {
                   type="text"
                   value={siteConfig.brandName}
                   onChange={(e) => updateSiteConfig({ brandName: e.target.value })}
-                  className="mt-1.5 w-full border border-neutral-300 px-3 py-2 text-sm focus:border-[var(--color-bronze)] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-[#F8F9FA] px-3.5 py-2.5 text-sm focus:border-[#16A34A] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <span className="block text-xs font-medium uppercase tracking-[0.12em] text-neutral-500">
+                <span className="block text-xs font-semibold text-neutral-600">
                   Màu nhấn chủ đạo (Accent)
                 </span>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -127,14 +131,14 @@ export default function MockStudioDrawer() {
                       key={preset.hex}
                       type="button"
                       onClick={() => updateSiteConfig({ accentColor: preset.hex })}
-                      className={`flex items-center gap-2 border px-2.5 py-1.5 text-xs transition ${
+                      className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs transition ${
                         siteConfig.accentColor === preset.hex
-                          ? 'border-[#2B2B2B] bg-[#FAF9F7] font-semibold'
-                          : 'border-neutral-200 hover:border-neutral-400'
+                          ? 'border-[#111214] bg-[#111214] font-semibold text-white'
+                          : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400'
                       }`}
                     >
                       <span
-                        className="h-3.5 w-3.5 rounded-full border border-black/10"
+                        className="h-3.5 w-3.5 rounded-full border border-white/40"
                         style={{ backgroundColor: preset.hex }}
                       />
                       <span>{preset.name}</span>
@@ -143,8 +147,8 @@ export default function MockStudioDrawer() {
                 </div>
               </div>
 
-              <div className="space-y-3 border-t border-neutral-200 pt-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2B2B2B]">
+              <div className="space-y-3 border-t border-neutral-100 pt-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#111214]">
                   Banner chính (Slide 01)
                 </p>
                 <div>
@@ -156,19 +160,19 @@ export default function MockStudioDrawer() {
                     type="text"
                     value={hero0.title}
                     onChange={(e) => updateHeroSlide(0, { title: e.target.value })}
-                    className="mt-1 w-full border border-neutral-300 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-neutral-200 bg-[#F8F9FA] px-3.5 py-2 text-sm focus:bg-white"
                   />
                 </div>
                 <div>
                   <label htmlFor="edit-hero-sub" className="block text-xs text-neutral-500">
-                    Tiêu đề phụ (Chữ in giãn cách)
+                    Tiêu đề phụ
                   </label>
                   <input
                     id="edit-hero-sub"
                     type="text"
                     value={hero0.subtitle}
                     onChange={(e) => updateHeroSlide(0, { subtitle: e.target.value })}
-                    className="mt-1 w-full border border-neutral-300 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-neutral-200 bg-[#F8F9FA] px-3.5 py-2 text-sm focus:bg-white"
                   />
                 </div>
                 <div>
@@ -180,7 +184,7 @@ export default function MockStudioDrawer() {
                     rows={3}
                     value={hero0.description}
                     onChange={(e) => updateHeroSlide(0, { description: e.target.value })}
-                    className="mt-1 w-full border border-neutral-300 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-neutral-200 bg-[#F8F9FA] px-3.5 py-2 text-sm focus:bg-white"
                   />
                 </div>
                 <div>
@@ -192,13 +196,13 @@ export default function MockStudioDrawer() {
                     type="text"
                     value={hero0.ctaText}
                     onChange={(e) => updateHeroSlide(0, { ctaText: e.target.value })}
-                    className="mt-1 w-full border border-neutral-300 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-neutral-200 bg-[#F8F9FA] px-3.5 py-2 text-sm focus:bg-white"
                   />
                 </div>
               </div>
 
-              <div className="space-y-3 border-t border-neutral-200 pt-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2B2B2B]">
+              <div className="space-y-3 border-t border-neutral-100 pt-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#111214]">
                   Chữ chìm trang trí (Watermark)
                 </p>
                 <div className="grid grid-cols-2 gap-3">
@@ -211,7 +215,7 @@ export default function MockStudioDrawer() {
                       type="text"
                       value={siteConfig.featuredWatermark}
                       onChange={(e) => updateSiteConfig({ featuredWatermark: e.target.value })}
-                      className="mt-1 w-full border border-neutral-300 px-2.5 py-1.5 text-xs"
+                      className="mt-1 w-full rounded-xl border border-neutral-200 bg-[#F8F9FA] px-3 py-2 text-xs"
                     />
                   </div>
                   <div>
@@ -223,42 +227,42 @@ export default function MockStudioDrawer() {
                       type="text"
                       value={siteConfig.aboutWatermark}
                       onChange={(e) => updateSiteConfig({ aboutWatermark: e.target.value })}
-                      className="mt-1 w-full border border-neutral-300 px-2.5 py-1.5 text-xs"
+                      className="mt-1 w-full rounded-xl border border-neutral-200 bg-[#F8F9FA] px-3 py-2 text-xs"
                     />
                   </div>
                 </div>
               </div>
             </>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               <p className="text-xs text-neutral-500">
-                Chỉnh nhanh tên sản phẩm, nhãn nổi bật hoặc giá bán (VND) để xem thay đổi trực tiếp
-                trên trang Danh mục và Chi tiết:
+                Chỉnh nhanh tên sản phẩm hoặc giá bán (VND) để xem thay đổi trực tiếp trên Danh mục và
+                Chi tiết:
               </p>
               {products.map((product) => {
                 const v0 = product.variants[0]
                 return (
                   <div
                     key={product.id}
-                    className="space-y-2.5 border border-neutral-200 bg-[#FAF9F7] p-3.5"
+                    className="space-y-2.5 rounded-2xl border border-black/[0.06] bg-[#F8F9FA] p-3.5"
                   >
                     <div className="flex items-center gap-3">
                       <img
                         src={product.images[0]?.image_url}
                         alt={product.name}
-                        className="h-11 w-14 bg-white object-contain p-1"
+                        className="h-11 w-14 rounded-xl bg-white object-contain p-1"
                       />
                       <input
                         type="text"
                         aria-label={`Tên sản phẩm ${product.id}`}
                         value={product.name}
                         onChange={(e) => updateProduct(product.id, { name: e.target.value })}
-                        className="flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium"
+                        className="flex-1 rounded-xl border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="block text-[10px] uppercase tracking-wider text-neutral-500">
+                        <label className="block text-[10px] font-medium text-neutral-500">
                           Giá gốc (VND)
                         </label>
                         <input
@@ -268,11 +272,11 @@ export default function MockStudioDrawer() {
                           onChange={(e) =>
                             updateProductPrice(product.id, e.target.value, v0?.sale_price || 0)
                           }
-                          className="mt-1 w-full border border-neutral-300 bg-white px-2.5 py-1 text-xs"
+                          className="mt-1 w-full rounded-xl border border-neutral-200 bg-white px-2.5 py-1.5 text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase tracking-wider text-neutral-500">
+                        <label className="block text-[10px] font-medium text-neutral-500">
                           Giá khuyến mãi (0 = không)
                         </label>
                         <input
@@ -282,7 +286,7 @@ export default function MockStudioDrawer() {
                           onChange={(e) =>
                             updateProductPrice(product.id, v0?.price || 0, e.target.value)
                           }
-                          className="mt-1 w-full border border-neutral-300 bg-white px-2.5 py-1 text-xs"
+                          className="mt-1 w-full rounded-xl border border-neutral-200 bg-white px-2.5 py-1.5 text-xs"
                         />
                       </div>
                     </div>
@@ -294,14 +298,14 @@ export default function MockStudioDrawer() {
         </div>
 
         {/* Footer actions */}
-        <div className="flex items-center justify-between gap-2 border-t border-neutral-200 bg-[#FAF9F7] px-6 py-4">
+        <div className="flex items-center justify-between gap-2 border-t border-black/[0.06] bg-[#F8F9FA] px-6 py-4">
           <button
             type="button"
             onClick={() => {
               resetAllMockData()
               showToast('Đã khôi phục dữ liệu mock mặc định', 'info')
             }}
-            className="inline-flex items-center gap-1.5 border border-neutral-300 bg-white px-3 py-2 text-xs font-medium text-neutral-700 transition hover:border-[#2B2B2B]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-neutral-700 transition hover:border-[#111214]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Mặc định
@@ -309,7 +313,7 @@ export default function MockStudioDrawer() {
           <button
             type="button"
             onClick={handleCopyJson}
-            className="inline-flex items-center gap-1.5 bg-[#2B2B2B] px-4 py-2 text-xs font-medium text-white transition hover:bg-black"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111214] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[var(--color-accent)]"
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? 'Đã sao chép' : 'Xuất JSON'}

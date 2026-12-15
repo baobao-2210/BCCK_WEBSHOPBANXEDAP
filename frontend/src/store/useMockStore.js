@@ -1,9 +1,9 @@
 import { create } from 'zustand'
 import { DEFAULT_PRODUCTS, DEFAULT_SITE_CONFIG } from '@/data/mockData'
 
-const STORAGE_KEY_CONFIG = 'velozone_mock_site_config_v2'
-const STORAGE_KEY_PRODUCTS = 'velozone_mock_products_v2'
-const STORAGE_KEY_ORDERS = 'velozone_mock_orders_v2'
+const STORAGE_KEY_CONFIG = 'velozone_mock_site_config_v3'
+const STORAGE_KEY_PRODUCTS = 'velozone_mock_products_v3'
+const STORAGE_KEY_ORDERS = 'velozone_mock_orders_v3'
 
 function loadJSON(key, fallback) {
   try {

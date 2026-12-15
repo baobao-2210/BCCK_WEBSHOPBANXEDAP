@@ -12,7 +12,7 @@ export default function Pagination({ page = 1, total = 0, limit = 6, onPageChang
         type="button"
         disabled={page <= 1}
         onClick={() => onPageChange?.(page - 1)}
-        className="flex h-10 w-10 items-center justify-center border border-neutral-200 bg-white text-[#2B2B2B] transition hover:border-[var(--color-bronze)] disabled:cursor-not-allowed disabled:opacity-35"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-black/[0.06] bg-white text-[#111214] shadow-2xs transition hover:bg-[#111214] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
         aria-label="Trang trước"
       >
         <ChevronLeft className="h-4 w-4" />
@@ -24,10 +24,10 @@ export default function Pagination({ page = 1, total = 0, limit = 6, onPageChang
           type="button"
           onClick={() => onPageChange?.(p)}
           aria-current={p === page ? 'page' : undefined}
-          className={`flex h-10 w-10 items-center justify-center border font-display text-xs font-semibold transition ${
+          className={`flex h-10 w-10 items-center justify-center rounded-full font-display text-xs font-bold transition ${
             p === page
-              ? 'border-[var(--color-bronze)] bg-[var(--color-bronze)] text-white'
-              : 'border-neutral-200 bg-white text-[#555555] hover:border-[#2B2B2B] hover:text-[#2B2B2B]'
+              ? 'bg-[#111214] text-[#D9F95F] shadow-sm'
+              : 'border border-black/[0.06] bg-white text-[#4B5563] hover:bg-[#EEF7F1] hover:text-[#15803D]'
           }`}
         >
           {p}
@@ -38,7 +38,7 @@ export default function Pagination({ page = 1, total = 0, limit = 6, onPageChang
         type="button"
         disabled={page >= totalPages}
         onClick={() => onPageChange?.(page + 1)}
-        className="flex h-10 w-10 items-center justify-center border border-neutral-200 bg-white text-[#2B2B2B] transition hover:border-[var(--color-bronze)] disabled:cursor-not-allowed disabled:opacity-35"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-black/[0.06] bg-white text-[#111214] shadow-2xs transition hover:bg-[#111214] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
         aria-label="Trang tiếp theo"
       >
         <ChevronRight className="h-4 w-4" />

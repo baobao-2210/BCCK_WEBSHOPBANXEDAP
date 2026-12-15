@@ -22,8 +22,8 @@ export const BRANDS = [
 
 export const DEFAULT_SITE_CONFIG = {
   brandName: 'Velozone',
-  brandTagline: 'VELOZONE CYCLING ATELIER',
-  accentColor: '#A08264',
+  brandTagline: 'VELOZONE CYCLING STUDIO',
+  accentColor: '#16A34A',
   sinceYear: '2016',
   hashtag: '#velozone',
   heroSlides: [
