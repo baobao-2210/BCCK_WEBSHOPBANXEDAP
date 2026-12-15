@@ -42,10 +42,10 @@ export default function ChatbotWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-40">
       {open ? (
-        <div className="glass-panel flex h-[420px] w-80 flex-col overflow-hidden sm:w-96">
-          <div className="flex items-center justify-between bg-[#111214] px-4 py-3.5 text-white">
+        <div className="glass-panel vz-asym flex h-[420px] w-80 flex-col overflow-hidden sm:w-96">
+          <div className="flex items-center justify-between bg-[#111214] px-5 py-3.5 text-white">
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 bg-[#D9F95F]" />
+              <span className="h-2 w-2 rounded-full bg-[#D9F95F]" />
               <span className="font-display text-xs font-semibold">Velozone AI</span>
             </div>
             <button
@@ -62,10 +62,10 @@ export default function ChatbotWidget() {
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`max-w-[85%] px-3.5 py-2.5 ${
+                className={`vz-asym-sm max-w-[85%] px-3.5 py-2.5 ${
                   m.sender === 'user'
                     ? 'ml-auto bg-[#111214] text-white'
-                    : 'border border-white/90 bg-white/85 text-[#111214]'
+                    : 'bg-white/85 text-[#111214]'
                 }`}
               >
                 {m.message}
@@ -73,7 +73,7 @@ export default function ChatbotWidget() {
             ))}
           </div>
 
-          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-black/[0.06] bg-white/80 p-3">
+          <form onSubmit={handleSubmit} className="flex gap-2 bg-white/75 p-3">
             <label htmlFor="chatbot-input" className="visually-hidden">
               Nhập câu hỏi tư vấn
             </label>
@@ -83,11 +83,11 @@ export default function ChatbotWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Hỏi về size xe, giá, phụ kiện..."
-              className="flex-1 border border-black/[0.08] bg-white px-3 py-2 text-xs text-[#111214] focus:border-[#111214] focus:outline-none"
+              className="vz-btn-asym flex-1 bg-white px-3.5 py-2 text-xs text-[#111214] focus:outline-none"
             />
             <button
               type="submit"
-              className="bg-[#111214] px-3.5 py-2 text-[#D9F95F] transition hover:opacity-90"
+              className="vz-btn-asym bg-[#111214] px-3.5 py-2 text-[#D9F95F] transition hover:opacity-90"
               aria-label="Gửi tin nhắn"
             >
               <Send className="h-3.5 w-3.5" />
@@ -98,7 +98,7 @@ export default function ChatbotWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex h-12 w-12 items-center justify-center bg-[#111214] text-[#D9F95F] shadow-xl transition hover:opacity-90"
+          className="vz-btn-asym flex h-12 w-12 items-center justify-center bg-[#111214] text-[#D9F95F] shadow-xl transition hover:opacity-90"
           aria-label="Mở trợ lý tư vấn chọn xe"
         >
           <MessageCircle className="h-5 w-5 stroke-[1.8]" />

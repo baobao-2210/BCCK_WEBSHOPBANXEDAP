@@ -1,5 +1,5 @@
 import { Menu, Search, ShoppingBag, SlidersHorizontal, User, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useCartStore } from '@/store/useCartStore'
@@ -17,6 +17,13 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const params = new URLSearchParams(location.search)
   const currentCat = params.get('category')
@@ -24,11 +31,12 @@ export default function Header() {
   const isCatActive = (cat) => location.pathname === '/products' && currentCat === cat
   const isAllCatalogActive = location.pathname === '/products' && !currentCat
 
+  // Completely borderless floating nav items blended straight onto the canvas!
   const navClass = (active) =>
     `whitespace-nowrap px-3.5 py-2 text-xs font-medium transition-all ${
       active
-        ? 'bg-[#111214] text-white'
-        : 'bg-white/60 text-[#374151] hover:bg-white hover:text-[#111214]'
+        ? 'vz-btn-asym bg-[#111214] text-white'
+        : 'text-[#374151] hover:text-[#111214]'
     }`
 
   const handleSearchSubmit = (e) => {
@@ -39,12 +47,16 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/80 bg-white/70 backdrop-blur-xl">
-      <div className="mx-auto flex h-[74px] max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
-        {/* Left: Velozone Logo */}
+    <header
+      className={`sticky top-0 z-40 transition-all duration-300 ${
+        scrolled ? 'bg-[#F3F5F9]/75 backdrop-blur-xl' : 'bg-transparent'
+      }`}
+    >
+      <div className="mx-auto flex h-[78px] max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
+        {/* Left: Velozone Logo directly over canvas */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 text-[#111214] transition hover:opacity-80"
+          className="flex shrink-0 items-center gap-2.5 text-[#111214] transition hover:opacity-80"
           aria-label={brandName}
         >
           <img
@@ -57,8 +69,8 @@ export default function Header() {
           )}
         </Link>
 
-        {/* Center: Clean Minimal Squared Glass Nav Tabs (zero underlines, zero clutter) */}
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1.5 lg:flex">
+        {/* Center: Seamless Borderless Navigation directly over the canvas */}
+        <nav aria-label="Điều hướng chính" className="hidden items-center gap-2 lg:flex">
           <NavLink to="/" end className={({ isActive }) => navClass(isActive)}>
             Trang chủ
           </NavLink>
@@ -76,18 +88,18 @@ export default function Header() {
           </Link>
           <a
             href="/#about-us"
-            className="whitespace-nowrap bg-white/60 px-3.5 py-2 text-xs font-medium text-[#374151] transition hover:bg-white hover:text-[#111214]"
+            className="whitespace-nowrap px-3.5 py-2 text-xs font-medium text-[#374151] transition hover:text-[#111214]"
           >
             Liên hệ
           </a>
         </nav>
 
-        {/* Right: Clean Glass Action Controls */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Right: Clean Floating Utility Controls (zero boxy borders) */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
             onClick={toggleEditor}
-            className="hidden items-center gap-1.5 whitespace-nowrap border border-white/90 bg-white/75 px-3.5 py-2 text-xs font-medium text-[#111214] backdrop-blur-md transition hover:bg-[#D9F95F] sm:inline-flex"
+            className="vz-btn-asym hidden items-center gap-1.5 whitespace-nowrap bg-white/55 px-3.5 py-2 text-xs font-medium text-[#111214] backdrop-blur-md transition hover:bg-[#D9F95F] sm:inline-flex"
             title="Chỉnh sửa nhanh nội dung Mock UI"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -97,21 +109,21 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center border border-white/90 bg-white/75 text-[#111214] backdrop-blur-md transition hover:bg-[#111214] hover:text-white"
+            className="flex h-9 w-9 items-center justify-center text-[#111214] transition hover:opacity-65"
             aria-label="Tìm kiếm sản phẩm"
             aria-expanded={searchOpen}
           >
-            <Search className="h-[17px] w-[17px] stroke-[1.7]" />
+            <Search className="h-[18px] w-[18px] stroke-[1.75]" />
           </button>
 
           {user ? (
-            <div className="hidden items-center gap-1.5 sm:flex">
+            <div className="hidden items-center gap-2 sm:flex">
               <Link
                 to="/profile"
-                className="flex items-center gap-1.5 border border-white/90 bg-white/75 px-3 py-2 text-xs font-medium text-[#111214] backdrop-blur-md transition hover:bg-white"
+                className="flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[#111214] transition hover:opacity-70"
                 title={user.email}
               >
-                <User className="h-3.5 w-3.5" />
+                <User className="h-4 w-4" />
                 <span className="max-w-[90px] truncate">{user.name}</span>
               </Link>
               <button
@@ -120,7 +132,7 @@ export default function Header() {
                   logout()
                   showToast('Đã đăng xuất tài khoản', 'info')
                 }}
-                className="px-2 py-2 text-xs text-neutral-500 transition hover:text-[#111214]"
+                className="text-xs text-neutral-500 transition hover:text-[#111214]"
               >
                 Thoát
               </button>
@@ -128,22 +140,22 @@ export default function Header() {
           ) : (
             <Link
               to="/login"
-              className="flex h-9 w-9 items-center justify-center border border-white/90 bg-white/75 text-[#111214] backdrop-blur-md transition hover:bg-[#111214] hover:text-white"
+              className="flex h-9 w-9 items-center justify-center text-[#111214] transition hover:opacity-65"
               aria-label="Đăng nhập hoặc đăng ký"
               title="Đăng nhập / Đăng ký"
             >
-              <User className="h-[17px] w-[17px] stroke-[1.7]" />
+              <User className="h-[18px] w-[18px] stroke-[1.75]" />
             </Link>
           )}
 
           <Link
             to="/cart"
-            className="relative flex h-9 w-9 items-center justify-center bg-[#111214] text-white transition hover:opacity-90"
+            className="vz-btn-asym relative flex h-9 w-9 items-center justify-center bg-[#111214] text-white transition hover:opacity-85"
             aria-label={`Giỏ hàng (${totalQuantity} sản phẩm)`}
           >
-            <ShoppingBag className="h-[17px] w-[17px] stroke-[1.7]" />
+            <ShoppingBag className="h-[17px] w-[17px] stroke-[1.75]" />
             {totalQuantity > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center bg-[#D9F95F] px-1 text-[10px] font-bold text-[#111214]">
+              <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D9F95F] px-1 text-[10px] font-bold text-[#111214]">
                 {totalQuantity}
               </span>
             )}
@@ -152,7 +164,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center border border-white/90 bg-white/75 text-[#111214] lg:hidden"
+            className="flex h-9 w-9 items-center justify-center text-[#111214] lg:hidden"
             aria-label="Mở menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -161,39 +173,37 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Expandable Glass Search Bar */}
+      {/* Floating Glass Search Bar */}
       {searchOpen && (
-        <div className="border-t border-white/80 bg-white/80 backdrop-blur-xl">
-          <search className="mx-auto max-w-[1280px] px-5 py-3.5 sm:px-8 lg:px-10">
+        <div className="px-5 pb-4 sm:px-8 lg:px-10">
+          <search className="glass-panel vz-asym-sm mx-auto max-w-[1280px] px-4 py-2.5">
             <form onSubmit={handleSearchSubmit} className="flex items-center gap-2.5">
               <label htmlFor="header-search" className="visually-hidden">
                 Tìm kiếm xe đạp và phụ kiện
               </label>
-              <div className="flex flex-1 items-center gap-2.5 border border-black/[0.08] bg-white/90 px-3.5 py-2">
-                <Search className="h-4 w-4 text-neutral-400" />
-                <input
-                  id="header-search"
-                  type="search"
-                  name="q"
-                  autoFocus
-                  spellCheck="false"
-                  enterKeyHint="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Tìm Homesheel, Fascino, Shimano Deore, túi Rockbros..."
-                  className="w-full bg-transparent text-sm text-[#111214] placeholder:text-neutral-400 focus:outline-none"
-                />
-              </div>
+              <Search className="h-4 w-4 text-neutral-400" />
+              <input
+                id="header-search"
+                type="search"
+                name="q"
+                autoFocus
+                spellCheck="false"
+                enterKeyHint="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Tìm Homesheel, Fascino, Shimano Deore, túi Rockbros..."
+                className="w-full bg-transparent py-1 text-sm text-[#111214] placeholder:text-neutral-400 focus:outline-none"
+              />
               <button
                 type="submit"
-                className="bg-[#111214] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#1f2937]"
+                className="vz-btn-asym bg-[#111214] px-5 py-2 text-xs font-medium text-white transition hover:opacity-85"
               >
                 Tìm
               </button>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="flex h-9 w-9 items-center justify-center border border-black/[0.08] bg-white text-neutral-500 hover:text-[#111214]"
+                className="p-1.5 text-neutral-500 hover:text-[#111214]"
                 aria-label="Đóng tìm kiếm"
               >
                 <X className="h-4 w-4" />
@@ -205,8 +215,8 @@ export default function Header() {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="border-t border-white/80 bg-white/90 px-5 py-5 backdrop-blur-xl lg:hidden">
-          <nav className="flex flex-col gap-2">
+        <div className="px-5 pb-4 lg:hidden">
+          <nav className="glass-panel vz-asym flex flex-col gap-2 p-5">
             {[
               { to: '/', label: 'Trang chủ' },
               { to: '/products?category=bikes', label: 'Xe đạp' },
@@ -218,7 +228,7 @@ export default function Header() {
                 key={item.label}
                 to={item.to}
                 onClick={() => setMobileMenuOpen(false)}
-                className="bg-white/80 px-3.5 py-2.5 text-sm font-medium text-[#111214]"
+                className="px-3 py-2 text-sm font-medium text-[#111214]"
               >
                 {item.label}
               </Link>
@@ -227,14 +237,14 @@ export default function Header() {
               <Link
                 to="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 border border-black/10 bg-white py-2.5 text-center text-xs font-medium text-[#111214]"
+                className="vz-btn-asym flex-1 bg-white/80 py-2.5 text-center text-xs font-medium text-[#111214]"
               >
                 Đăng nhập
               </Link>
               <Link
                 to="/register"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 bg-[#111214] py-2.5 text-center text-xs font-medium text-white"
+                className="vz-btn-asym flex-1 bg-[#111214] py-2.5 text-center text-xs font-medium text-white"
               >
                 Đăng ký
               </Link>
@@ -245,7 +255,7 @@ export default function Header() {
                 setMobileMenuOpen(false)
                 toggleEditor()
               }}
-              className="mt-1 flex items-center justify-center gap-2 bg-[#CFE4D5] py-2.5 text-xs font-medium text-[#111214]"
+              className="vz-btn-asym mt-1 flex items-center justify-center gap-2 bg-[#CFE4D5] py-2.5 text-xs font-medium text-[#111214]"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Mở trình chỉnh sửa UI Mock

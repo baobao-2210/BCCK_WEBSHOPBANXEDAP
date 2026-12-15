@@ -4,7 +4,7 @@
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif;
 
-  /* Clean Glassmorphism Palette inspired by the user's Backup Dashboard reference */
+  /* Clean Frosted Glass Palette */
   --color-accent: #111214;
   --color-ink: #111214;
   --color-muted: #6b7280;
@@ -53,85 +53,97 @@
   white-space: nowrap;
 }
 
-/* Soft luminous ambient backdrop so glass cards genuinely refract color */
+/* Luminous seamless canvas flowing uninterrupted from top navbar through hero */
 .glass-canvas {
-  background-color: #f4f6f9;
+  background-color: #f3f5f9;
   background-image:
-    radial-gradient(at 8% 12%, rgba(214, 227, 250, 0.85) 0px, transparent 42%),
-    radial-gradient(at 88% 10%, rgba(196, 232, 212, 0.72) 0px, transparent 38%),
-    radial-gradient(at 52% 48%, rgba(114, 214, 210, 0.16) 0px, transparent 46%),
-    radial-gradient(at 92% 76%, rgba(207, 228, 213, 0.55) 0px, transparent 42%),
-    radial-gradient(at 14% 82%, rgba(226, 235, 252, 0.75) 0px, transparent 44%);
+    radial-gradient(at 6% 8%, rgba(208, 224, 250, 0.92) 0px, transparent 44%),
+    radial-gradient(at 92% 10%, rgba(192, 232, 210, 0.8) 0px, transparent 40%),
+    radial-gradient(at 54% 26%, rgba(114, 214, 210, 0.22) 0px, transparent 42%),
+    radial-gradient(at 90% 72%, rgba(204, 229, 213, 0.62) 0px, transparent 44%),
+    radial-gradient(at 12% 84%, rgba(220, 232, 252, 0.82) 0px, transparent 46%);
   background-attachment: fixed;
 }
 
-/* Core frosted glass surfaces — sharp, clean, zero clutter */
+/* Sculpted asymmetric corner silhouettes (diagonal architectural curves, zero boxy frames) */
+.vz-asym {
+  border-radius: 30px 6px 30px 6px;
+}
+
+.vz-asym-alt {
+  border-radius: 6px 30px 6px 30px;
+}
+
+.vz-asym-sm {
+  border-radius: 18px 4px 18px 4px;
+}
+
+.vz-btn-asym {
+  border-radius: 16px 4px 16px 4px;
+}
+
+/* Borderless luminous frosted-glass surfaces (depth via translucency + whisper specular sheen) */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
   box-shadow:
-    0 10px 30px rgba(15, 23, 42, 0.045),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 12px 32px rgba(15, 23, 42, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .glass-ice {
   background: linear-gradient(
     145deg,
-    rgba(232, 239, 251, 0.86) 0%,
-    rgba(244, 247, 253, 0.82) 55%,
-    rgba(225, 235, 250, 0.86) 100%
+    rgba(229, 237, 251, 0.82) 0%,
+    rgba(244, 247, 254, 0.78) 55%,
+    rgba(222, 233, 250, 0.82) 100%
   );
   backdrop-filter: blur(24px) saturate(150%);
   -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 12px 34px rgba(59, 89, 152, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 14px 36px rgba(59, 89, 152, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .glass-sage {
   background: linear-gradient(
     160deg,
-    rgba(208, 231, 215, 0.88) 0%,
-    rgba(197, 224, 206, 0.84) 100%
+    rgba(205, 230, 213, 0.84) 0%,
+    rgba(193, 222, 203, 0.8) 100%
   );
   backdrop-filter: blur(22px) saturate(145%);
   -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow:
-    0 10px 28px rgba(15, 65, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 12px 30px rgba(15, 65, 42, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .glass-aqua {
   background: linear-gradient(
     145deg,
-    rgba(116, 212, 209, 0.32) 0%,
-    rgba(255, 255, 255, 0.78) 65%,
-    rgba(207, 228, 213, 0.42) 100%
+    rgba(104, 208, 205, 0.34) 0%,
+    rgba(255, 255, 255, 0.74) 64%,
+    rgba(204, 229, 213, 0.44) 100%
   );
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
   box-shadow:
-    0 10px 28px rgba(20, 120, 120, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 12px 30px rgba(20, 120, 120, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
 }
 
 .glass-dark {
   background: rgba(17, 18, 20, 0.88);
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 16px 36px rgba(17, 18, 20, 0.16);
 }
 
 .bike-floor-shadow {
   background: radial-gradient(
     ellipse at center,
-    rgba(17, 18, 20, 0.16) 0%,
+    rgba(17, 18, 20, 0.18) 0%,
     rgba(17, 18, 20, 0.04) 48%,
     transparent 74%
   );

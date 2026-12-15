@@ -40,119 +40,112 @@ export default function HomePage() {
 
   return (
     <div className="w-full overflow-x-clip">
-      {/* 1. FROSTED GLASS STUDIO HERO (Clean, airy, zero clutter) */}
-      <section className="px-4 pt-6 sm:px-8 lg:px-10">
-        <div className="glass-ice relative mx-auto max-w-[1280px] overflow-hidden">
-          {/* Subtle ambient translucent teal & sage orbs inside the glass stage */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#5ECBC6]/20 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-[#CFE4D5]/45 blur-3xl"
-          />
+      {/* 1. FRAMELESS OPEN HERO — flows seamlessly from the top navbar */}
+      <section className="relative px-5 pb-10 pt-4 sm:px-8 lg:px-10 lg:pb-14 lg:pt-6">
+        <div className="relative mx-auto grid min-h-[500px] max-w-[1280px] items-center gap-10 lg:min-h-[550px] lg:grid-cols-12">
+          {/* Left Copy Column */}
+          <div className="relative z-10 lg:col-span-5">
+            <span className="vz-btn-asym inline-block bg-[#D9F95F] px-3.5 py-1 text-xs font-semibold text-[#111214]">
+              Bộ sưu tập 2026
+            </span>
 
-          <div className="relative z-10 grid min-h-[520px] items-center gap-8 px-6 py-12 sm:px-12 lg:min-h-[560px] lg:grid-cols-12 lg:px-14 lg:py-14">
-            {/* Left Column */}
-            <div className="lg:col-span-5">
-              <span className="inline-block bg-[#D9F95F] px-3 py-1 text-xs font-semibold text-[#111214]">
-                Bộ sưu tập 2026
-              </span>
+            <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight text-[#111214] sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
+              {currentSlide.title}
+            </h1>
+            <p className="font-display mt-2.5 text-base font-normal tracking-[0.2em] text-[#4B5563] uppercase sm:text-lg">
+              {currentSlide.subtitle}
+            </p>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6B7280]">
+              {currentSlide.description}
+            </p>
 
-              <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight text-[#111214] sm:text-5xl">
-                {currentSlide.title}
-              </h1>
-              <p className="font-display mt-2 text-base font-normal tracking-[0.18em] text-[#4B5563] uppercase sm:text-lg">
-                {currentSlide.subtitle}
-              </p>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6B7280]">
-                {currentSlide.description}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link
-                  to={`/products/${currentSlide.productSlug}`}
-                  className="inline-flex items-center gap-3 bg-[#111214] px-6 py-3.5 text-xs font-medium text-white transition hover:bg-[#1f2937]"
-                >
-                  <span>{currentSlide.ctaText}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />
-                </Link>
-                <Link
-                  to="/products"
-                  className="inline-flex items-center gap-1 border border-white/90 bg-white/80 px-5 py-3.5 text-xs font-medium text-[#111214] backdrop-blur-md transition hover:bg-white"
-                >
-                  <span>{currentSlide.secondaryText}</span>
-                  <ChevronRight className="h-3.5 w-3.5 text-neutral-500" />
-                </Link>
-              </div>
-
-              {/* Minimal Carousel Controls */}
-              <div className="mt-12 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={prevSlide}
-                  className="flex h-9 w-9 items-center justify-center border border-white/90 bg-white/80 text-[#111214] backdrop-blur-md transition hover:bg-[#111214] hover:text-white"
-                  aria-label="Mẫu xe trước"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={nextSlide}
-                  className="flex h-9 w-9 items-center justify-center border border-white/90 bg-white/80 text-[#111214] backdrop-blur-md transition hover:bg-[#111214] hover:text-white"
-                  aria-label="Mẫu xe tiếp theo"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-                <span className="ml-3 text-xs font-medium text-neutral-500">
-                  {currentSlide.badge}
-                </span>
-              </div>
+            {/* Sculpted Asymmetric CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                to={`/products/${currentSlide.productSlug}`}
+                className="vz-btn-asym inline-flex items-center gap-3 bg-[#111214] px-6 py-3.5 text-xs font-medium text-white shadow-[0_10px_24px_rgba(17,18,20,0.16)] transition hover:opacity-90"
+              >
+                <span>{currentSlide.ctaText}</span>
+                <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />
+              </Link>
+              <Link
+                to="/products"
+                className="vz-btn-asym glass-panel inline-flex items-center gap-1.5 px-5 py-3.5 text-xs font-medium text-[#111214] transition hover:bg-white"
+              >
+                <span>{currentSlide.secondaryText}</span>
+                <ChevronRight className="h-3.5 w-3.5 text-neutral-500" />
+              </Link>
             </div>
 
-            {/* Right Cutout Bike Column */}
-            <div className="relative flex flex-col items-center justify-center lg:col-span-7">
-              <div className="relative flex w-full max-w-[640px] items-center justify-center">
-                <img
-                  key={currentSlide.image}
-                  src={currentSlide.image}
-                  alt={`${currentSlide.title} ${currentSlide.subtitle}`}
-                  fetchPriority="high"
-                  width={900}
-                  height={620}
-                  className="relative z-10 max-h-[410px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.12)] transition-all duration-500 sm:max-h-[450px]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="bike-floor-shadow absolute -bottom-3 left-1/2 z-0 h-9 w-[72%] -translate-x-1/2 rounded-full"
-                />
-              </div>
+            {/* Minimal Floating Carousel Controls */}
+            <div className="mt-12 flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={prevSlide}
+                className="vz-btn-asym glass-panel flex h-9 w-9 items-center justify-center text-[#111214] transition hover:bg-[#111214] hover:text-white"
+                aria-label="Mẫu xe trước"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                className="vz-btn-asym glass-panel flex h-9 w-9 items-center justify-center text-[#111214] transition hover:bg-[#111214] hover:text-white"
+                aria-label="Mẫu xe tiếp theo"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              <span className="ml-2 text-xs font-medium text-neutral-500">
+                {currentSlide.badge}
+              </span>
+            </div>
+          </div>
+
+          {/* Right Cutout Bike Column — floating directly in open light */}
+          <div className="relative flex flex-col items-center justify-center lg:col-span-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-6 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#5ECBC6]/20 blur-3xl"
+            />
+            <div className="relative flex w-full max-w-[660px] items-center justify-center">
+              <img
+                key={currentSlide.image}
+                src={currentSlide.image}
+                alt={`${currentSlide.title} ${currentSlide.subtitle}`}
+                fetchPriority="high"
+                width={900}
+                height={620}
+                className="relative z-10 max-h-[430px] w-auto object-contain drop-shadow-[0_22px_32px_rgba(15,23,42,0.14)] transition-all duration-500 sm:max-h-[480px]"
+              />
+              <div
+                aria-hidden="true"
+                className="bike-floor-shadow absolute -bottom-3 left-1/2 z-0 h-10 w-[72%] -translate-x-1/2 rounded-full"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. FROSTED GLASS BRAND STRIP */}
-      <section aria-label="Thương hiệu đối tác" className="px-4 pt-5 sm:px-8 lg:px-10">
-        <div className="glass-panel mx-auto grid max-w-[1280px] grid-cols-2 items-center gap-4 px-6 py-6 sm:grid-cols-3 lg:grid-cols-6">
+      {/* 2. FRAMELESS PARTNER BRAND STRIP (floats cleanly without a rectangular box) */}
+      <section aria-label="Thương hiệu đối tác" className="px-5 py-6 sm:px-8 lg:px-10">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-2 items-center gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {BRANDS.map((brand) => (
             <Link
               key={brand.id}
               to={`/products?brand=${brand.id}`}
-              className="group flex flex-col items-center justify-center py-2 text-center transition hover:bg-white/70"
+              className="vz-btn-asym group flex flex-col items-center justify-center py-3 text-center opacity-70 transition hover:bg-white/55 hover:opacity-100"
             >
               <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#111214]">
                 {brand.name}
               </span>
-              <span className="mt-1 text-[10px] text-neutral-400">{brand.tagline}</span>
+              <span className="mt-1 text-[10px] text-neutral-500">{brand.tagline}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 3. FEATURED COLLECTIONS (Exact 5-card bento in Glass Ice, Sage, White & Aqua) */}
-      <section id="featured" className="px-4 py-16 sm:px-8 lg:px-10 lg:py-20">
+      {/* 3. FEATURED COLLECTIONS — SCULPTED ASYMMETRIC GLASS BENTO */}
+      <section id="featured" className="px-5 py-14 sm:px-8 lg:px-10 lg:py-18">
         <div className="mx-auto max-w-[1280px]">
           <div className="mb-8 flex items-end justify-between">
             <h2 className="font-display text-2xl font-medium tracking-tight text-[#111214] sm:text-3xl">
@@ -167,21 +160,21 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-2">
-            {/* Tall Left Card — Ice-Blue Frosted Glass (matching Cloud Sync card) */}
+            {/* Tall Left — Ice-Blue Glass (asymmetric diagonal) */}
             <Link
               to={fc.tall.link}
-              className="glass-ice group relative flex min-h-[380px] flex-col justify-between overflow-hidden p-7 transition duration-300 hover:-translate-y-0.5 md:row-span-2"
+              className="glass-ice vz-asym group relative flex min-h-[380px] flex-col justify-between overflow-hidden p-7 transition duration-300 hover:-translate-y-0.5 md:row-span-2"
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <span className="inline-block bg-[#D9F95F] px-2.5 py-0.5 text-xs font-semibold text-[#111214]">
+                  <span className="vz-btn-asym inline-block bg-[#D9F95F] px-3 py-0.5 text-xs font-semibold text-[#111214]">
                     {fc.tall.eyebrow}
                   </span>
                   <h3 className="font-display mt-3 text-lg font-medium text-[#111214]">
                     {fc.tall.title}
                   </h3>
                 </div>
-                <span className="flex h-8 w-8 items-center justify-center bg-white/80 text-[#111214] transition group-hover:bg-[#111214] group-hover:text-white">
+                <span className="vz-btn-asym flex h-8 w-8 items-center justify-center bg-white/80 text-[#111214] transition group-hover:bg-[#111214] group-hover:text-white">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </div>
@@ -201,14 +194,14 @@ export default function HomePage() {
               </div>
             </Link>
 
-            {/* Middle Top Card — Mint-Sage Frosted Glass (matching BACKUP 76.09 GB card) */}
+            {/* Middle Top — Mint-Sage Glass (counter-diagonal asymmetric) */}
             <Link
               to={fc.topMid.link}
-              className="glass-sage group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6 transition duration-300 hover:-translate-y-0.5"
+              className="glass-sage vz-asym-alt group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6 transition duration-300 hover:-translate-y-0.5"
             >
               <div className="flex h-full flex-col justify-between">
                 <div>
-                  <span className="inline-block bg-[#D9F95F] px-2.5 py-0.5 text-xs font-semibold text-[#111214]">
+                  <span className="vz-btn-asym inline-block bg-[#D9F95F] px-2.5 py-0.5 text-xs font-semibold text-[#111214]">
                     {fc.topMid.eyebrow}
                   </span>
                   <h3 className="font-display mt-3 max-w-[145px] text-sm font-medium leading-snug text-[#111214]">
@@ -227,10 +220,10 @@ export default function HomePage() {
               />
             </Link>
 
-            {/* Right Top Card — Pure White Frosted Glass */}
+            {/* Right Top — Frosted White Glass (asymmetric diagonal) */}
             <Link
               to={fc.topRight.link}
-              className="glass-panel group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6 transition duration-300 hover:-translate-y-0.5"
+              className="glass-panel vz-asym group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6 transition duration-300 hover:-translate-y-0.5"
             >
               <div className="flex h-full flex-col justify-between">
                 <div>
@@ -251,10 +244,10 @@ export default function HomePage() {
               />
             </Link>
 
-            {/* Middle Bottom Card — Pure White Frosted Glass */}
+            {/* Middle Bottom — Frosted White Glass (counter-diagonal) */}
             <Link
               to={fc.bottomMid.link}
-              className="glass-panel group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6 transition duration-300 hover:-translate-y-0.5"
+              className="glass-panel vz-asym-alt group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6 transition duration-300 hover:-translate-y-0.5"
             >
               <div className="flex h-full flex-col justify-between">
                 <div>
@@ -277,14 +270,14 @@ export default function HomePage() {
               />
             </Link>
 
-            {/* Right Bottom Card — Translucent Aqua-Teal Frosted Glass (matching Phân tích Dữ liệu) */}
+            {/* Right Bottom — Translucent Aqua Glass (asymmetric diagonal) */}
             <Link
               to={fc.bottomRight.link}
-              className="glass-aqua group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6 transition duration-300 hover:-translate-y-0.5"
+              className="glass-aqua vz-asym group relative flex min-h-[210px] items-center justify-between gap-4 overflow-hidden p-6 transition duration-300 hover:-translate-y-0.5"
             >
               <div className="flex h-full flex-col justify-between">
                 <div>
-                  <span className="inline-block bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-[#111214]">
+                  <span className="vz-btn-asym inline-block bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-[#111214]">
                     {fc.bottomRight.eyebrow}
                   </span>
                   <h3 className="font-display mt-2.5 max-w-[140px] text-sm font-medium leading-snug text-[#111214]">
@@ -306,7 +299,7 @@ export default function HomePage() {
 
           <Link
             to="/products"
-            className="mt-5 flex w-full items-center justify-center gap-2 bg-[#111214] py-4 font-display text-xs font-medium uppercase tracking-[0.18em] text-white transition hover:bg-[#1f2937]"
+            className="vz-btn-asym mt-6 flex w-full items-center justify-center gap-2 bg-[#111214] py-4 font-display text-xs font-medium uppercase tracking-[0.18em] text-white transition hover:opacity-90"
           >
             <span>{siteConfig.featuredCta}</span>
             <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />
@@ -314,8 +307,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. ABOUT US — CLEAN GLASS SPLIT GRID */}
-      <section id="about-us" className="px-4 pb-16 sm:px-8 lg:px-10 lg:pb-20">
+      {/* 4. ABOUT US — ASYMMETRIC GLASS SPLIT */}
+      <section id="about-us" className="px-5 pb-16 sm:px-8 lg:px-10 lg:pb-20">
         <div className="mx-auto max-w-[1280px]">
           <h2 className="font-display mb-8 text-2xl font-medium tracking-tight text-[#111214] sm:text-3xl">
             {siteConfig.aboutTitle}
@@ -323,7 +316,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Left Large Story Card */}
-            <div className="group relative flex min-h-[360px] flex-col items-center justify-center overflow-hidden bg-[#111214] px-8 py-14 text-center text-white lg:col-span-7">
+            <div className="vz-asym group relative flex min-h-[360px] flex-col items-center justify-center overflow-hidden bg-[#111214] px-8 py-14 text-center text-white lg:col-span-7">
               <img
                 src="/editorial/moment-trail.jpg"
                 alt="Hành trình Velozone Cycling"
@@ -338,7 +331,7 @@ export default function HomePage() {
                 </p>
                 <Link
                   to="/products"
-                  className="mt-7 inline-flex items-center gap-2 bg-white px-7 py-3 font-display text-xs font-medium text-[#111214] transition hover:bg-[#D9F95F]"
+                  className="vz-btn-asym mt-7 inline-flex items-center gap-2 bg-white px-7 py-3 font-display text-xs font-medium text-[#111214] transition hover:bg-[#D9F95F]"
                 >
                   <span>{siteConfig.storyCta}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -346,17 +339,16 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Stacked Glass Cards */}
+            {/* Right Stacked Asymmetric Glass Cards */}
             <div className="grid gap-5 lg:col-span-5">
-              {/* Top: Mint-Sage Frosted Glass Newsletter */}
-              <div className="glass-sage flex min-h-[172px] flex-col items-center justify-center px-6 py-9 text-center text-[#111214]">
+              <div className="glass-sage vz-asym-alt flex min-h-[172px] flex-col items-center justify-center px-6 py-9 text-center text-[#111214]">
                 <div className="w-full max-w-sm">
                   <h3 className="font-display text-base font-medium">
                     {siteConfig.newsletterTitle}
                   </h3>
                   <form
                     onSubmit={handleNewsletterSubmit}
-                    className="mt-4 flex flex-col gap-2 sm:flex-row sm:gap-0"
+                    className="mt-4 flex flex-col gap-2 sm:flex-row"
                   >
                     <label htmlFor="about-newsletter-email" className="visually-hidden">
                       Địa chỉ email của bạn
@@ -371,11 +363,11 @@ export default function HomePage() {
                       value={newsletterEmail}
                       onChange={(e) => setNewsletterEmail(e.target.value)}
                       placeholder="Email của bạn"
-                      className="flex-1 border border-white/90 bg-white/85 px-3.5 py-2.5 text-xs text-[#111214] placeholder:text-neutral-400 focus:border-[#111214] focus:outline-none"
+                      className="vz-btn-asym flex-1 bg-white/85 px-4 py-2.5 text-xs text-[#111214] placeholder:text-neutral-400 focus:bg-white focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="bg-[#111214] px-5 py-2.5 font-display text-xs font-medium text-white transition hover:bg-[#1f2937]"
+                      className="vz-btn-asym bg-[#111214] px-5 py-2.5 font-display text-xs font-medium text-white transition hover:opacity-90"
                     >
                       {siteConfig.newsletterCta}
                     </button>
@@ -383,8 +375,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Bottom: Ice-Blue Frosted Glass Community */}
-              <div className="glass-ice flex min-h-[172px] flex-col items-center justify-center px-6 py-9 text-center text-[#111214]">
+              <div className="glass-ice vz-asym flex min-h-[172px] flex-col items-center justify-center px-6 py-9 text-center text-[#111214]">
                 <h3 className="font-display text-base font-medium">{siteConfig.communityTitle}</h3>
                 <p className="mt-1 text-xs text-neutral-500">
                   Kết nối cùng cộng đồng đạp xe Velozone mỗi tuần
@@ -399,7 +390,7 @@ export default function HomePage() {
                       key={label}
                       href="#moments"
                       aria-label={label}
-                      className="flex h-9 w-9 items-center justify-center border border-white/90 bg-white/85 text-[#111214] transition hover:bg-[#111214] hover:text-[#D9F95F]"
+                      className="vz-btn-asym flex h-9 w-9 items-center justify-center bg-white/85 text-[#111214] transition hover:bg-[#111214] hover:text-[#D9F95F]"
                     >
                       <Icon className="h-4 w-4" />
                     </a>
@@ -411,24 +402,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SHARE YOUR MOMENTS — CLEAN FROSTED GLASS CARDS */}
-      <section id="moments" className="px-4 pb-24 sm:px-8 lg:px-10">
+      {/* 5. SHARE YOUR MOMENTS — ASYMMETRIC GLASS CARDS */}
+      <section id="moments" className="px-5 pb-24 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-[1280px]">
           <h2 className="font-display mb-8 text-2xl font-medium tracking-tight text-[#111214] sm:text-3xl">
             {siteConfig.momentsTitle}
           </h2>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {siteConfig.moments.map((item) => {
+            {siteConfig.moments.map((item, idx) => {
               const liked = Boolean(likedIds[item.id])
               return (
                 <article
                   key={item.id}
-                  className="glass-panel overflow-hidden transition duration-300 hover:-translate-y-0.5"
+                  className={`glass-panel overflow-hidden transition duration-300 hover:-translate-y-0.5 ${
+                    idx % 2 === 0 ? 'vz-asym' : 'vz-asym-alt'
+                  }`}
                 >
-                  <div className="flex items-center justify-between px-4 py-3">
+                  <div className="flex items-center justify-between px-5 py-3.5">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center bg-[#111214] text-[10px] font-semibold uppercase text-[#D9F95F]">
+                      <span className="vz-btn-asym flex h-6 w-6 items-center justify-center bg-[#111214] text-[10px] font-semibold uppercase text-[#D9F95F]">
                         {item.handle.slice(1, 2)}
                       </span>
                       <span className="text-xs font-medium text-[#111214]">{item.handle}</span>
@@ -436,21 +429,23 @@ export default function HomePage() {
                     <InstagramIcon className="h-3.5 w-3.5 text-neutral-400" />
                   </div>
 
-                  <div
-                    className={`aspect-square w-full overflow-hidden ${
-                      item.studioSurface
-                        ? 'flex items-center justify-center bg-white/60 p-6'
-                        : 'bg-neutral-100'
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.caption}
-                      loading="lazy"
-                      className={`h-full w-full transition duration-500 hover:scale-105 ${
-                        item.studioSurface ? 'object-contain' : 'object-cover'
+                  <div className="px-3">
+                    <div
+                      className={`vz-asym-sm aspect-square w-full overflow-hidden ${
+                        item.studioSurface
+                          ? 'flex items-center justify-center bg-white/60 p-6'
+                          : 'bg-neutral-100'
                       }`}
-                    />
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.caption}
+                        loading="lazy"
+                        className={`h-full w-full transition duration-500 hover:scale-105 ${
+                          item.studioSurface ? 'object-contain' : 'object-cover'
+                        }`}
+                      />
+                    </div>
                   </div>
 
                   <div className="p-4">
