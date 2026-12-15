@@ -1,95 +1,261 @@
-import { Bike, ShoppingCart, User, Shield } from 'lucide-react'
-import { Link, NavLink } from 'react-router-dom'
+import { Menu, Search, ShoppingBag, SlidersHorizontal, User, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import BrandWordmark from '@/components/common/BrandWordmark'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useCartStore } from '@/store/useCartStore'
+import { useMockStore } from '@/store/useMockStore'
 
 export default function Header() {
+  const navigate = useNavigate()
+  const location = useLocation()
   const { user, logout } = useAuthStore()
-  const { totalQuantity } = useCartStore()
+  const totalQuantity = useCartStore((s) => s.totalQuantity)
+  const brandName = useMockStore((s) => s.siteConfig.brandName)
+  const toggleEditor = useMockStore((s) => s.toggleEditor)
+  const showToast = useMockStore((s) => s.showToast)
 
-  const navClass = ({ isActive }) =>
-    isActive
-      ? 'text-emerald-600 font-semibold'
-      : 'text-slate-600 hover:text-emerald-600 transition-colors'
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const params = new URLSearchParams(location.search)
+  const currentCat = params.get('category')
+
+  const isCatActive = (cat) => location.pathname === '/products' && currentCat === cat
+  const isAllCatalogActive = location.pathname === '/products' && !currentCat
+
+  const navClass = (active) =>
+    `whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
+      active
+        ? 'bg-[#111214] text-white'
+        : 'text-[#374151] hover:text-[#111214]'
+    }`
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault()
+    const q = searchQuery.trim()
+    navigate(q ? `/products?search=${encodeURIComponent(q)}` : '/products')
+    setSearchOpen(false)
+  }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2 text-lg font-bold text-slate-900">
-          <Bike className="h-6 w-6 text-emerald-600" />
-          <span>BikeShop</span>
+    <header
+      className={`sticky top-0 z-40 transition-colors duration-200 ${
+        scrolled ? 'bg-[#F3F5F9]/88 backdrop-blur-md' : 'bg-transparent'
+      }`}
+    >
+      <div className="mx-auto flex h-[78px] max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
+        {/* Left: Bold Typographic Velozone Wordmark */}
+        <Link
+          to="/"
+          className="flex shrink-0 items-center text-[#111214] transition hover:opacity-80"
+          aria-label={brandName}
+        >
+          <BrandWordmark name={brandName} size="md" />
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm md:flex">
-          <NavLink to="/" end className={navClass}>
+        {/* Center: Seamless Borderless Navigation directly over the canvas */}
+        <nav aria-label="Điều hướng chính" className="hidden items-center gap-2 lg:flex">
+          <NavLink to="/" end className={({ isActive }) => navClass(isActive)}>
             Trang chủ
           </NavLink>
-          <NavLink to="/products" className={navClass}>
+          <Link to="/products?category=bikes" className={navClass(isCatActive('bikes'))}>
             Xe đạp
-          </NavLink>
-          {user && (
-            <NavLink to="/orders" className={navClass}>
-              Đơn hàng
-            </NavLink>
-          )}
-          {user?.role === 'admin' && (
-            <NavLink to="/admin" className={navClass}>
-              <span className="inline-flex items-center gap-1">
-                <Shield className="h-4 w-4" /> Quản trị
-              </span>
-            </NavLink>
-          )}
+          </Link>
+          <Link to="/products?category=equipment" className={navClass(isCatActive('equipment'))}>
+            Phụ kiện
+          </Link>
+          <Link to="/products?category=parts" className={navClass(isCatActive('parts'))}>
+            Phụ tùng
+          </Link>
+          <Link to="/products" className={navClass(isAllCatalogActive)}>
+            Danh mục
+          </Link>
+          <a
+            href="/#about-us"
+            className="whitespace-nowrap px-3.5 py-2 text-xs font-medium text-[#374151] transition hover:text-[#111214]"
+          >
+            Liên hệ
+          </a>
         </nav>
 
-        <div className="flex items-center gap-3">
+        {/* Right: Clean Floating Utility Controls (zero boxy borders) */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <button
+            type="button"
+            onClick={toggleEditor}
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-lg bg-white/65 px-3.5 py-2 text-xs font-medium text-[#111214] transition-colors hover:bg-[#D9F95F] sm:inline-flex"
+            title="Chỉnh sửa nhanh nội dung Mock UI"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>Chỉnh sửa</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSearchOpen((v) => !v)}
+            className="flex h-9 w-9 items-center justify-center text-[#111214] transition hover:opacity-65"
+            aria-label="Tìm kiếm sản phẩm"
+            aria-expanded={searchOpen}
+          >
+            <Search className="h-[18px] w-[18px] stroke-[1.75]" />
+          </button>
+
+          {user ? (
+            <div className="hidden items-center gap-2 sm:flex">
+              <Link
+                to="/profile"
+                className="flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[#111214] transition hover:opacity-70"
+                title={user.email}
+              >
+                <User className="h-4 w-4" />
+                <span className="max-w-[90px] truncate">{user.name}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  logout()
+                  showToast('Đã đăng xuất tài khoản', 'info')
+                }}
+                className="text-xs text-neutral-500 transition hover:text-[#111214]"
+              >
+                Thoát
+              </button>
+            </div>
+          ) : (
+            <Link
+              to="/login"
+              className="flex h-9 w-9 items-center justify-center text-[#111214] transition hover:opacity-65"
+              aria-label="Đăng nhập hoặc đăng ký"
+              title="Đăng nhập / Đăng ký"
+            >
+              <User className="h-[18px] w-[18px] stroke-[1.75]" />
+            </Link>
+          )}
+
           <Link
             to="/cart"
-            className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-emerald-600"
-            aria-label="Giỏ hàng"
+            className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-[#111214] text-white transition hover:opacity-85"
+            aria-label={`Giỏ hàng (${totalQuantity} sản phẩm)`}
           >
-            <ShoppingCart className="h-5 w-5" />
+            <ShoppingBag className="h-[17px] w-[17px] stroke-[1.75]" />
             {totalQuantity > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-600 px-1 text-xs font-semibold text-white">
+              <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D9F95F] px-1 text-[10px] font-bold text-[#111214]">
                 {totalQuantity}
               </span>
             )}
           </Link>
 
-          {user ? (
-            <div className="flex items-center gap-2">
-              <Link
-                to="/profile"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="flex h-9 w-9 items-center justify-center text-[#111214] lg:hidden"
+            aria-label="Mở menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Floating Glass Search Bar */}
+      {searchOpen && (
+        <div className="px-5 pb-4 sm:px-8 lg:px-10">
+          <search className="glass-panel mx-auto max-w-[1280px] rounded-xl px-4 py-2.5">
+            <form onSubmit={handleSearchSubmit} className="flex items-center gap-2.5">
+              <label htmlFor="header-search" className="visually-hidden">
+                Tìm kiếm xe đạp và phụ kiện
+              </label>
+              <Search className="h-4 w-4 text-neutral-400" />
+              <input
+                id="header-search"
+                type="search"
+                name="q"
+                autoFocus
+                spellCheck="false"
+                enterKeyHint="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Tìm Homesheel, Fascino, Shimano Deore, túi Rockbros..."
+                className="w-full bg-transparent py-1 text-sm text-[#111214] placeholder:text-neutral-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="rounded-lg bg-[#111214] px-5 py-2 text-xs font-medium text-white transition hover:opacity-85"
               >
-                <User className="h-4 w-4" />
-                <span className="hidden sm:inline">{user.name}</span>
-              </Link>
+                Tìm
+              </button>
               <button
                 type="button"
-                onClick={logout}
-                className="rounded-lg px-3 py-1.5 text-sm font-medium text-rose-600 hover:bg-rose-50"
+                onClick={() => setSearchOpen(false)}
+                className="p-1.5 text-neutral-500 hover:text-[#111214]"
+                aria-label="Đóng tìm kiếm"
               >
-                Đăng xuất
+                <X className="h-4 w-4" />
               </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2">
+            </form>
+          </search>
+        </div>
+      )}
+
+      {/* Mobile Navigation */}
+      {mobileMenuOpen && (
+        <div className="px-5 pb-4 lg:hidden">
+          <nav className="glass-panel flex flex-col gap-2 rounded-2xl p-5">
+            {[
+              { to: '/', label: 'Trang chủ' },
+              { to: '/products?category=bikes', label: 'Xe đạp' },
+              { to: '/products?category=equipment', label: 'Phụ kiện' },
+              { to: '/products?category=parts', label: 'Phụ tùng' },
+              { to: '/products', label: 'Tất cả danh mục' },
+            ].map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 text-sm font-medium text-[#111214]"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-2 flex items-center gap-2.5">
               <Link
                 to="/login"
-                className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 rounded-lg bg-white/80 py-2.5 text-center text-xs font-medium text-[#111214]"
               >
                 Đăng nhập
               </Link>
               <Link
                 to="/register"
-                className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex-1 rounded-lg bg-[#111214] py-2.5 text-center text-xs font-medium text-white"
               >
                 Đăng ký
               </Link>
             </div>
-          )}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                toggleEditor()
+              }}
+              className="mt-1 flex items-center justify-center gap-2 rounded-lg bg-[#CFE4D5] py-2.5 text-xs font-medium text-[#111214]"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              Mở trình chỉnh sửa UI Mock
+            </button>
+          </nav>
         </div>
-      </div>
+      )}
     </header>
   )
 }

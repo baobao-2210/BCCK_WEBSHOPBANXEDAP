@@ -19,6 +19,22 @@ export const useAuthStore = create((set) => ({
     set({ user, token })
   },
 
+  mockLogin: ({ email, name }) => {
+    const user = {
+      id: 101,
+      name: name || email.split('@')[0] || 'Khách hàng Velozone',
+      email,
+      role: email.toLowerCase().includes('admin') ? 'admin' : 'customer',
+      phone: '0909 888 666',
+      address: '128 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh',
+    }
+    const token = `mock-jwt-${Date.now()}`
+    localStorage.setItem('access_token', token)
+    localStorage.setItem('auth_user', JSON.stringify(user))
+    set({ user, token })
+    return user
+  },
+
   setUser: (user) => {
     if (user) localStorage.setItem('auth_user', JSON.stringify(user))
     set({ user })

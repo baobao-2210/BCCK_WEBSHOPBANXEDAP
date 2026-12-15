@@ -1,22 +1,39 @@
-export default function Toast({ message, type = 'info', onClose }) {
-  if (!message) return null
+import { CheckCircle2, Info, X } from 'lucide-react'
+import { useEffect } from 'react'
+import { useMockStore } from '@/store/useMockStore'
 
-  const styles = {
-    info: 'bg-slate-900 text-white',
-    success: 'bg-emerald-600 text-white',
-    error: 'bg-rose-600 text-white',
-  }
+export default function Toast() {
+  const toast = useMockStore((s) => s.toast)
+  const clearToast = useMockStore((s) => s.clearToast)
+
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(clearToast, 3200)
+    return () => clearTimeout(timer)
+  }, [toast, clearToast])
+
+  if (!toast) return null
 
   return (
-    <div className="fixed right-4 top-20 z-50">
-      <div className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm shadow-lg ${styles[type] || styles.info}`}>
-        <span>{message}</span>
-        {onClose && (
-          <button type="button" onClick={onClose} className="font-bold opacity-80 hover:opacity-100">
-            ×
-          </button>
-        )}
-      </div>
+    <div
+      role="status"
+      aria-live="polite"
+      className="glass-dark fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl px-5 py-3 text-sm text-white"
+    >
+      {toast.type === 'info' ? (
+        <Info className="h-4 w-4 shrink-0 text-[#D9F95F]" />
+      ) : (
+        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D9F95F]" />
+      )}
+      <span className="font-medium">{toast.message}</span>
+      <button
+        type="button"
+        onClick={clearToast}
+        className="ml-2 p-1 text-neutral-400 transition hover:text-white"
+        aria-label="Đóng thông báo"
+      >
+        <X className="h-3.5 w-3.5" />
+      </button>
     </div>
   )
 }

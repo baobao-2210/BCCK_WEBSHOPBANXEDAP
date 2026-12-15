@@ -7,7 +7,8 @@ export default function ChatbotWidget() {
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      message: 'Xin chào! Mình là trợ lý tư vấn xe đạp BikeShop. Bạn cần tìm dòng xe nào?',
+      message:
+        'Xin chào! Tôi là trợ lý tư vấn Velozone. Bạn cần tìm dòng xe hay chọn size khung theo chiều cao?',
     },
   ])
 
@@ -15,60 +16,81 @@ export default function ChatbotWidget() {
     e.preventDefault()
     if (!input.trim()) return
     const text = input.trim()
+    const lower = text.toLowerCase()
+
+    let reply =
+      'Bạn có thể tham khảo Homesheel Trailblazer B1 (size M cho 1m60–1m75) hoặc Fascino 328 có sẵn baga & chắn bùn trong mục Xe đạp.'
+    if (lower.includes('size') || lower.includes('cao') || lower.includes('1m')) {
+      reply =
+        'Gợi ý chọn khung chuẩn: 1m55–1m65 chọn Size S, 1m65–1m76 chọn Size M, trên 1m76 chọn Size L.'
+    } else if (lower.includes('giá') || lower.includes('rẻ') || lower.includes('triệu')) {
+      reply =
+        'Xe địa hình có giá từ 4.890.000đ đến 6.950.000đ, miễn phí giao hàng từ 5.000.000đ. Nhập mã VELO10 để giảm 10%.'
+    } else if (lower.includes('túi') || lower.includes('phụ kiện') || lower.includes('yên')) {
+      reply =
+        'Phụ kiện nổi bật: Túi Rockbros H45 (1.290.000đ), Yên Giant Ergo Contact (1.450.000đ) và Bộ Shimano Deore 11-Speed giảm 25%.'
+    }
+
     setMessages((prev) => [
       ...prev,
       { sender: 'user', message: text },
-      {
-        sender: 'bot',
-        message: 'TODO (AI): Kết nối API POST /api/v1/chatbot/message để tư vấn sản phẩm từ DB.',
-      },
+      { sender: 'bot', message: reply },
     ])
     setInput('')
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-5 right-5 z-40">
       {open ? (
-        <div className="flex h-[440px] w-80 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-96">
-          <div className="flex items-center justify-between bg-emerald-600 px-4 py-3 text-white">
-            <span className="text-sm font-semibold">Tư vấn chọn xe đạp (AI)</span>
+        <div className="glass-panel flex h-[420px] w-80 flex-col overflow-hidden rounded-2xl sm:w-96">
+          <div className="flex items-center justify-between bg-[#111214] px-5 py-3.5 text-white">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#D9F95F]" />
+              <span className="font-display text-xs font-semibold">Velozone AI</span>
+            </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-lg p-1 hover:bg-emerald-700"
-              aria-label="Đóng chat"
+              className="p-1 text-neutral-400 transition hover:text-white"
+              aria-label="Đóng khung chat"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
-          <div className="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
+
+          <div className="flex-1 space-y-3 overflow-y-auto p-4 text-xs leading-relaxed">
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`max-w-[85%] rounded-xl px-3 py-2 ${
+                className={`max-w-[85%] rounded-xl px-3.5 py-2.5 ${
                   m.sender === 'user'
-                    ? 'ml-auto bg-emerald-600 text-white'
-                    : 'bg-slate-100 text-slate-800'
+                    ? 'ml-auto bg-[#111214] text-white'
+                    : 'bg-white/85 text-[#111214]'
                 }`}
               >
                 {m.message}
               </div>
             ))}
           </div>
-          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-slate-200 p-3">
+
+          <form onSubmit={handleSubmit} className="flex gap-2 bg-white/75 p-3">
+            <label htmlFor="chatbot-input" className="visually-hidden">
+              Nhập câu hỏi tư vấn
+            </label>
             <input
+              id="chatbot-input"
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Hỏi về xe đạp, chiều cao, ngân sách..."
-              className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+              placeholder="Hỏi về size xe, giá, phụ kiện..."
+              className="flex-1 rounded-lg bg-white px-3.5 py-2 text-xs text-[#111214] focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-lg bg-emerald-600 p-2 text-white hover:bg-emerald-700"
-              aria-label="Gửi"
+              className="rounded-lg bg-[#111214] px-3.5 py-2 text-[#D9F95F] transition hover:opacity-90"
+              aria-label="Gửi tin nhắn"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-3.5 w-3.5" />
             </button>
           </form>
         </div>
@@ -76,10 +98,10 @@ export default function ChatbotWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg transition hover:bg-emerald-700"
-          aria-label="Mở Chatbot tư vấn"
+          className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#111214] text-[#D9F95F] shadow-lg transition hover:opacity-90"
+          aria-label="Mở trợ lý tư vấn chọn xe"
         >
-          <MessageCircle className="h-6 w-6" />
+          <MessageCircle className="h-5 w-5 stroke-[1.8]" />
         </button>
       )}
     </div>

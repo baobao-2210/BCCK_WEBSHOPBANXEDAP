@@ -2,31 +2,48 @@ import { formatCurrency, getEffectivePrice } from '@/utils/format'
 
 export default function VariantSelector({ variants = [], selectedId, onSelect }) {
   if (!variants.length) {
-    return <p className="text-sm text-slate-500">Chưa có biến thể nào.</p>
+    return <p className="text-xs text-neutral-500">Chưa có phiên bản khả dụng.</p>
   }
 
   return (
-    <div className="space-y-2">
-      <p className="text-sm font-medium text-slate-700">Chọn phiên bản (Màu / Size)</p>
-      <div className="flex flex-wrap gap-2">
+    <div className="space-y-3">
+      <p className="text-xs font-medium text-neutral-500">Chọn phiên bản (Màu / Kích cỡ)</p>
+
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {variants.map((variant) => {
           const isSelected = variant.id === selectedId
+          const outOfStock = (variant.stock ?? 0) <= 0
           return (
             <button
               key={variant.id}
               type="button"
-              disabled={variant.stock <= 0}
+              disabled={outOfStock}
               onClick={() => onSelect?.(variant)}
-              className={`rounded-lg border px-3 py-2 text-left text-xs transition ${
+              aria-pressed={isSelected}
+              className={`flex items-start justify-between gap-3 rounded-xl px-4 py-3 text-left transition ${
                 isSelected
-                  ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                  ? 'bg-[#CFE4D5]/75 text-[#111214] ring-1 ring-[#111214]'
+                  : 'bg-white/80 text-[#374151] hover:bg-white'
               } disabled:cursor-not-allowed disabled:opacity-40`}
             >
-              <div className="font-semibold">
-                {variant.color} — {variant.size}
+              <div className="flex items-start gap-2.5">
+                <span
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 border border-black/20"
+                  style={{ backgroundColor: variant.colorHex || '#111214' }}
+                />
+                <div>
+                  <div className="text-xs font-semibold text-[#111214]">{variant.color}</div>
+                  <div className="mt-0.5 text-[11px] text-neutral-500">{variant.size}</div>
+                </div>
               </div>
-              <div className="text-slate-500">{formatCurrency(getEffectivePrice(variant))}</div>
+              <div className="text-right">
+                <div className="font-display text-xs font-semibold text-[#111214]">
+                  {formatCurrency(getEffectivePrice(variant))}
+                </div>
+                <div className="mt-0.5 text-[10px] text-neutral-500">
+                  {outOfStock ? 'Hết hàng' : `Còn ${variant.stock}`}
+                </div>
+              </div>
             </button>
           )
         })}

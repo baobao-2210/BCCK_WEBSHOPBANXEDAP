@@ -28,6 +28,8 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'products', element: <ProductListPage /> },
       { path: 'products/:slug', element: <ProductDetailPage /> },
+      { path: 'cart', element: <CartPage /> },
+      { path: 'checkout', element: <CheckoutPage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
       { path: 'forgot-password', element: <ForgotPasswordPage /> },
@@ -35,8 +37,6 @@ const router = createBrowserRouter([
       {
         element: <AuthGuard />,
         children: [
-          { path: 'cart', element: <CartPage /> },
-          { path: 'checkout', element: <CheckoutPage /> },
           { path: 'orders', element: <OrderHistoryPage /> },
           { path: 'profile', element: <ProfilePage /> },
         ],
