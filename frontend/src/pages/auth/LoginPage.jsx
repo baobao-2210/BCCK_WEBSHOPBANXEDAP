@@ -39,17 +39,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="bg-[#FAF9F7] px-5 py-12 sm:px-8 lg:py-20">
-      <div className="mx-auto grid max-w-[1040px] overflow-hidden border border-neutral-200 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.06)] lg:grid-cols-12">
-        {/* Left Editorial Showcase Panel */}
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#242426] p-10 text-white lg:col-span-5 lg:flex">
+    <div className="bg-[#F5F6F8] px-4 py-12 sm:px-6 lg:py-16">
+      <div className="mx-auto grid max-w-[1040px] overflow-hidden rounded-[32px] border border-black/[0.06] bg-white shadow-[0_20px_50px_rgba(17,18,20,0.06)] lg:grid-cols-12">
+        {/* Left Clean Dark Showcase Panel */}
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#111214] p-10 text-white lg:col-span-5 lg:flex">
           <div className="relative z-10">
             <img
               src="/brand/velozone-logo-light.png"
               alt={brandName}
               className="h-11 w-auto object-contain"
             />
-            <h2 className="font-display mt-6 text-2xl font-light leading-snug tracking-wide">
+            <h2 className="font-display mt-6 text-2xl font-semibold leading-snug tracking-tight">
               Chào mừng trở lại với hành trình của bạn.
             </h2>
             <p className="mt-3 text-xs leading-relaxed text-neutral-400">
@@ -58,25 +58,25 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <div className="hero-studio-bg relative z-10 my-8 flex items-center justify-center p-6">
+          <div className="relative z-10 my-8 flex items-center justify-center rounded-3xl bg-[#DCECE2] p-6">
             <img
               src="/clean/homesheel-b1.png"
               alt="Homesheel Trailblazer B1"
-              className="relative z-10 max-h-52 w-auto object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.14)]"
+              className="relative z-10 max-h-52 w-auto object-contain drop-shadow-[0_12px_16px_rgba(17,18,20,0.14)]"
             />
           </div>
 
-          <p className="relative z-10 font-display text-[10px] uppercase tracking-[0.22em] text-neutral-500">
+          <p className="relative z-10 font-display text-[11px] font-medium uppercase tracking-[0.18em] text-[#D9F95F]">
             Velozone Cycling · Since 2016
           </p>
         </div>
 
         {/* Right Login Form Panel */}
         <div className="p-8 sm:p-12 lg:col-span-7">
-          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-bronze)]">
+          <span className="inline-block rounded-full bg-[#EEF7F1] px-3 py-1 font-display text-[11px] font-bold text-[#15803D]">
             Tài khoản thành viên
-          </p>
-          <h1 className="font-display mt-2 text-2xl font-semibold tracking-tight text-[#2B2B2B] sm:text-3xl">
+          </span>
+          <h1 className="font-display mt-3 text-2xl font-semibold tracking-tight text-[#111214] sm:text-3xl">
             Đăng nhập
           </h1>
           <p className="mt-2 text-sm text-neutral-500">
@@ -99,7 +99,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1.5 min-h-[48px] w-full border border-neutral-300 px-3.5 text-base sm:text-sm"
+                className="mt-1.5 min-h-[48px] w-full rounded-2xl border border-neutral-200 bg-[#F8F9FA] px-4 text-base focus:border-[#16A34A] focus:bg-white sm:text-sm"
               />
             </div>
 
@@ -110,7 +110,7 @@ export default function LoginPage() {
                 </label>
                 <Link
                   to="/forgot-password"
-                  className="text-xs text-neutral-500 transition hover:text-[var(--color-bronze)]"
+                  className="text-xs font-medium text-neutral-500 transition hover:text-[#16A34A]"
                 >
                   Quên mật khẩu?
                 </Link>
@@ -127,14 +127,14 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Nhập mật khẩu"
-                  className="min-h-[48px] w-full border border-neutral-300 px-3.5 pr-12 text-base sm:text-sm"
+                  className="min-h-[48px] w-full rounded-2xl border border-neutral-200 bg-[#F8F9FA] px-4 pr-12 text-base focus:border-[#16A34A] focus:bg-white sm:text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-pressed={showPassword}
                   aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-neutral-400 transition hover:text-[#2B2B2B]"
+                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-neutral-400 transition hover:bg-neutral-200/70 hover:text-[#111214]"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -147,7 +147,7 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  className="h-4 w-4 accent-[var(--color-bronze)]"
+                  className="h-4 w-4 accent-[#16A34A]"
                 />
                 <span>Ghi nhớ đăng nhập</span>
               </label>
@@ -155,7 +155,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="w-full bg-[var(--color-bronze)] py-3.5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[var(--color-bronze-dark)]"
+              className="w-full rounded-full bg-[#111214] py-3.5 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--color-accent)]"
             >
               Đăng nhập
             </button>
@@ -165,14 +165,14 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={handleQuickDemo}
-            className="mt-3 flex w-full items-center justify-center gap-2 border border-dashed border-[var(--color-bronze)] bg-[#FAF7F3] py-3 text-xs font-medium text-[var(--color-bronze-dark)] transition hover:bg-[#F3ECE3]"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#D9F95F] py-3 text-xs font-bold text-[#111214] transition hover:bg-[#c8eb49]"
           >
             <Sparkles className="h-3.5 w-3.5" />
             Đăng nhập nhanh với tài khoản Demo
           </button>
 
           <div className="relative my-6 text-center">
-            <span className="relative z-10 bg-white px-3 text-[11px] uppercase tracking-[0.16em] text-neutral-400">
+            <span className="relative z-10 bg-white px-3 text-[11px] font-medium uppercase tracking-wider text-neutral-400">
               Hoặc tiếp tục với
             </span>
             <div className="absolute inset-x-0 top-1/2 h-px bg-neutral-200" />
@@ -182,14 +182,14 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => handleSocialMock('Google')}
-              className="border border-neutral-300 py-3 font-display text-xs font-medium text-[#2B2B2B] transition hover:border-[#2B2B2B] hover:bg-[#FAF9F7]"
+              className="rounded-full border border-neutral-200 bg-[#F8F9FA] py-3 font-display text-xs font-semibold text-[#111214] transition hover:border-[#111214] hover:bg-white"
             >
               Google
             </button>
             <button
               type="button"
               onClick={() => handleSocialMock('Facebook')}
-              className="border border-neutral-300 py-3 font-display text-xs font-medium text-[#2B2B2B] transition hover:border-[#2B2B2B] hover:bg-[#FAF9F7]"
+              className="rounded-full border border-neutral-200 bg-[#F8F9FA] py-3 font-display text-xs font-semibold text-[#111214] transition hover:border-[#111214] hover:bg-white"
             >
               Facebook
             </button>
@@ -199,7 +199,7 @@ export default function LoginPage() {
             Chưa có tài khoản?{' '}
             <Link
               to="/register"
-              className="font-semibold text-[var(--color-bronze-dark)] underline-offset-4 hover:underline"
+              className="font-semibold text-[#16A34A] underline-offset-4 hover:underline"
             >
               Đăng ký ngay
             </Link>

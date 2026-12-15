@@ -39,7 +39,6 @@ export default function ProductDetailPage() {
     setQuantity(1)
   }
 
-  // Mock review form state
   const [reviewAuthor, setReviewAuthor] = useState('')
   const [reviewRating, setReviewRating] = useState(5)
   const [reviewComment, setReviewComment] = useState('')
@@ -84,40 +83,37 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="bg-white pb-24">
-      {/* Breadcrumb strip */}
-      <div className="border-b border-neutral-100 bg-[#FAF9F7]">
-        <nav
-          aria-label="Breadcrumb"
-          className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-2 px-5 py-4 text-xs text-neutral-500 sm:px-8 lg:px-14"
-        >
-          <Link to="/" className="transition hover:text-[#2B2B2B]">
+    <div className="bg-[#F5F6F8] pb-24">
+      {/* Breadcrumb */}
+      <div className="mx-auto max-w-[1280px] px-4 pt-6 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
+          <Link to="/" className="transition hover:text-[#111214]">
             Trang chủ
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <Link to="/products" className="transition hover:text-[#2B2B2B]">
+          <Link to="/products" className="transition hover:text-[#111214]">
             Danh mục
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <Link
             to={`/products?category=${product.category}`}
-            className="transition hover:text-[#2B2B2B]"
+            className="transition hover:text-[#111214]"
           >
             {product.categoryName}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <span className="font-medium text-[#2B2B2B]">{product.name}</span>
+          <span className="font-semibold text-[#111214]">{product.name}</span>
         </nav>
       </div>
 
-      {/* Main Showcase Section */}
-      <section className="mx-auto max-w-[1280px] px-5 pt-10 sm:px-8 lg:px-14">
-        <div className="grid gap-12 lg:grid-cols-12">
+      {/* Main Showcase Card */}
+      <section className="mx-auto max-w-[1280px] px-4 pt-5 sm:px-6 lg:px-8">
+        <div className="vz-card grid gap-10 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
           {/* Left: Studio Image Gallery */}
           <div className="lg:col-span-7">
-            <div className="hero-studio-bg relative flex aspect-[4/3] items-center justify-center overflow-hidden border border-neutral-200/70 p-8 sm:p-12">
+            <div className="hero-studio-bg relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[24px] border border-black/[0.05] p-8 sm:p-12">
               {product.badge && (
-                <span className="absolute left-5 top-5 z-10 bg-[#2B2B2B] px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
+                <span className="absolute left-5 top-5 z-10 rounded-full bg-[#D9F95F] px-3.5 py-1 font-display text-xs font-bold text-[#111214]">
                   {product.badge}
                 </span>
               )}
@@ -126,7 +122,7 @@ export default function ProductDetailPage() {
                 src={currentImg?.image_url}
                 alt={currentImg?.alt || product.name}
                 fetchPriority="high"
-                className={`relative z-10 max-h-full w-auto object-contain drop-shadow-[0_14px_18px_rgba(0,0,0,0.1)] transition duration-500 ${
+                className={`relative z-10 max-h-full w-auto object-contain drop-shadow-[0_14px_20px_rgba(17,18,20,0.1)] transition duration-500 ${
                   currentImg?.blendMultiply ? 'mix-blend-multiply' : ''
                 }`}
               />
@@ -136,7 +132,6 @@ export default function ProductDetailPage() {
               />
             </div>
 
-            {/* Thumbnail Strip */}
             {product.images.length > 1 && (
               <div className="mt-4 grid grid-cols-4 gap-3">
                 {product.images.map((img, idx) => (
@@ -144,10 +139,10 @@ export default function ProductDetailPage() {
                     key={img.id}
                     type="button"
                     onClick={() => setActiveImageIdx(idx)}
-                    className={`aspect-[4/3] border bg-[#F5F5F3] p-3 transition ${
+                    className={`aspect-[4/3] rounded-2xl border bg-[#F5F7F6] p-3 transition ${
                       idx === activeImageIdx
-                        ? 'border-[var(--color-bronze)] ring-1 ring-[var(--color-bronze)]'
-                        : 'border-neutral-200 opacity-75 hover:opacity-100'
+                        ? 'border-[#111214] ring-1 ring-[#111214]'
+                        : 'border-black/[0.06] opacity-70 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -161,46 +156,44 @@ export default function ProductDetailPage() {
             )}
           </div>
 
-          {/* Right: Editorial Purchase Panel */}
+          {/* Right: Purchase Panel */}
           <div className="flex flex-col lg:col-span-5">
             <div className="flex items-center justify-between">
               <Link
                 to={`/products?brand=${product.brand?.id}`}
-                className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-bronze)] hover:underline"
+                className="rounded-full bg-[#EEF7F1] px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#15803D] hover:bg-[#D9F95F] hover:text-[#111214]"
               >
                 {product.brand?.name}
               </Link>
-              <span className="font-display text-[11px] tracking-[0.12em] text-neutral-400">
-                SKU: {selectedVariant?.sku}
-              </span>
+              <span className="font-display text-xs text-neutral-400">SKU: {selectedVariant?.sku}</span>
             </div>
 
-            <h1 className="font-display mt-2 text-2xl font-semibold tracking-tight text-[#2B2B2B] sm:text-3xl">
+            <h1 className="font-display mt-3 text-2xl font-semibold tracking-tight text-[#111214] sm:text-3xl">
               {product.name}
             </h1>
             <p className="mt-1.5 text-sm text-neutral-500">{product.subtitle}</p>
 
             {/* Rating */}
-            <div className="mt-4 flex items-center gap-3 text-xs">
+            <div className="mt-4 flex items-center gap-2.5 text-xs">
               <div className="flex items-center gap-0.5">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <Star
                     key={s}
                     className={`h-3.5 w-3.5 ${
                       s <= Math.round(product.rating || 5)
-                        ? 'fill-[var(--color-bronze)] text-[var(--color-bronze)]'
+                        ? 'fill-[#16A34A] text-[#16A34A]'
                         : 'text-neutral-300'
                     }`}
                   />
                 ))}
               </div>
-              <span className="font-semibold text-[#2B2B2B]">{product.rating?.toFixed(1)}</span>
+              <span className="font-semibold text-[#111214]">{product.rating?.toFixed(1)}</span>
               <span className="text-neutral-400">({product.reviewCount || 0} đánh giá)</span>
             </div>
 
             {/* Price */}
-            <div className="mt-6 flex flex-wrap items-baseline gap-3 border-y border-neutral-100 py-5">
-              <span className="font-display text-3xl font-bold text-[#2B2B2B]">
+            <div className="mt-6 flex flex-wrap items-baseline gap-3 border-y border-black/[0.06] py-5">
+              <span className="font-display text-3xl font-bold text-[#111214]">
                 {formatCurrency(effectivePrice)}
               </span>
               {hasDiscount && (
@@ -208,18 +201,17 @@ export default function ProductDetailPage() {
                   <span className="text-base text-neutral-400 line-through">
                     {formatCurrency(originalPrice)}
                   </span>
-                  <span className="bg-[var(--color-bronze)]/15 px-2.5 py-0.5 font-display text-xs font-semibold text-[var(--color-bronze-dark)]">
+                  <span className="rounded-full bg-[#D9F95F] px-3 py-0.5 font-display text-xs font-bold text-[#111214]">
                     Tiết kiệm {savePercent}%
                   </span>
                 </>
               )}
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-[#5E5E5C]">
+            <p className="mt-5 text-sm leading-relaxed text-[#4B5563]">
               {product.shortDescription}
             </p>
 
-            {/* Variant Selector */}
             <div className="mt-6">
               <VariantSelector
                 variants={product.variants}
@@ -228,27 +220,25 @@ export default function ProductDetailPage() {
               />
             </div>
 
-            {/* Quantity + Primary CTAs */}
+            {/* Quantity + CTAs */}
             <div className="mt-7 space-y-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 items-center border border-neutral-300 bg-white">
+                <div className="flex h-12 items-center rounded-full border border-black/10 bg-[#F5F6F8] px-1">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="flex h-full w-11 items-center justify-center text-[#2B2B2B] transition hover:bg-neutral-100"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-[#111214] transition hover:bg-white"
                     aria-label="Giảm số lượng"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-10 text-center font-display text-sm font-semibold">
-                    {quantity}
-                  </span>
+                  <span className="w-9 text-center font-display text-sm font-bold">{quantity}</span>
                   <button
                     type="button"
                     onClick={() =>
                       setQuantity((q) => Math.min(selectedVariant?.stock || 99, q + 1))
                     }
-                    className="flex h-full w-11 items-center justify-center text-[#2B2B2B] transition hover:bg-neutral-100"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-[#111214] transition hover:bg-white"
                     aria-label="Tăng số lượng"
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -258,9 +248,9 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 bg-[var(--color-bronze)] px-6 font-display text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[var(--color-bronze-dark)]"
+                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#111214] px-6 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--color-accent)]"
                 >
-                  <ShoppingBag className="h-4 w-4" />
+                  <ShoppingBag className="h-4 w-4 text-[#D9F95F]" />
                   Thêm vào giỏ hàng
                 </button>
               </div>
@@ -268,33 +258,33 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="flex h-12 w-full items-center justify-center bg-[#2B2B2B] font-display text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-black"
+                className="flex h-12 w-full items-center justify-center rounded-full bg-[#D9F95F] font-display text-xs font-bold uppercase tracking-[0.14em] text-[#111214] transition hover:bg-[#c8eb49]"
               >
                 Mua ngay · Thanh toán
               </button>
             </div>
 
             {/* Trust Guarantees */}
-            <div className="mt-7 grid grid-cols-1 gap-3 border-t border-neutral-100 pt-6 text-xs text-[#555555] sm:grid-cols-3">
-              <div className="flex items-start gap-2.5">
-                <Truck className="h-4 w-4 shrink-0 text-[var(--color-bronze)]" />
-                <span>Miễn phí giao hàng toàn quốc từ 5 triệu</span>
+            <div className="mt-7 grid grid-cols-1 gap-3 border-t border-black/[0.06] pt-6 text-xs text-[#4B5563] sm:grid-cols-3">
+              <div className="flex items-start gap-2 rounded-2xl bg-[#F5F7F6] p-3">
+                <Truck className="h-4 w-4 shrink-0 text-[#16A34A]" />
+                <span>Miễn phí giao hàng từ 5 triệu</span>
               </div>
-              <div className="flex items-start gap-2.5">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--color-bronze)]" />
-                <span>Bảo hành khung chính hãng lên đến 5 năm</span>
+              <div className="flex items-start gap-2 rounded-2xl bg-[#F5F7F6] p-3">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#16A34A]" />
+                <span>Bảo hành khung 5 năm</span>
               </div>
-              <div className="flex items-start gap-2.5">
-                <RefreshCw className="h-4 w-4 shrink-0 text-[var(--color-bronze)]" />
-                <span>Đổi trả &amp; căn chỉnh miễn phí trong 14 ngày</span>
+              <div className="flex items-start gap-2 rounded-2xl bg-[#F5F7F6] p-3">
+                <RefreshCw className="h-4 w-4 shrink-0 text-[#16A34A]" />
+                <span>Đổi trả trong 14 ngày</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Details / Specs / Reviews Tabs */}
-        <div className="mt-20 border-t border-neutral-200 pt-10">
-          <div className="flex flex-wrap gap-8 border-b border-neutral-200">
+        {/* Details / Specs / Reviews Tabs Card */}
+        <div className="vz-card mt-8 p-6 sm:p-8 lg:p-10">
+          <div className="flex flex-wrap gap-2 border-b border-black/[0.06] pb-5">
             {[
               { id: 'description', label: 'Mô tả chi tiết' },
               { id: 'specs', label: 'Thông số kỹ thuật' },
@@ -304,10 +294,10 @@ export default function ProductDetailPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`pb-4 font-display text-xs font-semibold uppercase tracking-[0.18em] transition ${
+                className={`rounded-full px-5 py-2.5 font-display text-xs font-semibold transition ${
                   activeTab === tab.id
-                    ? 'border-b-2 border-[var(--color-bronze)] text-[#2B2B2B]'
-                    : 'text-neutral-400 hover:text-[#2B2B2B]'
+                    ? 'bg-[#111214] text-white'
+                    : 'bg-[#F3F4F6] text-neutral-600 hover:bg-[#EEF7F1] hover:text-[#15803D]'
                 }`}
               >
                 {tab.label}
@@ -315,30 +305,30 @@ export default function ProductDetailPage() {
             ))}
           </div>
 
-          <div className="pt-8">
+          <div className="pt-7">
             {activeTab === 'description' && (
               <div className="grid gap-8 lg:grid-cols-12">
-                <div className="space-y-4 text-sm leading-relaxed text-[#555555] lg:col-span-7">
+                <div className="space-y-4 text-sm leading-relaxed text-[#4B5563] lg:col-span-7">
                   <p>{product.description}</p>
                   <p>
-                    Mỗi sản phẩm tại Velozone đều được kỹ thuật viên kiểm định, căn chỉnh phanh
-                    và bộ truyền động trước khi bàn giao để đảm bảo trải nghiệm mượt mà ngay từ vòng
-                    đạp đầu tiên.
+                    Mỗi sản phẩm tại Velozone đều được kỹ thuật viên kiểm định, căn chỉnh phanh và bộ
+                    truyền động trước khi bàn giao để đảm bảo trải nghiệm mượt mà ngay từ vòng đạp
+                    đầu tiên.
                   </p>
                 </div>
-                <div className="border border-neutral-200 bg-[#FAF9F7] p-6 lg:col-span-5">
-                  <h3 className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#2B2B2B]">
-                    Điểm nổi bật
-                  </h3>
-                  <ul className="mt-4 space-y-2.5 text-xs text-[#555555]">
+                <div className="rounded-3xl bg-[#DCECE2] p-6 lg:col-span-5">
+                  <h3 className="font-display text-sm font-semibold text-[#111214]">Điểm nổi bật</h3>
+                  <ul className="mt-4 space-y-2.5 text-xs text-[#111214]">
                     {[
-                      'Kiểm định chất lượng & lắp ráp chuẩn atelier',
+                      'Kiểm định chất lượng & lắp ráp chuẩn studio',
                       'Hỗ trợ bảo dưỡng định kỳ miễn phí 12 tháng đầu',
                       'Tư vấn chọn size & nâng cấp phụ kiện 1-1',
                       'Thanh toán linh hoạt COD hoặc thẻ quốc tế Stripe',
                     ].map((point) => (
                       <li key={point} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-bronze)]" />
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#111214] text-[#D9F95F]">
+                          <Check className="h-2.5 w-2.5" />
+                        </span>
                         <span>{point}</span>
                       </li>
                     ))}
@@ -348,17 +338,17 @@ export default function ProductDetailPage() {
             )}
 
             {activeTab === 'specs' && (
-              <div className="max-w-3xl border border-neutral-200">
-                <dl className="divide-y divide-neutral-200 text-sm">
+              <div className="max-w-3xl overflow-hidden rounded-2xl border border-black/[0.06]">
+                <dl className="divide-y divide-black/[0.06] text-sm">
                   {(product.specs || []).map((spec) => (
                     <div
                       key={spec.label}
-                      className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3 sm:gap-4 odd:bg-[#FAF9F7]"
+                      className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3 sm:gap-4 odd:bg-[#F5F7F6]"
                     >
-                      <dt className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-neutral-500">
+                      <dt className="font-display text-xs font-semibold text-neutral-500">
                         {spec.label}
                       </dt>
-                      <dd className="text-[#2B2B2B] sm:col-span-2">{spec.value}</dd>
+                      <dd className="font-medium text-[#111214] sm:col-span-2">{spec.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -372,10 +362,10 @@ export default function ProductDetailPage() {
                     product.reviews.map((rev) => (
                       <article
                         key={rev.id}
-                        className="border border-neutral-200 bg-[#FAF9F7] p-5"
+                        className="rounded-2xl border border-black/[0.06] bg-[#F8F9FA] p-5"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-display text-sm font-semibold text-[#2B2B2B]">
+                          <span className="font-display text-sm font-semibold text-[#111214]">
                             {rev.author}
                           </span>
                           <span className="text-xs text-neutral-400">{rev.date}</span>
@@ -386,13 +376,13 @@ export default function ProductDetailPage() {
                               key={s}
                               className={`h-3.5 w-3.5 ${
                                 s <= rev.rating
-                                  ? 'fill-[var(--color-bronze)] text-[var(--color-bronze)]'
+                                  ? 'fill-[#16A34A] text-[#16A34A]'
                                   : 'text-neutral-300'
                               }`}
                             />
                           ))}
                         </div>
-                        <p className="mt-3 text-sm leading-relaxed text-[#555555]">{rev.comment}</p>
+                        <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">{rev.comment}</p>
                       </article>
                     ))
                   ) : (
@@ -402,12 +392,11 @@ export default function ProductDetailPage() {
                   )}
                 </div>
 
-                {/* Add Mock Review Form */}
                 <form
                   onSubmit={handleReviewSubmit}
-                  className="space-y-4 border border-neutral-200 bg-white p-6 lg:col-span-5"
+                  className="space-y-4 rounded-3xl border border-black/[0.06] bg-[#F8F9FA] p-6 lg:col-span-5"
                 >
-                  <h3 className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#2B2B2B]">
+                  <h3 className="font-display text-sm font-semibold text-[#111214]">
                     Viết đánh giá của bạn
                   </h3>
                   <div>
@@ -423,7 +412,7 @@ export default function ProductDetailPage() {
                       value={reviewAuthor}
                       onChange={(e) => setReviewAuthor(e.target.value)}
                       placeholder="Nguyễn Văn A"
-                      className="mt-1.5 w-full border border-neutral-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
@@ -440,7 +429,7 @@ export default function ProductDetailPage() {
                           <Star
                             className={`h-5 w-5 ${
                               star <= reviewRating
-                                ? 'fill-[var(--color-bronze)] text-[var(--color-bronze)]'
+                                ? 'fill-[#16A34A] text-[#16A34A]'
                                 : 'text-neutral-300'
                             }`}
                           />
@@ -460,12 +449,12 @@ export default function ProductDetailPage() {
                       value={reviewComment}
                       onChange={(e) => setReviewComment(e.target.value)}
                       placeholder="Chia sẻ cảm nhận về chất lượng xe, đóng gói, trải nghiệm lái..."
-                      className="mt-1.5 w-full border border-neutral-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full bg-[#2B2B2B] py-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[var(--color-bronze)]"
+                    className="w-full rounded-full bg-[#111214] py-3 font-display text-xs font-semibold text-white transition hover:bg-[var(--color-accent)]"
                   >
                     Gửi đánh giá
                   </button>
@@ -476,19 +465,19 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Related Products */}
-        <section className="mt-24 border-t border-neutral-200 pt-14">
-          <div className="mb-8 flex items-end justify-between">
-            <h2 className="font-display text-2xl font-medium tracking-tight text-[#2B2B2B]">
+        <section className="mt-16">
+          <div className="mb-6 flex items-end justify-between px-1">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-[#111214]">
               Sản phẩm liên quan
             </h2>
             <Link
               to="/products"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-bronze)] hover:underline"
+              className="inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#111214] ring-1 ring-black/[0.06] transition hover:bg-[#111214] hover:text-white"
             >
               Xem tất cả <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {relatedProducts.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}
