@@ -15,7 +15,7 @@ export default function Sidebar() {
       <div className="flex h-16 items-center gap-2 border-b border-slate-800 px-5">
         <Bike className="h-6 w-6 text-emerald-400" />
         <Link to="/admin" className="text-base font-bold text-white">
-          BikeShop Admin
+          Velozone Admin
         </Link>
       </div>
       <nav className="flex-1 space-y-1 p-3">
