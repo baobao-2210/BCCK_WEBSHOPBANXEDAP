@@ -42,35 +42,35 @@ export default function ChatbotWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-40">
       {open ? (
-        <div className="flex h-[430px] w-80 flex-col overflow-hidden rounded-3xl border border-black/[0.08] bg-white shadow-2xl sm:w-96">
-          <div className="flex items-center justify-between bg-[#111214] px-5 py-4 text-white">
+        <div className="flex h-[430px] w-80 flex-col overflow-hidden border border-neutral-300 bg-white shadow-2xl sm:w-96">
+          <div className="flex items-center justify-between border-b-2 border-[#A3E635] bg-[#0A3D2E] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D9F95F]" />
+              <span className="h-2.5 w-2.5 bg-[#A3E635]" />
               <div>
-                <span className="font-display block text-xs font-semibold tracking-wide">
+                <span className="font-display block text-xs font-bold uppercase tracking-[0.14em]">
                   Velozone Concierge AI
                 </span>
-                <span className="text-[11px] text-neutral-400">Tư vấn chọn xe &amp; size khung</span>
+                <span className="text-[11px] text-emerald-200/80">Tư vấn chọn xe &amp; size khung</span>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-neutral-300 transition hover:bg-white/20 hover:text-white"
+              className="p-1 text-emerald-200 transition hover:text-white"
               aria-label="Đóng khung chat"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#F5F6F8] p-4 text-xs leading-relaxed">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-[#F3F4F5] p-4 text-xs leading-relaxed">
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 ${
+                className={`max-w-[85%] px-3.5 py-2.5 ${
                   m.sender === 'user'
-                    ? 'ml-auto bg-[#111214] text-white'
-                    : 'border border-black/[0.05] bg-white text-[#111214] shadow-2xs'
+                    ? 'ml-auto bg-[#059669] text-white'
+                    : 'border border-neutral-200 bg-white text-[#111214]'
                 }`}
               >
                 {m.message}
@@ -78,7 +78,7 @@ export default function ChatbotWidget() {
             ))}
           </div>
 
-          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-black/[0.05] bg-white p-3">
+          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-neutral-200 bg-white p-3">
             <label htmlFor="chatbot-input" className="visually-hidden">
               Nhập câu hỏi tư vấn
             </label>
@@ -88,11 +88,11 @@ export default function ChatbotWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Hỏi về size xe, giá, phụ kiện..."
-              className="flex-1 rounded-full bg-[#F3F4F6] px-4 py-2 text-xs text-[#111214] placeholder:text-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16A34A]/30"
+              className="flex-1 border border-neutral-300 px-3 py-2 text-xs text-[#111214] focus:border-[#059669] focus:outline-none"
             />
             <button
               type="submit"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111214] text-[#D9F95F] transition hover:bg-[var(--color-accent)] hover:text-white"
+              className="bg-[#0A3D2E] px-3.5 py-2 text-[#A3E635] transition hover:bg-[#059669] hover:text-white"
               aria-label="Gửi tin nhắn"
             >
               <Send className="h-3.5 w-3.5" />
@@ -103,10 +103,10 @@ export default function ChatbotWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex h-13 w-13 items-center justify-center rounded-full bg-[#111214] text-[#D9F95F] shadow-xl transition hover:scale-105 hover:bg-[var(--color-accent)] hover:text-white"
+          className="flex h-12 w-12 items-center justify-center border-b-2 border-[#A3E635] bg-[#0A3D2E] text-white shadow-xl transition hover:bg-[#059669]"
           aria-label="Mở trợ lý tư vấn chọn xe"
         >
-          <MessageCircle className="h-5 w-5 stroke-[1.9]" />
+          <MessageCircle className="h-5 w-5 stroke-[1.8]" />
         </button>
       )}
     </div>

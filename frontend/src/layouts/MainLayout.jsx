@@ -29,7 +29,7 @@ export default function MainLayout() {
   }, [brandName])
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F6F8] text-[#111214]">
+    <div className="flex min-h-screen flex-col bg-white text-[#111214]">
       <Header />
       <main className="w-full flex-1">
         <Outlet />

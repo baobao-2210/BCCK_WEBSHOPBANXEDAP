@@ -4,15 +4,14 @@
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif;
 
-  /* Modern Clean White / Black / Green Palette */
-  --color-accent: #16a34a;
-  --color-accent-dark: #15803d;
-  --color-lime: #d9f95f;
-  --color-sage: #dcece2;
-  --color-sage-soft: #eef7f1;
-  --color-ink: #111214;
-  --color-canvas: #f5f6f8;
-  --color-pill: #f1f2f5;
+  /* Multi-Tone High-Contrast Green + White + Jet Black Palette */
+  --color-accent: #059669;       /* Vibrant Emerald Green */
+  --color-accent-dark: #047857;  /* Deep Emerald hover */
+  --color-forest: #0a3d2e;       /* Deep Racing Forest Green */
+  --color-forest-deep: #072c21;  /* Dark Pine */
+  --color-volt: #a3e635;         /* Electric Volt Lime Spark */
+  --color-ink: #111214;          /* Jet Obsidian Black */
+  --color-canvas: #f3f4f5;       /* Crisp Architectural Grey-White */
   --color-muted: #6b7280;
 }
 
@@ -21,7 +20,7 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background-color: var(--color-canvas);
+    background-color: #ffffff;
   }
 
   h1,
@@ -31,13 +30,11 @@
     font-family: var(--font-display);
   }
 
-  /* High-contrast accessible focus ring */
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 
-  /* Non-intrusive form validation only after user interaction */
   :where(input, select, textarea):user-invalid {
     border-color: #dc2626;
     background-color: #fef2f2;
@@ -56,30 +53,19 @@
   white-space: nowrap;
 }
 
-/* Soft modern watermark typography */
 .editorial-watermark {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.9;
   user-select: none;
   pointer-events: none;
 }
 
-/* Clean bright studio surface with whisper of sage-white */
 .hero-studio-bg {
-  background: radial-gradient(circle at 72% 45%, #ffffff 0%, #f7faf8 48%, #eef3f0 100%);
+  background: radial-gradient(circle at 70% 48%, #ffffff 0%, #f4f6f5 46%, #e7ece9 100%);
 }
 
-/* Floating card surface matching clean dashboard aesthetic */
-.vz-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(17, 18, 20, 0.06);
-  border-radius: 1.5rem;
-  box-shadow: 0 4px 24px rgba(17, 18, 20, 0.035);
-}
-
-/* Subtle elliptical floor contact shadow under cutout bikes */
 .bike-floor-shadow {
-  background: radial-gradient(ellipse at center, rgba(17, 18, 20, 0.18) 0%, rgba(17, 18, 20, 0.05) 45%, transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(10, 61, 46, 0.24) 0%, rgba(17, 18, 20, 0.06) 46%, transparent 72%);
 }
