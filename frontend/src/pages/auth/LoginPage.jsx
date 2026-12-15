@@ -1,6 +1,7 @@
 import { Eye, EyeOff, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import BrandWordmark from '@/components/common/BrandWordmark'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useMockStore } from '@/store/useMockStore'
 
@@ -44,11 +45,7 @@ export default function LoginPage() {
         {/* Left Ice-Blue Frosted Glass Panel */}
         <div className="glass-ice relative hidden flex-col justify-between p-10 text-[#111214] lg:col-span-5 lg:flex">
           <div>
-            <img
-              src="/brand/velozone-logo-dark.png"
-              alt={brandName}
-              className="h-11 w-auto object-contain"
-            />
+            <BrandWordmark name={brandName} size="lg" />
             <h2 className="font-display mt-6 text-2xl font-medium leading-snug tracking-tight">
               Chào mừng trở lại với hành trình của bạn.
             </h2>

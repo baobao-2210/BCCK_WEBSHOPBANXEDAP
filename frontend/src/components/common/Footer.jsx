@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import BrandWordmark from '@/components/common/BrandWordmark'
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from '@/components/common/SocialIcons'
 import { useMockStore } from '@/store/useMockStore'
 
@@ -70,11 +71,7 @@ export default function Footer() {
 
           <div className="flex flex-col items-start lg:items-center lg:text-center">
             <Link to="/" className="inline-flex items-center transition hover:opacity-90" aria-label={brandName}>
-              <img
-                src="/brand/velozone-logo-light.png"
-                alt={brandName}
-                className="h-11 w-auto object-contain"
-              />
+              <BrandWordmark name={brandName} light size="lg" />
             </Link>
             <div className="mt-5 flex items-center gap-2">
               {[

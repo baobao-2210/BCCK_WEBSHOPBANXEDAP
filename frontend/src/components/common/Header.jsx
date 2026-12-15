@@ -1,6 +1,7 @@
 import { Menu, Search, ShoppingBag, SlidersHorizontal, User, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import BrandWordmark from '@/components/common/BrandWordmark'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useCartStore } from '@/store/useCartStore'
 import { useMockStore } from '@/store/useMockStore'
@@ -52,20 +53,13 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-[78px] max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
-        {/* Left: Velozone Logo directly over canvas */}
+        {/* Left: Bold Typographic Velozone Wordmark */}
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-2.5 text-[#111214] transition hover:opacity-80"
+          className="flex shrink-0 items-center text-[#111214] transition hover:opacity-80"
           aria-label={brandName}
         >
-          <img
-            src="/brand/velozone-logo-dark.png"
-            alt={brandName}
-            className="h-10 w-auto object-contain sm:h-11"
-          />
-          {brandName.trim().toLowerCase() !== 'velozone' && (
-            <span className="font-display text-sm font-semibold text-[#111214]">{brandName}</span>
-          )}
+          <BrandWordmark name={brandName} size="md" />
         </Link>
 
         {/* Center: Seamless Borderless Navigation directly over the canvas */}

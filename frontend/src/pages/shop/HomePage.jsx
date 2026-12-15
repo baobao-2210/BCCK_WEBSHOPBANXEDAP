@@ -1,53 +1,19 @@
 import {
   ArrowUpRight,
+  ChevronLeft,
   ChevronRight,
   Heart,
   MessageCircle,
-  Star,
 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import MountainWireframe from '@/components/common/MountainWireframe'
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from '@/components/common/SocialIcons'
 import { BRANDS } from '@/data/mockData'
 import { useMockStore } from '@/store/useMockStore'
-import { formatCurrency, getEffectivePrice } from '@/utils/format'
-
-const SLIDE_META = {
-  'homesheel-b1-trailblazer': {
-    code: 'B1',
-    tag: 'Ưu đãi -12%',
-    note: 'Lắp ráp sẵn · Giao 24h',
-    specs: [
-      { label: 'Trọng lượng', value: '13.4 kg' },
-      { label: 'Khung xe', value: 'Nhôm 6061' },
-      { label: 'Hệ phanh', value: 'Đĩa cơ đôi' },
-    ],
-  },
-  'fascino-328-matte-blue': {
-    code: '328',
-    tag: 'Bán chạy',
-    note: 'Kèm baga & chắn bùn',
-    specs: [
-      { label: 'Truyền động', value: '21 tốc độ' },
-      { label: 'Bánh xe', value: '26" MTB' },
-      { label: 'Tải baga', value: 'Tối đa 35 kg' },
-    ],
-  },
-  'fascino-328-slate-touring': {
-    code: '26"',
-    tag: 'Touring',
-    note: 'Tư thế lái đường dài',
-    specs: [
-      { label: 'Truyền động', value: '21 tốc độ' },
-      { label: 'Màu sắc', value: 'Slate Grey' },
-      { label: 'Phụ kiện', value: 'Full combo' },
-    ],
-  },
-}
 
 export default function HomePage() {
   const siteConfig = useMockStore((s) => s.siteConfig)
-  const products = useMockStore((s) => s.products)
   const showToast = useMockStore((s) => s.showToast)
 
   const [slideIdx, setSlideIdx] = useState(0)
@@ -56,12 +22,9 @@ export default function HomePage() {
 
   const slides = siteConfig.heroSlides || []
   const currentSlide = slides[slideIdx] || slides[0]
-  const currentProduct =
-    products.find((p) => p.slug === currentSlide.productSlug) || products[0]
-  const currentVariant = currentProduct?.variants?.[0]
-  const currentPrice = getEffectivePrice(currentVariant)
-  const currentOrigPrice = Number(currentVariant?.price || 0)
-  const slideMeta = SLIDE_META[currentSlide.productSlug] || SLIDE_META['homesheel-b1-trailblazer']
+
+  const prevSlide = () => setSlideIdx((i) => (i - 1 + slides.length) % slides.length)
+  const nextSlide = () => setSlideIdx((i) => (i + 1) % slides.length)
 
   const handleNewsletterSubmit = (e) => {
     e.preventDefault()
@@ -78,88 +41,110 @@ export default function HomePage() {
 
   return (
     <div className="w-full overflow-x-clip">
-      {/* 1. DYNAMIC FRAMELESS HERO WITH FLOATING GLASS SPECS & 3-BIKE SWITCHER */}
-      <section className="relative px-5 pb-10 pt-4 sm:px-8 lg:px-10 lg:pb-12 lg:pt-6">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="grid items-center gap-10 lg:min-h-[470px] lg:grid-cols-12">
-            {/* Left Copy Column */}
-            <div className="relative z-10 lg:col-span-5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-md bg-[#D9F95F] px-3 py-1 text-xs font-semibold text-[#111214]">
-                  Bộ sưu tập 2026
+      {/* 1. MINIMALIST HERO — 3D Mountain Wireframe Mesh + Vertical Social Rail (matching reference) */}
+      <section className="relative overflow-hidden px-5 pb-12 pt-4 sm:px-8 lg:px-10 lg:pb-16 lg:pt-8">
+        <MountainWireframe />
+
+        <div className="relative z-10 mx-auto max-w-[1280px]">
+          <div className="grid min-h-[500px] items-center gap-10 lg:min-h-[560px] lg:grid-cols-12">
+            {/* Left Column: Vertical Social Rail + Clean Editorial Copy */}
+            <div className="flex items-stretch gap-8 lg:col-span-5 lg:gap-10">
+              {/* Vertical Text + 3 Circular Social Icons (matching ALL LUXURY BIKES rail) */}
+              <div className="hidden flex-col items-center justify-end gap-5 pb-2 sm:flex">
+                <span
+                  className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#6B7280]"
+                  style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+                >
+                  Velozone All Bikes
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-white/75 px-3 py-1 text-xs font-medium text-[#374151]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  Sẵn hàng tại Showroom
-                </span>
+                <div className="flex flex-col gap-2.5">
+                  {[
+                    { label: 'Instagram', Icon: InstagramIcon },
+                    { label: 'YouTube', Icon: YoutubeIcon },
+                    { label: 'Facebook', Icon: FacebookIcon },
+                  ].map(({ label, Icon }) => (
+                    <a
+                      key={label}
+                      href="#moments"
+                      aria-label={label}
+                      className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3F4248] text-white transition hover:bg-[#111214]"
+                    >
+                      <Icon className="h-3 w-3" />
+                    </a>
+                  ))}
+                </div>
               </div>
 
-              <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight text-[#111214] sm:text-5xl lg:text-[54px] lg:leading-[1.06]">
-                {currentSlide.title}
-              </h1>
-              <p className="font-display mt-2 text-base font-normal tracking-[0.2em] text-[#4B5563] uppercase sm:text-lg">
-                {currentSlide.subtitle}
-              </p>
+              {/* Clean Hero Typography, CTAs, and Minimal Carousel Controls */}
+              <div className="flex flex-1 flex-col justify-center">
+                <h1 className="font-display text-4xl font-semibold tracking-tight text-[#111214] sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
+                  {currentSlide.title}
+                </h1>
+                <p className="font-display mt-2.5 text-lg font-medium uppercase tracking-[0.24em] text-[#4B5563] sm:text-xl">
+                  {currentSlide.subtitle}
+                </p>
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-[#6B7280]">
+                  {currentSlide.description}
+                </p>
 
-              {/* Live Price & Rating Row */}
-              <div className="mt-5 flex flex-wrap items-center gap-3.5">
-                <span className="font-display text-2xl font-semibold text-[#111214]">
-                  {formatCurrency(currentPrice)}
-                </span>
-                {currentOrigPrice > currentPrice && (
-                  <span className="text-sm text-neutral-400 line-through">
-                    {formatCurrency(currentOrigPrice)}
-                  </span>
-                )}
-                <span className="inline-flex items-center gap-1 rounded-md bg-white/75 px-2.5 py-1 text-xs font-medium text-[#111214]">
-                  <Star className="h-3.5 w-3.5 fill-[#111214] text-[#111214]" />
-                  {currentProduct?.rating?.toFixed(1) || '4.9'}
-                </span>
-              </div>
+                <div className="mt-9 flex flex-wrap items-center gap-6">
+                  <Link
+                    to={`/products/${currentSlide.productSlug}`}
+                    className="vz-cta-asym vz-btn-lime-shadow inline-flex items-center gap-3 bg-[#111214] px-7 py-3.5 font-display text-xs font-medium uppercase tracking-[0.14em] text-white"
+                  >
+                    <span>{currentSlide.ctaText}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />
+                  </Link>
+                  <Link
+                    to="/products"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151] transition hover:text-[#111214]"
+                  >
+                    <span>{currentSlide.secondaryText}</span>
+                    <ChevronRight className="h-3.5 w-3.5 text-[#111214]" />
+                  </Link>
+                </div>
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6B7280]">
-                {currentSlide.description}
-              </p>
+                {/* Minimal Circular Prev/Next + Thin Indicator Dashes (matching reference) */}
+                <div className="mt-16 flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#111214]/25 bg-white/70 text-[#111214] transition hover:border-[#111214] hover:bg-[#111214] hover:text-white"
+                    aria-label="Mẫu xe trước"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#111214]/25 bg-white/70 text-[#111214] transition hover:border-[#111214] hover:bg-[#111214] hover:text-white"
+                    aria-label="Mẫu xe tiếp theo"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
 
-              {/* Primary CTA with crisp lime offset shadow + secondary frosted CTA */}
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <Link
-                  to={`/products/${currentSlide.productSlug}`}
-                  className="vz-cta-asym vz-btn-lime-shadow inline-flex items-center gap-3 bg-[#111214] px-6 py-3.5 text-xs font-medium text-white"
-                >
-                  <span>{currentSlide.ctaText}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />
-                </Link>
-                <Link
-                  to="/products"
-                  className="glass-panel vz-cta-asym vz-depth inline-flex items-center gap-1.5 px-5 py-3.5 text-xs font-medium text-[#111214]"
-                >
-                  <span>{currentSlide.secondaryText}</span>
-                  <ChevronRight className="h-3.5 w-3.5 text-neutral-500" />
-                </Link>
+                  <div className="ml-4 flex items-center gap-2">
+                    {slides.map((s, idx) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setSlideIdx(idx)}
+                        aria-label={`Chuyển đến mẫu ${idx + 1}: ${s.title}`}
+                        className={`h-[2px] w-6 transition-colors ${
+                          idx === slideIdx
+                            ? 'bg-[#111214]'
+                            : 'bg-[#111214]/20 hover:bg-[#111214]/50'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Right Interactive Product Stage */}
+            {/* Right Column: Pure Clean Floating Bike Cutout */}
             <div className="relative flex flex-col items-center justify-center lg:col-span-7">
-              {/* Giant subtle industrial model code behind bike (zero GPU blur cost) */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-2 top-2 select-none font-display text-[130px] font-bold leading-none tracking-tighter text-[#111214]/[0.045] sm:text-[180px] lg:text-[210px]"
-              >
-                {slideMeta.code}
-              </span>
-
-              {/* Floating Top-Right Glass Highlight Chip */}
-              <div className="glass-chip vz-cta-asym absolute right-0 top-2 z-20 hidden items-center gap-2.5 px-4 py-2.5 sm:flex">
-                <span className="rounded-md bg-[#D9F95F] px-2 py-0.5 text-[11px] font-semibold text-[#111214]">
-                  {slideMeta.tag}
-                </span>
-                <span className="text-xs font-medium text-[#111214]">{slideMeta.note}</span>
-              </div>
-
-              {/* Bike Stage */}
-              <div className="relative flex w-full max-w-[640px] items-center justify-center py-4">
+              <div className="relative flex w-full max-w-[660px] items-center justify-center py-4">
                 <img
                   key={currentSlide.image}
                   src={currentSlide.image}
@@ -168,78 +153,14 @@ export default function HomePage() {
                   decoding="async"
                   width={900}
                   height={620}
-                  className="relative z-10 max-h-[380px] w-auto object-contain sm:max-h-[430px]"
+                  className="relative z-10 max-h-[420px] w-auto object-contain sm:max-h-[470px]"
                 />
                 <div
                   aria-hidden="true"
-                  className="bike-floor-shadow absolute bottom-2 left-1/2 z-0 h-9 w-[72%] -translate-x-1/2 rounded-full"
+                  className="bike-floor-shadow absolute bottom-1 left-1/2 z-0 h-10 w-[72%] -translate-x-1/2 rounded-full"
                 />
               </div>
-
-              {/* Floating Bottom-Right Live Spec Glass Bar */}
-              <div className="glass-chip vz-cta-asym relative z-20 mt-2 grid w-full max-w-md grid-cols-3 divide-x divide-black/[0.07] px-2 py-3 sm:self-end">
-                {slideMeta.specs.map((spec) => (
-                  <div key={spec.label} className="px-3 text-center sm:text-left">
-                    <p className="text-[10px] text-neutral-500">{spec.label}</p>
-                    <p className="font-display mt-0.5 text-xs font-semibold text-[#111214]">
-                      {spec.value}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
-          </div>
-
-          {/* Interactive 3-Bike Thumbnail Switcher Dock */}
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {slides.map((slide, idx) => {
-              const active = idx === slideIdx
-              const linked = products.find((p) => p.slug === slide.productSlug)
-              const price = getEffectivePrice(linked?.variants?.[0])
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setSlideIdx(idx)}
-                  className={`group flex items-center gap-4 p-3.5 text-left transition-all ${
-                    idx % 2 === 0 ? 'vz-cta-asym' : 'rounded-xl'
-                  } ${
-                    active
-                      ? 'glass-panel ring-1 ring-[#111214]/20'
-                      : 'border border-white/70 bg-white/50 hover:bg-white/85'
-                  }`}
-                >
-                  <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-white/80 p-1.5">
-                    <img
-                      src={slide.image}
-                      alt={slide.title}
-                      decoding="async"
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`rounded px-1.5 py-0.5 font-display text-[10px] font-semibold ${
-                          active
-                            ? 'bg-[#111214] text-[#D9F95F]'
-                            : 'bg-black/[0.06] text-neutral-500'
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <span className="truncate font-display text-xs font-semibold text-[#111214]">
-                        {slide.title}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 truncate text-[11px] text-neutral-500">{slide.subtitle}</p>
-                    <p className="mt-1 font-display text-xs font-semibold text-[#111214]">
-                      {formatCurrency(price)}
-                    </p>
-                  </div>
-                </button>
-              )
-            })}
           </div>
         </div>
       </section>
