@@ -39,53 +39,50 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="bg-[#F3F4F5] px-5 py-12 sm:px-8 lg:py-20">
-      <div className="mx-auto grid max-w-[1040px] overflow-hidden border border-neutral-200 bg-white shadow-[0_20px_50px_rgba(10,61,46,0.08)] lg:grid-cols-12">
-        {/* Left Deep Forest Green Showcase Panel */}
-        <div className="relative hidden flex-col justify-between overflow-hidden border-r-4 border-[#A3E635] bg-[#0A3D2E] p-10 text-white lg:col-span-5 lg:flex">
-          <div className="relative z-10">
+    <div className="px-5 py-12 sm:px-8 lg:py-20">
+      <div className="glass-panel mx-auto grid max-w-[1040px] overflow-hidden lg:grid-cols-12">
+        {/* Left Ice-Blue Frosted Glass Panel */}
+        <div className="glass-ice relative hidden flex-col justify-between p-10 text-[#111214] lg:col-span-5 lg:flex">
+          <div>
             <img
-              src="/brand/velozone-logo-light.png"
+              src="/brand/velozone-logo-dark.png"
               alt={brandName}
               className="h-11 w-auto object-contain"
             />
-            <h2 className="font-display mt-6 text-2xl font-bold leading-snug tracking-tight">
+            <h2 className="font-display mt-6 text-2xl font-medium leading-snug tracking-tight">
               Chào mừng trở lại với hành trình của bạn.
             </h2>
-            <p className="mt-3 text-xs leading-relaxed text-emerald-100/80">
+            <p className="mt-3 text-xs leading-relaxed text-[#6B7280]">
               Theo dõi đơn hàng, lưu cấu hình xe yêu thích và nhận ưu đãi riêng dành cho thành viên
               Velozone Club.
             </p>
           </div>
 
-          <div className="hero-studio-bg relative z-10 my-8 flex items-center justify-center p-6">
+          <div className="my-8 flex items-center justify-center bg-white/65 p-6">
             <img
               src="/clean/homesheel-b1.png"
               alt="Homesheel Trailblazer B1"
-              className="relative z-10 max-h-52 w-auto object-contain drop-shadow-[0_12px_16px_rgba(10,61,46,0.16)]"
+              className="max-h-52 w-auto object-contain drop-shadow-[0_12px_18px_rgba(15,23,42,0.12)]"
             />
           </div>
 
-          <p className="relative z-10 font-display text-[10px] font-bold uppercase tracking-[0.22em] text-[#A3E635]">
-            Velozone Cycling · Since 2016
-          </p>
+          <span className="inline-block self-start bg-[#D9F95F] px-3 py-1 text-xs font-semibold text-[#111214]">
+            Velozone Cycling · 2026
+          </span>
         </div>
 
-        {/* Right Sharp Form Panel */}
-        <div className="p-8 sm:p-12 lg:col-span-7">
-          <span className="inline-block bg-[#0A3D2E] px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#A3E635]">
-            Tài khoản thành viên
-          </span>
-          <h1 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#111214] sm:text-3xl">
+        {/* Right Clean Form Panel */}
+        <div className="bg-white/85 p-8 sm:p-12 lg:col-span-7">
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-[#111214] sm:text-3xl">
             Đăng nhập
           </h1>
           <p className="mt-2 text-sm text-neutral-500">
-            Nhập email và mật khẩu để truy cập giỏ hàng, lịch sử đơn hàng và đặc quyền thành viên.
+            Nhập email và mật khẩu để truy cập giỏ hàng và lịch sử đơn hàng.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5">
             <div>
-              <label htmlFor="login-email" className="block text-xs font-medium text-neutral-600">
+              <label htmlFor="login-email" className="block text-xs text-neutral-600">
                 Email <span aria-hidden="true">*</span>
               </label>
               <input
@@ -99,18 +96,18 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1.5 min-h-[48px] w-full border border-neutral-300 px-3.5 text-base focus:border-[#059669] sm:text-sm"
+                className="mt-1.5 min-h-[48px] w-full border border-black/10 bg-white px-3.5 text-base focus:border-[#111214] sm:text-sm"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between">
-                <label htmlFor="login-password" className="block text-xs font-medium text-neutral-600">
+                <label htmlFor="login-password" className="block text-xs text-neutral-600">
                   Mật khẩu <span aria-hidden="true">*</span>
                 </label>
                 <Link
                   to="/forgot-password"
-                  className="text-xs font-medium text-neutral-500 transition hover:text-[#059669]"
+                  className="text-xs text-neutral-500 transition hover:text-[#111214]"
                 >
                   Quên mật khẩu?
                 </Link>
@@ -127,7 +124,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Nhập mật khẩu"
-                  className="min-h-[48px] w-full border border-neutral-300 px-3.5 pr-12 text-base focus:border-[#059669] sm:text-sm"
+                  className="min-h-[48px] w-full border border-black/10 bg-white px-3.5 pr-12 text-base focus:border-[#111214] sm:text-sm"
                 />
                 <button
                   type="button"
@@ -141,21 +138,19 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between">
-              <label className="flex cursor-pointer items-center gap-2 text-xs text-neutral-600">
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  onChange={(e) => setRemember(e.target.checked)}
-                  className="h-4 w-4 accent-[#059669]"
-                />
-                <span>Ghi nhớ đăng nhập</span>
-              </label>
-            </div>
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-neutral-600">
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(e) => setRemember(e.target.checked)}
+                className="h-4 w-4 accent-[#111214]"
+              />
+              <span>Ghi nhớ đăng nhập</span>
+            </label>
 
             <button
               type="submit"
-              className="w-full border-b-[3px] border-[#A3E635] bg-[#0A3D2E] py-3.5 font-display text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:bg-[#059669]"
+              className="w-full bg-[#111214] py-3.5 font-display text-xs font-medium text-white transition hover:bg-[#1f2937]"
             >
               Đăng nhập
             </button>
@@ -164,31 +159,31 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={handleQuickDemo}
-            className="mt-3 flex w-full items-center justify-center gap-2 border border-[#059669] bg-[#F2F7F4] py-3 text-xs font-bold text-[#0A3D2E] transition hover:bg-[#A3E635] hover:text-[#111214]"
+            className="mt-3 flex w-full items-center justify-center gap-2 bg-[#D9F95F] py-3 text-xs font-semibold text-[#111214] transition hover:bg-[#cde954]"
           >
             <Sparkles className="h-3.5 w-3.5" />
             Đăng nhập nhanh với tài khoản Demo
           </button>
 
           <div className="relative my-6 text-center">
-            <span className="relative z-10 bg-white px-3 text-[11px] uppercase tracking-[0.16em] text-neutral-400">
+            <span className="relative z-10 bg-white px-3 text-[11px] text-neutral-400">
               Hoặc tiếp tục với
             </span>
-            <div className="absolute inset-x-0 top-1/2 h-px bg-neutral-200" />
+            <div className="absolute inset-x-0 top-1/2 h-px bg-black/[0.06]" />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => handleSocialMock('Google')}
-              className="border border-neutral-300 py-3 font-display text-xs font-semibold text-[#111214] transition hover:border-[#0A3D2E] hover:bg-[#F2F7F4]"
+              className="border border-black/10 bg-white py-3 text-xs font-medium text-[#111214] transition hover:bg-[#F4F6F9]"
             >
               Google
             </button>
             <button
               type="button"
               onClick={() => handleSocialMock('Facebook')}
-              className="border border-neutral-300 py-3 font-display text-xs font-semibold text-[#111214] transition hover:border-[#0A3D2E] hover:bg-[#F2F7F4]"
+              className="border border-black/10 bg-white py-3 text-xs font-medium text-[#111214] transition hover:bg-[#F4F6F9]"
             >
               Facebook
             </button>
@@ -196,10 +191,7 @@ export default function LoginPage() {
 
           <p className="mt-7 text-center text-xs text-neutral-500">
             Chưa có tài khoản?{' '}
-            <Link
-              to="/register"
-              className="font-bold text-[#059669] underline-offset-4 hover:underline"
-            >
+            <Link to="/register" className="font-semibold text-[#111214] underline">
               Đăng ký ngay
             </Link>
           </p>

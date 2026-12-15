@@ -83,38 +83,35 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="bg-white pb-24">
-      <div className="border-b border-neutral-200 bg-[#F3F4F5]">
-        <nav
-          aria-label="Breadcrumb"
-          className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-2 px-5 py-4 text-xs text-neutral-500 sm:px-8 lg:px-14"
-        >
-          <Link to="/" className="transition hover:text-[#0A3D2E]">
+    <div className="pb-24">
+      <div className="mx-auto max-w-[1280px] px-4 pt-6 sm:px-8 lg:px-10">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
+          <Link to="/" className="transition hover:text-[#111214]">
             Trang chủ
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <Link to="/products" className="transition hover:text-[#0A3D2E]">
+          <Link to="/products" className="transition hover:text-[#111214]">
             Danh mục
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <Link
             to={`/products?category=${product.category}`}
-            className="transition hover:text-[#0A3D2E]"
+            className="transition hover:text-[#111214]"
           >
             {product.categoryName}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <span className="font-semibold text-[#111214]">{product.name}</span>
+          <span className="font-medium text-[#111214]">{product.name}</span>
         </nav>
       </div>
 
-      <section className="mx-auto max-w-[1280px] px-5 pt-10 sm:px-8 lg:px-14">
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* Left: Studio Image Gallery */}
+      <section className="mx-auto max-w-[1280px] px-4 pt-5 sm:px-8 lg:px-10">
+        <div className="glass-panel grid gap-10 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+          {/* Left: Frosted Ice Glass Gallery */}
           <div className="lg:col-span-7">
-            <div className="hero-studio-bg relative flex aspect-[4/3] items-center justify-center overflow-hidden border border-neutral-200 p-8 sm:p-12">
+            <div className="glass-ice relative flex aspect-[4/3] items-center justify-center overflow-hidden p-8 sm:p-12">
               {product.badge && (
-                <span className="absolute left-5 top-5 z-10 bg-[#0A3D2E] px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#A3E635]">
+                <span className="absolute left-5 top-5 z-10 bg-[#D9F95F] px-3 py-1 text-xs font-semibold text-[#111214]">
                   {product.badge}
                 </span>
               )}
@@ -123,7 +120,7 @@ export default function ProductDetailPage() {
                 src={currentImg?.image_url}
                 alt={currentImg?.alt || product.name}
                 fetchPriority="high"
-                className={`relative z-10 max-h-full w-auto object-contain drop-shadow-[0_14px_20px_rgba(10,61,46,0.14)] transition duration-500 ${
+                className={`relative z-10 max-h-full w-auto object-contain drop-shadow-[0_14px_20px_rgba(15,23,42,0.12)] transition duration-500 ${
                   currentImg?.blendMultiply ? 'mix-blend-multiply' : ''
                 }`}
               />
@@ -140,10 +137,10 @@ export default function ProductDetailPage() {
                     key={img.id}
                     type="button"
                     onClick={() => setActiveImageIdx(idx)}
-                    className={`aspect-[4/3] border bg-[#F5F7F6] p-3 transition ${
+                    className={`aspect-[4/3] border bg-white/75 p-3 transition ${
                       idx === activeImageIdx
-                        ? 'border-[#059669] ring-1 ring-[#059669]'
-                        : 'border-neutral-200 opacity-75 hover:opacity-100'
+                        ? 'border-[#111214]'
+                        : 'border-white/90 opacity-70 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -159,44 +156,42 @@ export default function ProductDetailPage() {
 
           {/* Right: Purchase Panel */}
           <div className="flex flex-col lg:col-span-5">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between text-xs text-neutral-500">
               <Link
                 to={`/products?brand=${product.brand?.id}`}
-                className="bg-[#0A3D2E] px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-[0.22em] text-[#A3E635] transition hover:bg-[#059669] hover:text-white"
+                className="font-medium tracking-wider text-[#111214] uppercase hover:underline"
               >
                 {product.brand?.name}
               </Link>
-              <span className="font-display text-[11px] font-medium tracking-[0.12em] text-neutral-400">
-                SKU: {selectedVariant?.sku}
-              </span>
+              <span>SKU: {selectedVariant?.sku}</span>
             </div>
 
-            <h1 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#111214] sm:text-3xl">
+            <h1 className="font-display mt-2 text-2xl font-semibold tracking-tight text-[#111214] sm:text-3xl">
               {product.name}
             </h1>
             <p className="mt-1.5 text-sm text-neutral-500">{product.subtitle}</p>
 
             {/* Rating */}
-            <div className="mt-4 flex items-center gap-3 text-xs">
+            <div className="mt-4 flex items-center gap-2.5 text-xs">
               <div className="flex items-center gap-0.5">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <Star
                     key={s}
                     className={`h-3.5 w-3.5 ${
                       s <= Math.round(product.rating || 5)
-                        ? 'fill-[#059669] text-[#059669]'
+                        ? 'fill-[#111214] text-[#111214]'
                         : 'text-neutral-300'
                     }`}
                   />
                 ))}
               </div>
-              <span className="font-bold text-[#111214]">{product.rating?.toFixed(1)}</span>
+              <span className="font-semibold text-[#111214]">{product.rating?.toFixed(1)}</span>
               <span className="text-neutral-400">({product.reviewCount || 0} đánh giá)</span>
             </div>
 
             {/* Price */}
-            <div className="mt-6 flex flex-wrap items-baseline gap-3 border-y border-neutral-200 py-5">
-              <span className="font-display text-3xl font-bold text-[#111214]">
+            <div className="mt-6 flex flex-wrap items-baseline gap-3 border-y border-black/[0.06] py-5">
+              <span className="font-display text-3xl font-semibold text-[#111214]">
                 {formatCurrency(effectivePrice)}
               </span>
               {hasDiscount && (
@@ -204,14 +199,14 @@ export default function ProductDetailPage() {
                   <span className="text-base text-neutral-400 line-through">
                     {formatCurrency(originalPrice)}
                   </span>
-                  <span className="bg-[#A3E635] px-2.5 py-0.5 font-display text-xs font-extrabold text-[#111214]">
+                  <span className="bg-[#D9F95F] px-2.5 py-0.5 text-xs font-semibold text-[#111214]">
                     Tiết kiệm {savePercent}%
                   </span>
                 </>
               )}
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-[#4B5563]">
+            <p className="mt-5 text-sm leading-relaxed text-[#6B7280]">
               {product.shortDescription}
             </p>
 
@@ -223,10 +218,10 @@ export default function ProductDetailPage() {
               />
             </div>
 
-            {/* Quantity + Sharp CTAs */}
-            <div className="mt-7 space-y-3">
+            {/* Quantity + CTAs */}
+            <div className="mt-7 space-y-2.5">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 items-center border border-neutral-300 bg-white">
+                <div className="flex h-12 items-center border border-black/10 bg-white">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -235,7 +230,9 @@ export default function ProductDetailPage() {
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-10 text-center font-display text-sm font-bold">{quantity}</span>
+                  <span className="w-10 text-center font-display text-sm font-semibold">
+                    {quantity}
+                  </span>
                   <button
                     type="button"
                     onClick={() =>
@@ -251,9 +248,9 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 border-b-2 border-[#A3E635] bg-[#0A3D2E] px-6 font-display text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:bg-[#059669]"
+                  className="flex h-12 flex-1 items-center justify-center gap-2 bg-[#111214] px-6 font-display text-xs font-medium text-white transition hover:bg-[#1f2937]"
                 >
-                  <ShoppingBag className="h-4 w-4 text-[#A3E635]" />
+                  <ShoppingBag className="h-4 w-4 text-[#D9F95F]" />
                   Thêm vào giỏ hàng
                 </button>
               </div>
@@ -261,33 +258,33 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="flex h-12 w-full items-center justify-center bg-[#111214] font-display text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:bg-[#A3E635] hover:text-[#111214]"
+                className="flex h-12 w-full items-center justify-center bg-[#D9F95F] font-display text-xs font-semibold text-[#111214] transition hover:bg-[#cde954]"
               >
                 Mua ngay · Thanh toán
               </button>
             </div>
 
             {/* Trust Guarantees */}
-            <div className="mt-7 grid grid-cols-1 gap-3 border-t border-neutral-200 pt-6 text-xs text-[#374151] sm:grid-cols-3">
-              <div className="flex items-start gap-2.5 border border-neutral-200 bg-[#F8FAF9] p-3">
-                <Truck className="h-4 w-4 shrink-0 text-[#059669]" />
-                <span>Miễn phí giao hàng từ 5 triệu</span>
+            <div className="mt-7 grid grid-cols-1 gap-2.5 pt-2 text-xs text-[#4B5563] sm:grid-cols-3">
+              <div className="flex items-start gap-2 bg-white/75 p-3">
+                <Truck className="h-4 w-4 shrink-0 text-[#111214]" />
+                <span>Miễn phí giao từ 5 triệu</span>
               </div>
-              <div className="flex items-start gap-2.5 border border-neutral-200 bg-[#F8FAF9] p-3">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#059669]" />
+              <div className="flex items-start gap-2 bg-white/75 p-3">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#111214]" />
                 <span>Bảo hành khung 5 năm</span>
               </div>
-              <div className="flex items-start gap-2.5 border border-neutral-200 bg-[#F8FAF9] p-3">
-                <RefreshCw className="h-4 w-4 shrink-0 text-[#059669]" />
+              <div className="flex items-start gap-2 bg-white/75 p-3">
+                <RefreshCw className="h-4 w-4 shrink-0 text-[#111214]" />
                 <span>Đổi trả trong 14 ngày</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Details / Specs / Reviews Tabs */}
-        <div className="mt-20 border-t border-neutral-200 pt-10">
-          <div className="flex flex-wrap gap-8 border-b border-neutral-200">
+        {/* Details / Specs / Reviews Glass Card */}
+        <div className="glass-panel mt-6 p-6 sm:p-8 lg:p-10">
+          <div className="flex flex-wrap gap-2">
             {[
               { id: 'description', label: 'Mô tả chi tiết' },
               { id: 'specs', label: 'Thông số kỹ thuật' },
@@ -297,10 +294,10 @@ export default function ProductDetailPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`pb-4 font-display text-xs font-bold uppercase tracking-[0.18em] transition ${
+                className={`px-4 py-2.5 text-xs font-medium transition ${
                   activeTab === tab.id
-                    ? 'border-b-2 border-[#059669] text-[#0A3D2E]'
-                    : 'text-neutral-400 hover:text-[#111214]'
+                    ? 'bg-[#111214] text-white'
+                    : 'bg-white/70 text-neutral-500 hover:bg-white hover:text-[#111214]'
                 }`}
               >
                 {tab.label}
@@ -319,11 +316,9 @@ export default function ProductDetailPage() {
                     đầu tiên.
                   </p>
                 </div>
-                <div className="border-l-4 border-[#A3E635] bg-[#0A3D2E] p-6 text-white lg:col-span-5">
-                  <h3 className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#A3E635]">
-                    Điểm nổi bật
-                  </h3>
-                  <ul className="mt-4 space-y-2.5 text-xs text-emerald-50">
+                <div className="glass-sage p-6 lg:col-span-5">
+                  <h3 className="font-display text-sm font-medium text-[#111214]">Điểm nổi bật</h3>
+                  <ul className="mt-4 space-y-2.5 text-xs text-[#111214]">
                     {[
                       'Kiểm định chất lượng & lắp ráp chuẩn atelier',
                       'Hỗ trợ bảo dưỡng định kỳ miễn phí 12 tháng đầu',
@@ -331,7 +326,7 @@ export default function ProductDetailPage() {
                       'Thanh toán linh hoạt COD hoặc thẻ quốc tế Stripe',
                     ].map((point) => (
                       <li key={point} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A3E635]" />
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#111214]" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -341,16 +336,14 @@ export default function ProductDetailPage() {
             )}
 
             {activeTab === 'specs' && (
-              <div className="max-w-3xl border border-neutral-200">
-                <dl className="divide-y divide-neutral-200 text-sm">
+              <div className="max-w-3xl border border-black/[0.06] bg-white/80">
+                <dl className="divide-y divide-black/[0.06] text-sm">
                   {(product.specs || []).map((spec) => (
                     <div
                       key={spec.label}
-                      className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3 sm:gap-4 odd:bg-[#F3F4F5]"
+                      className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3 sm:gap-4 odd:bg-white/50"
                     >
-                      <dt className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0A3D2E]">
-                        {spec.label}
-                      </dt>
+                      <dt className="text-xs font-medium text-neutral-500">{spec.label}</dt>
                       <dd className="text-[#111214] sm:col-span-2">{spec.value}</dd>
                     </div>
                   ))}
@@ -365,10 +358,10 @@ export default function ProductDetailPage() {
                     product.reviews.map((rev) => (
                       <article
                         key={rev.id}
-                        className="border border-neutral-200 bg-[#F8FAF9] p-5"
+                        className="border border-white/90 bg-white/80 p-5"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-display text-sm font-bold text-[#111214]">
+                          <span className="font-display text-sm font-medium text-[#111214]">
                             {rev.author}
                           </span>
                           <span className="text-xs text-neutral-400">{rev.date}</span>
@@ -379,7 +372,7 @@ export default function ProductDetailPage() {
                               key={s}
                               className={`h-3.5 w-3.5 ${
                                 s <= rev.rating
-                                  ? 'fill-[#059669] text-[#059669]'
+                                  ? 'fill-[#111214] text-[#111214]'
                                   : 'text-neutral-300'
                               }`}
                             />
@@ -397,13 +390,13 @@ export default function ProductDetailPage() {
 
                 <form
                   onSubmit={handleReviewSubmit}
-                  className="space-y-4 border border-neutral-200 border-t-[3px] border-t-[#0A3D2E] bg-white p-6 lg:col-span-5"
+                  className="glass-ice space-y-4 p-6 lg:col-span-5"
                 >
-                  <h3 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#0A3D2E]">
+                  <h3 className="font-display text-sm font-medium text-[#111214]">
                     Viết đánh giá của bạn
                   </h3>
                   <div>
-                    <label htmlFor="rev-author" className="block text-xs font-medium text-neutral-600">
+                    <label htmlFor="rev-author" className="block text-xs text-neutral-600">
                       Họ tên <span aria-hidden="true">*</span>
                     </label>
                     <input
@@ -415,11 +408,11 @@ export default function ProductDetailPage() {
                       value={reviewAuthor}
                       onChange={(e) => setReviewAuthor(e.target.value)}
                       placeholder="Nguyễn Văn A"
-                      className="mt-1.5 w-full border border-neutral-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full border border-white/90 bg-white/90 px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <span className="block text-xs font-medium text-neutral-600">Đánh giá sao</span>
+                    <span className="block text-xs text-neutral-600">Đánh giá sao</span>
                     <div className="mt-1.5 flex gap-1.5">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
@@ -432,7 +425,7 @@ export default function ProductDetailPage() {
                           <Star
                             className={`h-5 w-5 ${
                               star <= reviewRating
-                                ? 'fill-[#059669] text-[#059669]'
+                                ? 'fill-[#111214] text-[#111214]'
                                 : 'text-neutral-300'
                             }`}
                           />
@@ -441,7 +434,7 @@ export default function ProductDetailPage() {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="rev-comment" className="block text-xs font-medium text-neutral-600">
+                    <label htmlFor="rev-comment" className="block text-xs text-neutral-600">
                       Nhận xét <span aria-hidden="true">*</span>
                     </label>
                     <textarea
@@ -452,12 +445,12 @@ export default function ProductDetailPage() {
                       value={reviewComment}
                       onChange={(e) => setReviewComment(e.target.value)}
                       placeholder="Chia sẻ cảm nhận về chất lượng xe, đóng gói, trải nghiệm lái..."
-                      className="mt-1.5 w-full border border-neutral-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full border border-white/90 bg-white/90 px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full bg-[#0A3D2E] py-3 font-display text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-[#059669]"
+                    className="w-full bg-[#111214] py-3 text-xs font-medium text-white transition hover:bg-[#1f2937]"
                   >
                     Gửi đánh giá
                   </button>
@@ -468,19 +461,19 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Related Products */}
-        <section className="mt-24 border-t border-neutral-200 pt-14">
-          <div className="mb-8 flex items-end justify-between">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#111214]">
+        <section className="mt-16">
+          <div className="mb-6 flex items-end justify-between">
+            <h2 className="font-display text-2xl font-medium tracking-tight text-[#111214]">
               Sản phẩm liên quan
             </h2>
             <Link
               to="/products"
-              className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.14em] text-[#059669] hover:text-[#0A3D2E]"
+              className="inline-flex items-center gap-1 text-xs font-medium text-neutral-500 hover:text-[#111214]"
             >
               Xem tất cả <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {relatedProducts.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}
