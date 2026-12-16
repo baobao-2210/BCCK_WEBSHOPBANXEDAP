@@ -1,14 +1,13 @@
 import {
   ArrowUpRight,
-  ChevronLeft,
   ChevronRight,
   Heart,
   MessageCircle,
 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import MountainWireframe from '@/components/common/MountainWireframe'
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from '@/components/common/SocialIcons'
+import EditorialHero from '@/components/shop/EditorialHero'
 import { BRANDS } from '@/data/mockData'
 import { useMockStore } from '@/store/useMockStore'
 
@@ -21,10 +20,6 @@ export default function HomePage() {
   const [likedIds, setLikedIds] = useState({})
 
   const slides = siteConfig.heroSlides || []
-  const currentSlide = slides[slideIdx] || slides[0]
-
-  const prevSlide = () => setSlideIdx((i) => (i - 1 + slides.length) % slides.length)
-  const nextSlide = () => setSlideIdx((i) => (i + 1) % slides.length)
 
   const handleNewsletterSubmit = (e) => {
     e.preventDefault()
@@ -41,126 +36,13 @@ export default function HomePage() {
 
   return (
     <div className="w-full overflow-x-clip">
-      {/* 1. MINIMALIST HERO — 3D Mountain Wireframe Mesh + Vertical Social Rail (matching reference) */}
-      <section className="relative overflow-hidden px-5 pb-12 pt-4 sm:px-8 lg:px-10 lg:pb-16 lg:pt-8">
-        <MountainWireframe />
-
-        <div className="relative z-10 mx-auto max-w-[1280px]">
-          <div className="grid min-h-[500px] items-center gap-10 lg:min-h-[560px] lg:grid-cols-12">
-            {/* Left Column: Clean Editorial Copy */}
-            <div className="flex flex-col justify-center lg:col-span-5">
-              <h1 className="font-display text-4xl font-semibold tracking-tight text-[#111214] sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
-                {currentSlide.title}
-              </h1>
-              <p className="font-display mt-2.5 text-lg font-medium uppercase tracking-[0.24em] text-[#4B5563] sm:text-xl">
-                {currentSlide.subtitle}
-              </p>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-[#6B7280]">
-                {currentSlide.description}
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-6">
-                <Link
-                  to={`/products/${currentSlide.productSlug}`}
-                  className="vz-cta-asym vz-btn-lime-shadow inline-flex items-center gap-3 bg-[#111214] px-7 py-3.5 font-display text-xs font-medium uppercase tracking-[0.14em] text-white"
-                >
-                  <span>{currentSlide.ctaText}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#D9F95F]" />
-                </Link>
-                <Link
-                  to="/products"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151] transition hover:text-[#111214]"
-                >
-                  <span>{currentSlide.secondaryText}</span>
-                  <ChevronRight className="h-3.5 w-3.5 text-[#111214]" />
-                </Link>
-              </div>
-
-              {/* Minimal Circular Prev/Next + Thin Indicator Dashes */}
-              <div className="mt-16 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={prevSlide}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#111214]/25 bg-white/70 text-[#111214] transition hover:border-[#111214] hover:bg-[#111214] hover:text-white"
-                  aria-label="Mẫu xe trước"
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={nextSlide}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#111214]/25 bg-white/70 text-[#111214] transition hover:border-[#111214] hover:bg-[#111214] hover:text-white"
-                  aria-label="Mẫu xe tiếp theo"
-                >
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-
-                <div className="ml-4 flex items-center gap-2">
-                  {slides.map((s, idx) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setSlideIdx(idx)}
-                      aria-label={`Chuyển đến mẫu ${idx + 1}: ${s.title}`}
-                      className={`h-[2px] w-6 transition-colors ${
-                        idx === slideIdx
-                          ? 'bg-[#111214]'
-                          : 'bg-[#111214]/20 hover:bg-[#111214]/50'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Floating Bike Cutout + Vertical Social Rail on Right */}
-            <div className="relative flex items-center justify-between gap-4 lg:col-span-7">
-              <div className="relative flex flex-1 items-center justify-center py-4">
-                <img
-                  key={currentSlide.image}
-                  src={currentSlide.image}
-                  alt={`${currentSlide.title} ${currentSlide.subtitle}`}
-                  fetchPriority="high"
-                  decoding="async"
-                  width={900}
-                  height={620}
-                  className="relative z-10 max-h-[420px] w-auto object-contain sm:max-h-[470px]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="bike-floor-shadow absolute bottom-1 left-1/2 z-0 h-10 w-[72%] -translate-x-1/2 rounded-full"
-                />
-              </div>
-
-              {/* Vertical Text + 3 Circular Social Icons on the Right */}
-              <div className="hidden shrink-0 flex-col items-center justify-center gap-5 sm:flex">
-                <span
-                  className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#6B7280]"
-                  style={{ writingMode: 'vertical-rl' }}
-                >
-                  Velozone All Bikes
-                </span>
-                <div className="flex flex-col gap-2.5">
-                  {[
-                    { label: 'Instagram', Icon: InstagramIcon },
-                    { label: 'YouTube', Icon: YoutubeIcon },
-                    { label: 'Facebook', Icon: FacebookIcon },
-                  ].map(({ label, Icon }) => (
-                    <a
-                      key={label}
-                      href="#moments"
-                      aria-label={label}
-                      className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3F4248] text-white transition hover:bg-[#111214]"
-                    >
-                      <Icon className="h-3 w-3" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. EDITORIAL POSTER HERO — Warm Sand + Coral/Periwinkle Mesh + Giant Wordmark */}
+      <EditorialHero
+        brandName={siteConfig.brandName}
+        slides={slides}
+        slideIdx={slideIdx}
+        onSelectSlide={setSlideIdx}
+      />
 
       {/* 2. FRAMELESS PARTNER BRAND STRIP */}
       <section aria-label="Thương hiệu đối tác" className="px-5 py-6 sm:px-8 lg:px-10">
