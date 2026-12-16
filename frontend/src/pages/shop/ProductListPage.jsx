@@ -58,6 +58,7 @@ export default function ProductListPage() {
     const keyword = filters.search.trim().toLowerCase()
 
     const list = products.filter((product) => {
+      if (product.is_active === false) return false
       if (filters.category !== 'all' && product.category !== filters.category) return false
       if (filters.brands.length > 0 && !filters.brands.includes(product.brand?.id)) return false
 

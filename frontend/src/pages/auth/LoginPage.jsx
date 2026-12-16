@@ -19,9 +19,12 @@ export default function LoginPage() {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!email.trim() || !password) return
-    const user = mockLogin({ email: email.trim() })
+    const isAdminDemo = email.trim() === '1' && password === '1'
+    const user = isAdminDemo
+      ? mockLogin({ email: 'admin@velozone.vn', name: 'VeloZone Admin' })
+      : mockLogin({ email: email.trim() })
     showToast(`Chào mừng trở lại, ${user.name}!`)
-    navigate('/')
+    navigate(user.role === 'admin' ? '/admin' : '/')
   }
 
   const handleQuickDemo = () => {
@@ -85,14 +88,14 @@ export default function LoginPage() {
               <input
                 id="login-email"
                 name="email"
-                type="email"
+                type={email.trim() === '1' ? 'text' : 'email'}
                 required
                 autoComplete="username"
                 spellCheck="false"
                 enterKeyHint="next"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder="you@example.com · demo: 1"
                 className="mt-1.5 min-h-[48px] w-full border border-black/10 bg-white px-3.5 text-base focus:border-[#111214] sm:text-sm"
               />
             </div>
@@ -115,7 +118,7 @@ export default function LoginPage() {
                   name="password"
                   type={showPassword ? 'text' : 'password'}
                   required
-                  minLength={6}
+                  minLength={email.trim() === '1' && password === '1' ? undefined : 6}
                   autoComplete="current-password"
                   enterKeyHint="done"
                   value={password}

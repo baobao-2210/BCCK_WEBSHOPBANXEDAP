@@ -5,6 +5,7 @@ import DashboardPage from '@/pages/admin/DashboardPage'
 import FaqManagePage from '@/pages/admin/FaqManagePage'
 import OrderManagePage from '@/pages/admin/OrderManagePage'
 import ProductManagePage from '@/pages/admin/ProductManagePage'
+import ReviewManagePage from '@/pages/admin/ReviewManagePage'
 import UserManagePage from '@/pages/admin/UserManagePage'
 import ForgotPasswordPage from '@/pages/auth/ForgotPasswordPage'
 import LoginPage from '@/pages/auth/LoginPage'
@@ -54,6 +55,7 @@ const router = createBrowserRouter([
           { path: 'products', element: <ProductManagePage /> },
           { path: 'orders', element: <OrderManagePage /> },
           { path: 'users', element: <UserManagePage /> },
+          { path: 'reviews', element: <ReviewManagePage /> },
           { path: 'faqs', element: <FaqManagePage /> },
         ],
       },

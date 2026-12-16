@@ -54,6 +54,30 @@ export const useMockStore = create((set, get) => ({
     set({ products: nextProducts })
   },
 
+  addProduct: (product) => {
+    const nextProducts = [product, ...get().products]
+    localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(nextProducts))
+    set({ products: nextProducts })
+  },
+
+  deleteProduct: (productId) => {
+    const nextProducts = get().products.filter((product) => product.id !== productId)
+    localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(nextProducts))
+    set({ products: nextProducts })
+  },
+
+  setProductActive: (productId, active) => {
+    const nextProducts = get().products.map((product) => product.id === productId ? { ...product, is_active: active } : product)
+    localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(nextProducts))
+    set({ products: nextProducts })
+  },
+
+  updateOrderStatus: (orderId, status) => {
+    const nextOrders = get().orders.map((order) => order.id === orderId ? { ...order, status } : order)
+    localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(nextOrders))
+    set({ orders: nextOrders })
+  },
+
   updateProductPrice: (productId, newPrice, newSalePrice = 0) => {
     const nextProducts = get().products.map((p) => {
       if (p.id !== productId) return p
