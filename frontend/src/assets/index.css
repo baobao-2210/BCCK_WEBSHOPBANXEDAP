@@ -237,3 +237,46 @@
     transparent 72%
   );
 }
+
+/* Admin Dashboard Luminous Canvas — harmonized with Velozone Landing Page */
+.admin-canvas {
+  background-color: #f4f5f9;
+  background-image:
+    radial-gradient(ellipse 46% 36% at 6% 4%, rgba(220, 212, 204, 0.55) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 34% at 94% 6%, rgba(207, 228, 213, 0.55) 0%, transparent 68%),
+    radial-gradient(ellipse 38% 30% at 52% 96%, rgba(114, 124, 248, 0.1) 0%, transparent 70%);
+}
+
+.admin-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(17, 18, 20, 0.055);
+  box-shadow:
+    0 18px 40px -28px rgba(17, 18, 20, 0.24),
+    0 2px 6px -2px rgba(17, 18, 20, 0.04);
+}
+
+.admin-spotlight {
+  background: linear-gradient(
+    160deg,
+    #e8effb 0%,
+    #ece8f2 46%,
+    #e5dfd8 100%
+  );
+  border: 1px solid rgba(114, 124, 248, 0.14);
+  box-shadow:
+    0 22px 44px -30px rgba(72, 82, 168, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.admin-sage-card {
+  background: linear-gradient(
+    160deg,
+    #d4e8db 0%,
+    #c4dfce 52%,
+    #b9d8c6 100%
+  );
+  border: 1px solid rgba(16, 86, 52, 0.1);
+  box-shadow:
+    0 18px 36px -26px rgba(16, 86, 52, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
