@@ -40,7 +40,7 @@ export default function Sidebar({ open = false, onClose }) {
       {/* Desktop Slim Floating Circular Icon Rail — Reference Style */}
       <aside
         aria-label="Thanh điều hướng nhanh"
-        className="sticky top-[92px] hidden h-[calc(100dvh-116px)] w-[54px] shrink-0 flex-col items-center justify-between py-1 lg:flex"
+        className="sticky top-[92px] z-20 hidden h-[calc(100dvh-116px)] w-[54px] shrink-0 flex-col items-center justify-between py-1 lg:flex"
       >
         <nav aria-label="Điều hướng quản trị" className="flex flex-col items-center gap-3">
           {ADMIN_NAV_ITEMS.map(({ to, label, icon: Icon, end, countKey }) => {
@@ -50,7 +50,6 @@ export default function Sidebar({ open = false, onClose }) {
                 key={to}
                 to={to}
                 end={end}
-                title={label}
                 aria-label={label}
                 className={({ isActive }) =>
                   `group relative flex h-11 w-11 items-center justify-center rounded-full transition-all duration-150 ${
@@ -69,7 +68,7 @@ export default function Sidebar({ open = false, onClose }) {
                         className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#EE8964] ring-2 ring-white"
                       />
                     )}
-                    <span className="pointer-events-none absolute left-[56px] z-40 whitespace-nowrap rounded-full bg-[#111214] px-3 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
+                    <span className="pointer-events-none absolute left-[56px] z-40 whitespace-nowrap rounded-full bg-[#111214] px-3 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
                       {label}
                       {badge > 0 && countKey !== 'products' ? ` (${badge})` : ''}
                     </span>
@@ -82,12 +81,11 @@ export default function Sidebar({ open = false, onClose }) {
 
         <Link
           to="/"
-          title="Mở trang chủ Velozone"
           aria-label="Mở trang chủ Velozone"
           className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-black/[0.05] bg-white/85 text-[#525660] transition hover:bg-[#FBF094] hover:text-[#111214]"
         >
           <Store className="h-[18px] w-[18px]" strokeWidth={1.85} />
-          <span className="pointer-events-none absolute left-[56px] z-40 whitespace-nowrap rounded-full bg-[#111214] px-3 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100">
+          <span className="pointer-events-none absolute left-[56px] z-40 whitespace-nowrap rounded-full bg-[#111214] px-3 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
             Cửa hàng Velozone
           </span>
         </Link>
