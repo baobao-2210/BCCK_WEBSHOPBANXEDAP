@@ -6,6 +6,7 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Faq;
 use App\Models\Product;
+use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use Illuminate\Database\Seeder;
 
@@ -37,11 +38,11 @@ class CatalogSeeder extends Seeder
             $brandMap[$brand['slug']] = Brand::updateOrCreate(['slug' => $brand['slug']], $brand);
         }
 
-        $mtb = Product::updateOrCreate(
-            ['slug' => 'giant-talon-2-2026'],
+        $productsData = [
             [
-                'category_id' => $categoryMap['xe-dap-dia-hinh']->id,
-                'brand_id' => $brandMap['giant']->id,
+                'slug' => 'giant-talon-2-2026',
+                'category' => 'xe-dap-dia-hinh',
+                'brand' => 'giant',
                 'name' => 'Giant Talon 2 2026',
                 'description' => 'Xe đạp địa hình khung nhôm ALUXX bền nhẹ, phanh đĩa thủy lực an toàn.',
                 'specifications' => [
@@ -51,41 +52,19 @@ class CatalogSeeder extends Seeder
                     'wheel_size' => '27.5 inch',
                     'weight' => '13.4 kg',
                 ],
-                'is_active' => true,
-            ]
-        );
-
-        ProductVariant::updateOrCreate(
-            ['sku' => 'GIANT-TL2-BLK-M'],
+                'images' => [
+                    'https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=1000&q=80',
+                    'https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'GIANT-TL2-BLK-M', 'color' => 'Đen nhám', 'size' => 'M (27.5in)', 'price' => 13500000, 'sale_price' => 12490000, 'stock' => 15],
+                    ['sku' => 'GIANT-TL2-BLU-L', 'color' => 'Xanh dương', 'size' => 'L (29in)', 'price' => 13900000, 'sale_price' => null, 'stock' => 8],
+                ],
+            ],
             [
-                'product_id' => $mtb->id,
-                'color' => 'Đen nhám',
-                'size' => 'M (27.5in)',
-                'price' => 13500000,
-                'sale_price' => 12490000,
-                'stock' => 15,
-                'is_active' => true,
-            ]
-        );
-
-        ProductVariant::updateOrCreate(
-            ['sku' => 'GIANT-TL2-BLU-L'],
-            [
-                'product_id' => $mtb->id,
-                'color' => 'Xanh dương',
-                'size' => 'L (29in)',
-                'price' => 13900000,
-                'sale_price' => null,
-                'stock' => 8,
-                'is_active' => true,
-            ]
-        );
-
-        $road = Product::updateOrCreate(
-            ['slug' => 'trek-domane-al-2-gen-4'],
-            [
-                'category_id' => $categoryMap['xe-dap-dua']->id,
-                'brand_id' => $brandMap['trek']->id,
+                'slug' => 'trek-domane-al-2-gen-4',
+                'category' => 'xe-dap-dua',
+                'brand' => 'trek',
                 'name' => 'Trek Domane AL 2 Gen 4',
                 'description' => 'Xe đạp đua đường trường êm ái, phuộc carbon hấp thụ rung chấn tốt.',
                 'specifications' => [
@@ -95,22 +74,175 @@ class CatalogSeeder extends Seeder
                     'wheel_size' => '700c',
                     'weight' => '10.5 kg',
                 ],
-                'is_active' => true,
-            ]
-        );
-
-        ProductVariant::updateOrCreate(
-            ['sku' => 'TREK-DM2-RED-52'],
+                'images' => [
+                    'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'TREK-DM2-RED-52', 'color' => 'Đỏ Crimson', 'size' => 'S (52cm)', 'price' => 24900000, 'sale_price' => 23500000, 'stock' => 6],
+                    ['sku' => 'TREK-DM2-BLK-54', 'color' => 'Đen Carbon', 'size' => 'M (54cm)', 'price' => 24900000, 'sale_price' => null, 'stock' => 4],
+                ],
+            ],
             [
-                'product_id' => $road->id,
-                'color' => 'Đỏ Crimson',
-                'size' => 'S (52cm)',
-                'price' => 24900000,
-                'sale_price' => 23500000,
-                'stock' => 6,
-                'is_active' => true,
-            ]
-        );
+                'slug' => 'trek-marlin-6-gen-3',
+                'category' => 'xe-dap-dia-hinh',
+                'brand' => 'trek',
+                'name' => 'Trek Marlin 6 Gen 3',
+                'description' => 'Mẫu MTB đa dụng với phuộc Suntour khóa hành trình và bộ truyền động Shimano Deore 1x10.',
+                'specifications' => [
+                    'frame' => 'Alpha Silver Aluminum',
+                    'gear' => 'Shimano Deore M4120 1x10',
+                    'brake' => 'Tektro HD-M275 Hydraulic Disc',
+                    'wheel_size' => '29 inch',
+                    'weight' => '14.1 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'TREK-MR6-GRN-M', 'color' => 'Xanh rêu', 'size' => 'M (29in)', 'price' => 17900000, 'sale_price' => 16500000, 'stock' => 10],
+                    ['sku' => 'TREK-MR6-BLK-L', 'color' => 'Đen mờ', 'size' => 'L (29in)', 'price' => 17900000, 'sale_price' => null, 'stock' => 5],
+                ],
+            ],
+            [
+                'slug' => 'specialized-allez-e5-sport',
+                'category' => 'xe-dap-dua',
+                'brand' => 'specialized',
+                'name' => 'Specialized Allez E5 Sport',
+                'description' => 'Khung hợp kim E5 siêu nhẹ kết hợp phuộc FACT Carbon cho khả năng bứt tốc vượt trội.',
+                'specifications' => [
+                    'frame' => 'Specialized E5 Premium Aluminum',
+                    'gear' => 'Shimano Tiagra 2x10',
+                    'brake' => 'Tektro Axis Caliper',
+                    'wheel_size' => '700c',
+                    'weight' => '9.4 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'SPEC-ALZ-WHT-52', 'color' => 'Trắng ngọc', 'size' => 'S (52cm)', 'price' => 28500000, 'sale_price' => 26900000, 'stock' => 7],
+                    ['sku' => 'SPEC-ALZ-SLV-54', 'color' => 'Bạc Titan', 'size' => 'M (54cm)', 'price' => 28500000, 'sale_price' => null, 'stock' => 3],
+                ],
+            ],
+            [
+                'slug' => 'giant-escape-2-disc-city',
+                'category' => 'xe-dap-pho',
+                'brand' => 'giant',
+                'name' => 'Giant Escape 2 Disc',
+                'description' => 'Xe đạp thành phố tư thế ngồi thẳng thoải mái, phù hợp đi làm và tập thể dục hằng ngày.',
+                'specifications' => [
+                    'frame' => 'ALUXX-Grade Aluminum',
+                    'gear' => 'Shimano Altus 2x8',
+                    'brake' => 'Tektro HD-R280 Hydraulic Disc',
+                    'wheel_size' => '700x38c',
+                    'weight' => '11.6 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'GIANT-ESC2-GRY-M', 'color' => 'Xám xi măng', 'size' => 'M (700c)', 'price' => 11900000, 'sale_price' => 10990000, 'stock' => 12],
+                    ['sku' => 'GIANT-ESC2-NVY-S', 'color' => 'Xanh Navy', 'size' => 'S (700c)', 'price' => 11900000, 'sale_price' => null, 'stock' => 9],
+                ],
+            ],
+            [
+                'slug' => 'trinx-free-2-0-city',
+                'category' => 'xe-dap-pho',
+                'brand' => 'trinx',
+                'name' => 'Trinx Free 2.0 City',
+                'description' => 'Xe đạp đường phố tầm trung giá tốt, truyền động Shimano 24 tốc độ mượt mà.',
+                'specifications' => [
+                    'frame' => 'Trinx Alloy 6061',
+                    'gear' => 'Shimano Tourney TX 3x8',
+                    'brake' => 'Trinx Mechanical Disc',
+                    'wheel_size' => '700x32c',
+                    'weight' => '12.3 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'TRINX-FR2-BLK-M', 'color' => 'Đen đỏ', 'size' => 'M (700c)', 'price' => 6800000, 'sale_price' => 6290000, 'stock' => 20],
+                ],
+            ],
+            [
+                'slug' => 'giant-xtc-jr-20-kids',
+                'category' => 'xe-dap-tre-em',
+                'brand' => 'giant',
+                'name' => 'Giant XTC Jr 20 Lite',
+                'description' => 'Xe đạp địa hình cho bé 6–10 tuổi, khung nhôm nhẹ dễ kiểm soát, có chân chống an toàn.',
+                'specifications' => [
+                    'frame' => 'ALUXX-Grade Aluminum',
+                    'gear' => 'Shimano Tourney 7-Speed',
+                    'brake' => 'Alloy Linear Pull',
+                    'wheel_size' => '20 inch',
+                    'weight' => '10.2 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1559348349-86f1f65817fe?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'GIANT-XTC20-ORG', 'color' => 'Cam thể thao', 'size' => '20 inch', 'price' => 6900000, 'sale_price' => 6490000, 'stock' => 14],
+                    ['sku' => 'GIANT-XTC20-BLU', 'color' => 'Xanh biển', 'size' => '20 inch', 'price' => 6900000, 'sale_price' => null, 'stock' => 2],
+                ],
+            ],
+            [
+                'slug' => 'trinx-junior-16-kids',
+                'category' => 'xe-dap-tre-em',
+                'brand' => 'trinx',
+                'name' => 'Trinx Junior 16',
+                'description' => 'Xe đạp cho bé 4–7 tuổi kèm bánh phụ tháo rời và chắn bùn đầy đủ.',
+                'specifications' => [
+                    'frame' => 'Hi-Ten Steel',
+                    'gear' => 'Single Speed',
+                    'brake' => 'Front Caliper / Rear Band',
+                    'wheel_size' => '16 inch',
+                    'weight' => '9.5 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'TRINX-JR16-PNK', 'color' => 'Hồng Pastel', 'size' => '16 inch', 'price' => 2950000, 'sale_price' => 2690000, 'stock' => 18],
+                ],
+            ],
+        ];
+
+        foreach ($productsData as $item) {
+            $product = Product::updateOrCreate(
+                ['slug' => $item['slug']],
+                [
+                    'category_id' => $categoryMap[$item['category']]->id,
+                    'brand_id' => $brandMap[$item['brand']]->id,
+                    'name' => $item['name'],
+                    'description' => $item['description'],
+                    'specifications' => $item['specifications'],
+                    'is_active' => true,
+                ]
+            );
+
+            foreach ($item['images'] as $idx => $url) {
+                ProductImage::updateOrCreate(
+                    ['product_id' => $product->id, 'image_url' => $url],
+                    ['is_primary' => $idx === 0, 'sort_order' => $idx]
+                );
+            }
+
+            foreach ($item['variants'] as $variant) {
+                ProductVariant::updateOrCreate(
+                    ['sku' => $variant['sku']],
+                    [
+                        'product_id' => $product->id,
+                        'color' => $variant['color'],
+                        'size' => $variant['size'],
+                        'price' => $variant['price'],
+                        'sale_price' => $variant['sale_price'],
+                        'stock' => $variant['stock'],
+                        'is_active' => true,
+                    ]
+                );
+            }
+        }
 
         $faqs = [
             [
@@ -118,17 +250,24 @@ class CatalogSeeder extends Seeder
                 'answer' => 'BikeShop bảo hành khung sườn 5 năm và phụ tùng truyền động 12 tháng chính hãng.',
             ],
             [
-                'question' => 'Phí vận chuyển được tính ra sao?',
-                'answer' => 'Miễn phí vận chuyển toàn quốc cho đơn hàng từ 5.000.000 VNĐ. Đơn dưới 5.000.000 VNĐ áp dụng phí giao hàng tiêu chuẩn.',
+                'question' => 'Shop hỗ trợ những hình thức thanh toán nào?',
+                'answer' => 'Khách hàng có thể thanh toán trực tuyến qua thẻ quốc tế (Stripe) hoặc thanh toán khi nhận hàng (COD).',
             ],
             [
-                'question' => 'Cao 1m65 nên chọn xe đạp size nào?',
-                'answer' => 'Với chiều cao 1m65, bạn phù hợp với size S hoặc M (khung 16-17 inch với xe MTB, size 49-52cm với xe Road).',
+                'question' => 'Phí vận chuyển và thời gian giao hàng là bao lâu?',
+                'answer' => 'Miễn phí vận chuyển cho đơn hàng từ 5.000.000đ trở lên. Giao hàng nội thành 1-2 ngày, toàn quốc 3-5 ngày.',
+            ],
+            [
+                'question' => 'Tôi cao 1m70 thì nên chọn xe đạp size nào?',
+                'answer' => 'Với chiều cao 1m68 - 1m78, bạn phù hợp nhất với khung size M (bánh 27.5in/29in cho MTB hoặc 52-54cm cho Road).',
             ],
         ];
 
         foreach ($faqs as $faq) {
-            Faq::updateOrCreate(['question' => $faq['question']], $faq + ['is_active' => true]);
+            Faq::updateOrCreate(['question' => $faq['question']], [
+                'answer' => $faq['answer'],
+                'is_active' => true,
+            ]);
         }
     }
 }
