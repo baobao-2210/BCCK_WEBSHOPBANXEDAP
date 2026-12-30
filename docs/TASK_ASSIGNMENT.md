@@ -1,58 +1,48 @@
-# PHÂN CÔNG CÔNG VIỆC NHÓM (6 THÀNH VIÊN)
+# PHÂN CÔNG CÔNG VIỆC NHÓM (5 THÀNH VIÊN)
 **Dự án:** Website Bán Xe Đạp (`Laravel + ReactJS + MySQL`)  
-**Thời gian thực hiện:** 14/12/2026 – 11/01/2027 (4 Tuần)  
-**Mô hình chia team:** **1 BA + 2 BE + 2 FE + 1 AI** (6 thành viên)
+**Cập nhật:** 29/12/2026 — **Hạn nộp:** 11/01/2027 (Còn 13 ngày)  
+**Mô hình chia team:** **1 BE/Lead + 2 FE + 1 AI + 1 BA/QA** (5 thành viên)
+
+> **Lưu ý hiện trạng (29/12/2026):** Toàn bộ khung Database (`webshop_xedap.sql`, Migrations, Seeders), Code API Backend (`20 Controllers`) và Giao diện Mock Frontend đã có sẵn trên nhánh `develop`. Trọng tâm từ nay đến 11/01/2027 là **chạy thật Backend + MySQL, tháo Mock Data để ghép API thật, kiểm thử E2E và hoàn thiện Báo cáo PDF**.
 
 ---
 
-## 1. Bảng phân công theo vai trò (BA – BE – FE – AI)
+## 1. Bảng phân công chi tiết (5 thành viên)
 
-| Thành viên | Nhóm | Vai trò chính | Module & Công việc phụ trách | Đầu ra (Deliverables) |
-| :--- | :---: | :--- | :--- | :--- |
-| **Thành viên 1** | **BA** | Business Analyst, QA & Báo cáo PDF | - Quản lý yêu cầu & nghiệp vụ (`SRS`, `Business Rules`, `ERD`, `API Spec`).<br>- Vẽ sơ đồ hệ thống (Use Case, ERD, Sequence Diagram).<br>- Viết Test Case, kiểm thử E2E toàn bộ luồng ở Tuần 4 & log bug.<br>- Tổng hợp nội dung từ cả nhóm, biên tập & xuất **File Báo cáo PDF** + `README.md`. | - Bộ tài liệu phân tích thiết kế chuẩn.<br>- Test Case & **File Báo cáo PDF** hoàn chỉnh. |
-| **Thành viên 2** | **BE 1** | Backend Lead (Nền tảng, Auth & Mail) | - Khởi tạo Laravel + toàn bộ MySQL Migrations & Seeders.<br>- API Đăng ký, Đăng nhập (Sanctum), Hồ sơ cá nhân, RBAC Middleware.<br>- Tích hợp **Google & Facebook OAuth** (Laravel Socialite).<br>- Xây dựng **Mailtrap Service** & các mẫu email.<br>- API Admin Quản lý Người dùng & Đánh giá.<br>- Review PR, quản lý nhánh `develop`/`main`. | - DB Schema & Seeder chạy sạch.<br>- Auth + Social Login + Mailtrap hoạt động ổn định. |
-| **Thành viên 3** | **BE 2** | Backend Core (E-commerce, Stripe & Admin) | - API Public: Danh mục, Thương hiệu, Sản phẩm, Biến thể, Tìm kiếm/Lọc, Đánh giá.<br>- API Giỏ hàng & Đặt hàng.<br>- Tích hợp **Stripe** (Checkout Session + **Webhook** xác nhận, trừ kho, gọi Mailtrap).<br>- API Admin CRUD (Danh mục, Thương hiệu, Sản phẩm, Đơn hàng) & Dashboard thống kê. | - Toàn bộ API mua sắm, Admin CRUD & thanh toán **Stripe** chạy chuẩn End-to-End. |
-| **Thành viên 4** | **FE 1** | Frontend Storefront & Auth | - Dựng khung ReactJS (`MainLayout`, Router, Axios Interceptor, Auth Guard).<br>- Giao diện Đăng nhập, Đăng ký, Quên mật khẩu, nút Login Google/Facebook.<br>- Trang chủ, Danh sách & Bộ lọc sản phẩm, Chi tiết sản phẩm (Chọn màu/size, Đánh giá). | - Giao diện khách hàng xem/tìm/chọn xe mượt mà, Responsive. |
-| **Thành viên 5** | **FE 2** | Frontend Checkout, Profile & Admin | - Giao diện Giỏ hàng, Checkout & luồng chuyển hướng **Stripe** (Success/Cancel).<br>- Trang Hồ sơ cá nhân, Lịch sử & Hủy đơn hàng.<br>- Giao diện **Admin Portal** (`AdminLayout`, Dashboard biểu đồ, Quản lý Sản phẩm, Đơn hàng, Người dùng, Đánh giá, FAQ). | - Luồng Giỏ hàng -> Stripe -> Đơn hàng hoàn chỉnh.<br>- Trang quản trị Admin đầy đủ. |
-| **Thành viên 6** | **AI** | AI Engineer (Chatbot Tư vấn) | - Thiết kế luồng & dữ liệu tri thức cho Chatbot (bảng `faqs`, đồng bộ dữ liệu xe đạp từ MySQL).<br>- Xây dựng **Chatbot Service** (kết nối LLM API / Rule-based) & API `/chatbot/*` trên Laravel.<br>- Xây dựng **Chatbot Widget** trên ReactJS (khung chat nổi, hiển thị thẻ sản phẩm gợi ý kèm link).<br>- Tối ưu prompt tư vấn chọn xe theo nhu cầu, chiều cao, ngân sách & viết phần AI trong Báo cáo. | - Chatbot tư vấn & gợi ý sản phẩm hoạt động mượt từ BE đến FE. |
+| Thành viên | Vai trò | Công việc trọng tâm còn lại | Đầu ra (Deliverables) |
+| :--- | :---: | :--- | :--- |
+| **Thành viên 1** | **BE / Lead** | - Bật MySQL (`docker compose up -d` hoặc XAMPP/Laragon), chạy `composer install`, `php artisan migrate --seed` (hoặc import `webshop_xedap.sql`), chạy `php artisan serve`.<br>- Cấu hình key thật trong `backend/.env` và test: **Mailtrap**, **Google/Facebook OAuth**, **Stripe Checkout + Webhook** (Stripe CLI).<br>- Fix bug Backend phát sinh khi FE ghép API, chạy `php artisan test`.<br>- Review PR, merge `develop` → `main` & hoàn thiện `README.md`. | - Backend + MySQL chạy thật ổn định.<br>- Mailtrap, OAuth, Stripe test thành công End-to-End.<br>- Nhánh `main` sạch để nộp bài. |
+| **Thành viên 2** | **FE 1** *(Storefront & Auth)* | - Gỡ Mock Store (`useMockStore`) ở phần Auth & Khách hàng.<br>- Nối `authApi.js` cho: `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, `OAuthCallbackPage`.<br>- Nối `productApi.js` cho: `HomePage`, `ProductListPage` (tìm kiếm, lọc giá/hãng/size, phân trang), `ProductDetailPage` (biến thể, gửi/xem đánh giá thật).<br>- Xử lý hiển thị lỗi thật từ API (`401`, `422`) và trạng thái loading. | - Toàn bộ luồng Auth + Xem/Tìm/Lọc/Đánh giá xe đạp chạy dữ liệu thật từ MySQL. |
+| **Thành viên 3** | **FE 2** *(Checkout & Admin)* | - Gỡ Mock Store ở phần Mua sắm & Quản trị (`useMockStore`, `useAdminMockStore`).<br>- Nối `cartApi.js` & `orderApi.js`: `CartPage`, `CheckoutPage` (chuyển hướng `checkout_url` **Stripe**, trang Success/Cancel), `OrderHistoryPage`, `ProfilePage`.<br>- Nối `adminApi.js` cho toàn bộ **Admin Portal**: `DashboardPage`, `ProductManagePage` (upload ảnh, biến thể), `OrderManagePage` (duyệt đơn), `UserManagePage`, `ReviewManagePage`, `FaqManagePage`. | - Luồng Giỏ hàng → Stripe → Đơn hàng chạy thật.<br>- Toàn bộ trang Admin thao tác trực tiếp trên MySQL. |
+| **Thành viên 4** | **AI** *(Chatbot)* | - Nâng cấp [ChatbotService.php](../backend/app/Services/ChatbotService.php): kết nối LLM API (Gemini/OpenAI qua `.env`) hoặc tối ưu logic gợi ý xe từ bảng `products` & `faqs` trong MySQL.<br>- Gỡ Mock ở [ChatbotWidget.jsx](../frontend/src/components/chatbot/ChatbotWidget.jsx), nối `chatbotApi.js` (`POST /chatbot/message`, `GET /chatbot/history/{session_token}`).<br>- Test tư vấn chọn xe theo nhu cầu/tầm giá/chiều cao & viết phần **Giải pháp AI/Chatbot** cho Báo cáo. | - Chatbot trả lời thông minh và gợi ý đúng sản phẩm thật đang còn hàng trong DB. |
+| **Thành viên 5** | **BA / QA & Báo cáo** | - Vẽ đầy đủ sơ đồ hệ thống (Use Case, ERD, Sequence Diagram) đưa vào báo cáo.<br>- Viết bộ **Test Case E2E** bám theo `SRS.md` & `BUSINESS_RULES.md`.<br>- Điều phối test E2E cả nhóm, ghi nhận bug và kiểm tra lại sau khi fix.<br>- Tổng hợp ảnh chụp chạy thật + nội dung kỹ thuật từ 4 thành viên, biên tập và xuất **File Báo cáo PDF**. | - Bộ Test Case & Biên bản test.<br>- **File Báo cáo PDF** hoàn chỉnh đúng chuẩn nộp bài. |
 
 ---
 
-## 2. Lộ trình phối hợp theo tuần (14/12/2026 – 11/01/2027)
+## 2. Lộ trình nước rút 13 ngày (29/12/2026 – 11/01/2027)
 
-### Tuần 1 (14/12 – 20/12): Khởi tạo & Nền tảng
-- **BA:** Rà soát `SRS`, `ERD`, `API_SPECIFICATION`; vẽ Use Case & ERD chi tiết; lập dàn ý Báo cáo PDF.
-- **BE 1:** Dựng Laravel + MySQL Migrations/Seeders, Auth + Google/Facebook OAuth + Mailtrap.
-- **BE 2:** Dựng Models + API Danh mục, Thương hiệu, Sản phẩm, Biến thể, Tìm kiếm/Lọc.
-- **FE 1:** Dựng ReactJS + Vite + Tailwind + Router + Axios; làm Auth UI (Login/Register/OAuth).
-- **FE 2:** Dựng `AdminLayout` & khung giao diện Giỏ hàng, Hồ sơ cá nhân.
-- **AI:** Thiết kế kịch bản hội thoại, chọn LLM API (hoặc Rule-based) và dựng khung `ChatbotService` + bảng `faqs`.
+### Giai đoạn 1 (29/12 – 02/01): Chạy thật Backend & Tháo Mock phần Khách hàng
+- **TV 1 (BE/Lead):** Dựng xong MySQL + Laravel chạy thật; test xong Mailtrap, OAuth và Stripe CLI Webhook.
+- **TV 2 (FE 1):** Ghép xong `authApi.js` & `productApi.js` (Auth + Trang chủ + Danh sách/Lọc + Chi tiết).
+- **TV 3 (FE 2):** Ghép xong `cartApi.js` & `orderApi.js` (Giỏ hàng + Checkout + Stripe + Lịch sử đơn + Profile).
+- **TV 4 (AI):** Ghép xong `ChatbotWidget.jsx` với `chatbotApi.js` + hoàn thiện `ChatbotService.php`.
+- **TV 5 (BA/QA):** Hoàn thiện Use Case, ERD, Sequence Diagram + Bộ Test Case + Khung Báo cáo PDF.
 
-### Tuần 2 (21/12 – 27/12): Chức năng cốt lõi (Core Features)
-- **BA:** Chuẩn bị bộ dữ liệu test mẫu & viết Test Case cho các luồng chính.
-- **BE 1:** Hoàn thiện API Hồ sơ, Quên mật khẩu, Admin Users & Reviews.
-- **BE 2:** Hoàn thiện API Giỏ hàng, Đặt hàng, Lịch sử/Hủy đơn, Admin CRUD Sản phẩm/Đơn hàng.
-- **FE 1:** Hoàn thiện Trang chủ, Danh sách sản phẩm + Bộ lọc, Chi tiết sản phẩm.
-- **FE 2:** Hoàn thiện Giỏ hàng, Checkout, Hồ sơ cá nhân, Lịch sử đơn hàng, Admin CRUD Sản phẩm/Đơn hàng.
-- **AI:** Hoàn thiện API `/chatbot/message`, `/chatbot/history` & API Admin CRUD FAQ.
+### Giai đoạn 2 (03/01 – 06/01): Ghép Admin thật & Fix lỗi chéo
+- **TV 3 (FE 2):** Ghép xong toàn bộ `adminApi.js` cho Admin Portal (Dashboard, Sản phẩm, Đơn hàng, User, Review, FAQ).
+- **TV 1 (BE/Lead) & TV 2 (FE 1):** Hỗ trợ fix bug API/UI khi ghép Admin và Storefront; viết thêm PHPUnit test.
+- **TV 4 (AI):** Test đa dạng kịch bản hỏi đáp Chatbot và đồng bộ FAQ với Admin.
+- **TV 5 (BA/QA):** Bắt đầu test từng phân hệ đã ghép xong, log bug cho các thành viên sửa.
 
-### Tuần 3 (28/12 – 03/01): Tích hợp nâng cao (Stripe, Dashboard, Chatbot UI)
-- **BA:** Kiểm thử sớm các API đã xong, bắt đầu viết phần Phân tích thiết kế vào Báo cáo.
-- **BE 1:** Review code toàn hệ thống, tối ưu bảo mật/CORS/validation, hỗ trợ test Mailtrap.
-- **BE 2:** Tích hợp **Stripe Checkout + Webhook** & hoàn thiện API Admin Dashboard thống kê.
-- **FE 1:** Tinh chỉnh Responsive, tối ưu UX Storefront, hỗ trợ ghép dữ liệu thật.
-- **FE 2:** Ghép luồng thanh toán **Stripe** + hoàn thiện Admin Dashboard (biểu đồ), Quản lý User/Review/FAQ.
-- **AI:** Hoàn thiện **Chatbot Widget** trên ReactJS, ghép API và test khả năng gợi ý sản phẩm thực tế.
-
-### Tuần 4 (04/01 – 11/01): Kiểm thử, Sửa lỗi & Đóng gói Báo cáo PDF
-- **04/01 – 07/01:** **BA** điều phối test E2E toàn hệ thống; **BE 1, BE 2, FE 1, FE 2, AI** phối hợp fix bug thuộc module mình phụ trách.
-- **08/01 – 09/01:** Cả nhóm chụp ảnh màn hình chức năng chạy thật & gửi nội dung kỹ thuật phần mình làm cho **BA**.
-- **10/01:** **BA** biên tập, hoàn thiện và xuất **File Báo cáo PDF**; **BE 1** kiểm tra lần cuối nhánh `main` và `README.md`.
+### Giai đoạn 3 (07/01 – 11/01/2027): Kiểm thử E2E & Đóng gói Báo cáo PDF
+- **07/01 – 08/01:** Cả nhóm test E2E toàn bộ luồng *(Login Social → Lọc xe → Hỏi Chatbot → Giỏ hàng → Stripe → Mailtrap → Admin duyệt đơn → Đánh giá)* và sửa dứt điểm mọi lỗi.
+- **09/01:** Mỗi thành viên chụp ảnh màn hình chạy thật (Web + MySQL + Mailtrap + Stripe) gửi về cho **TV 5 (BA)**.
+- **10/01:** **TV 5 (BA)** hoàn thiện & xuất **File Báo cáo PDF**; **TV 1 (BE/Lead)** merge `develop` → `main` và kiểm tra lần cuối `README.md`.
 - **11/01/2027:** Nộp Source Code + Báo cáo PDF đúng hạn.
 
 ---
 
-## 3. Quy tắc phối hợp nhóm
-1. **API là hợp đồng chung:** Mọi thay đổi endpoint/JSON phải cập nhật vào [API_SPECIFICATION.md](./API_SPECIFICATION.md) và thông báo cho nhóm FE/AI.
-2. **Quản lý Git:** Không push trực tiếp vào `main`. Tạo nhánh `feature/<tên-chức-năng>` từ `develop`, mở Pull Request để BE 1 (Team Lead) review trước khi merge.
-3. **Đồng bộ 2–3 buổi/tuần:** Họp nhanh kiểm tra tiến độ để kịp thời gỡ vướng giữa BA – BE – FE – AI.
+## 3. Quy tắc Git cho 5 thành viên
+1. Luôn kéo code mới nhất từ `develop` trước khi làm: `git checkout develop` → `git pull origin develop`.
+2. Tách nhánh riêng theo việc: `feature/be-stripe-oauth`, `feature/fe1-auth-product`, `feature/fe2-checkout-admin`, `feature/ai-chatbot`.
+3. Tạo Pull Request vào `develop` để **TV 1 (BE/Lead)** review rồi mới merge; **không push thẳng lên `main`**.
