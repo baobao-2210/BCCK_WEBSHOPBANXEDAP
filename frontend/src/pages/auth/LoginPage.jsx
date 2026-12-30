@@ -1,12 +1,14 @@
 import { Eye, EyeOff, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { authApi } from '@/api/authApi'
 import BrandWordmark from '@/components/common/BrandWordmark'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useMockStore } from '@/store/useMockStore'
 
 export default function LoginPage() {
   const navigate = useNavigate()
+  const setAuth = useAuthStore((s) => s.setAuth)
   const mockLogin = useAuthStore((s) => s.mockLogin)
   const brandName = useMockStore((s) => s.siteConfig.brandName)
   const showToast = useMockStore((s) => s.showToast)
@@ -15,16 +17,38 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [remember, setRemember] = useState(true)
+  const [loading, setLoading] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!email.trim() || !password) return
-    const isAdminDemo = email.trim() === '1' && password === '1'
-    const user = isAdminDemo
-      ? mockLogin({ email: 'admin@velozone.vn', name: 'VeloZone Admin' })
-      : mockLogin({ email: email.trim() })
-    showToast(`Chào mừng trở lại, ${user.name}!`)
-    navigate(user.role === 'admin' ? '/admin' : '/')
+
+    if (email.trim() === '1' && password === '1') {
+      const user = mockLogin({ email: 'admin@velozone.vn', name: 'VeloZone Admin' })
+      showToast(`Chào mừng trở lại, ${user.name}!`)
+      navigate('/admin')
+      return
+    }
+
+    setLoading(true)
+    setErrorMsg('')
+    try {
+      const res = await authApi.login({ email: email.trim(), password })
+      const user = res?.data?.user
+      const token = res?.data?.token
+      if (user && token) {
+        setAuth(user, token)
+        showToast(`Chào mừng trở lại, ${user.name}!`)
+        navigate(user.role === 'admin' ? '/admin' : '/')
+      }
+    } catch (err) {
+      const msg = err?.message || 'Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin.'
+      setErrorMsg(msg)
+      showToast(msg)
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleQuickDemo = () => {
@@ -33,13 +57,9 @@ export default function LoginPage() {
     navigate('/')
   }
 
-  const handleSocialMock = (provider) => {
-    const user = mockLogin({
-      email: `rider.${provider.toLowerCase()}@velozone.vn`,
-      name: `${provider} Rider`,
-    })
-    showToast(`Đã đăng nhập nhanh qua ${provider} (${user.name})`)
-    navigate('/')
+  const handleSocialRedirect = (provider) => {
+    window.location.href =
+      provider === 'Google' ? authApi.getGoogleOAuthUrl() : authApi.getFacebookOAuthUrl()
   }
 
   return (
@@ -79,6 +99,12 @@ export default function LoginPage() {
           <p className="mt-2 text-sm text-neutral-500">
             Nhập email và mật khẩu để truy cập giỏ hàng và lịch sử đơn hàng.
           </p>
+
+          {errorMsg && (
+            <div className="mt-5 border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+              {errorMsg}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5">
             <div>
@@ -150,9 +176,10 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="vz-cta-asym vz-btn-lime-shadow w-full bg-[#111214] py-3.5 font-display text-xs font-medium text-white"
+              disabled={loading}
+              className="vz-cta-asym vz-btn-lime-shadow w-full bg-[#111214] py-3.5 font-display text-xs font-medium text-white disabled:opacity-60"
             >
-              Đăng nhập
+              {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
             </button>
           </form>
 
@@ -175,14 +202,14 @@ export default function LoginPage() {
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => handleSocialMock('Google')}
+              onClick={() => handleSocialRedirect('Google')}
               className="border border-black/10 bg-white py-3 text-xs font-medium text-[#111214] transition hover:bg-[#F4F6F9]"
             >
               Google
             </button>
             <button
               type="button"
-              onClick={() => handleSocialMock('Facebook')}
+              onClick={() => handleSocialRedirect('Facebook')}
               className="border border-black/10 bg-white py-3 text-xs font-medium text-[#111214] transition hover:bg-[#F4F6F9]"
             >
               Facebook

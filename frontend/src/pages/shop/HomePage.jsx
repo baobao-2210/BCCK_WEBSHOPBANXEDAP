@@ -4,7 +4,7 @@ import {
   Heart,
   MessageCircle,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from '@/components/common/SocialIcons'
 import EditorialHero from '@/components/shop/EditorialHero'
@@ -14,6 +14,11 @@ import { useMockStore } from '@/store/useMockStore'
 export default function HomePage() {
   const siteConfig = useMockStore((s) => s.siteConfig)
   const showToast = useMockStore((s) => s.showToast)
+  const fetchProductsFromApi = useMockStore((s) => s.fetchProductsFromApi)
+
+  useEffect(() => {
+    fetchProductsFromApi()
+  }, [fetchProductsFromApi])
 
   const [slideIdx, setSlideIdx] = useState(0)
   const [newsletterEmail, setNewsletterEmail] = useState('')

@@ -1,5 +1,5 @@
 import { ChevronRight, SlidersHorizontal, X } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Pagination from '@/components/common/Pagination'
 import ProductCard from '@/components/product/ProductCard'
@@ -13,6 +13,11 @@ const ITEMS_PER_PAGE = 6
 export default function ProductListPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const products = useMockStore((s) => s.products)
+  const fetchProductsFromApi = useMockStore((s) => s.fetchProductsFromApi)
+
+  useEffect(() => {
+    fetchProductsFromApi()
+  }, [fetchProductsFromApi])
 
   const queryKey = searchParams.toString()
   const [prevQueryKey, setPrevQueryKey] = useState(queryKey)

@@ -31,9 +31,12 @@ const router = createBrowserRouter([
       { path: 'products/:slug', element: <ProductDetailPage /> },
       { path: 'cart', element: <CartPage /> },
       { path: 'checkout', element: <CheckoutPage /> },
+      { path: 'checkout/success', element: <CheckoutPage /> },
+      { path: 'checkout/cancel', element: <CheckoutPage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
       { path: 'forgot-password', element: <ForgotPasswordPage /> },
+      { path: 'reset-password', element: <ForgotPasswordPage /> },
       { path: 'oauth/callback', element: <OAuthCallbackPage /> },
       {
         element: <AuthGuard />,

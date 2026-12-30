@@ -1,8 +1,14 @@
 import { create } from 'zustand'
+import { cartApi } from '@/api/cartApi'
 import { INITIAL_CART_ITEMS } from '@/data/mockData'
 
 const CART_STORAGE_KEY = 'velozone_mock_cart_v2'
 const PROMO_STORAGE_KEY = 'velozone_mock_promo_v2'
+
+function hasRealToken() {
+  const token = localStorage.getItem('access_token')
+  return Boolean(token && !token.startsWith('mock-jwt-'))
+}
 
 function loadInitialPromo() {
   try {
@@ -38,6 +44,35 @@ function loadInitialCart() {
   }
 }
 
+function mapApiCartItems(apiItems = []) {
+  return apiItems.map((it) => {
+    const v = it.variant || {}
+    const p = v.product || {}
+    const primaryImage =
+      p.images?.find((img) => img.is_primary)?.image_url ||
+      p.images?.[0]?.image_url ||
+      '/clean/homesheel-b1.png'
+
+    return {
+      id: it.id,
+      apiItemId: it.id,
+      productId: p.id,
+      slug: p.slug,
+      name: p.name || 'Xe đạp BikeShop',
+      brand: p.brand?.name || 'VELOZONE',
+      image: primaryImage,
+      blendMultiply: false,
+      variantId: it.variant_id || v.id,
+      color: v.color || '',
+      size: v.size || '',
+      unit_price: Number(it.unit_price || v.sale_price || v.price || 0),
+      original_price: Number(v.price || 0),
+      quantity: Number(it.quantity || 1),
+      stock: Number(v.stock ?? 10),
+    }
+  })
+}
+
 const seedItems = loadInitialCart()
 const seedTotals = computeTotals(seedItems)
 const seedPromo = loadInitialPromo()
@@ -54,7 +89,29 @@ export const useCartStore = create((set, get) => ({
     set({ items, ...computeTotals(items) })
   },
 
-  addItem: (product, variant, quantity = 1) => {
+  syncFromApi: async () => {
+    if (!hasRealToken()) return
+    try {
+      const res = await cartApi.getCart()
+      const mapped = mapApiCartItems(res?.data?.items || [])
+      get().setCart(mapped)
+    } catch {
+      // Giữ cart local nếu API chưa sẵn sàng
+    }
+  },
+
+  addItem: async (product, variant, quantity = 1) => {
+    if (hasRealToken() && variant?.id) {
+      try {
+        const res = await cartApi.addItem({ variant_id: variant.id, quantity })
+        const mapped = mapApiCartItems(res?.data?.items || [])
+        get().setCart(mapped)
+        return
+      } catch {
+        // Fallback local nếu offline
+      }
+    }
+
     const items = [...get().items]
     const effectivePrice =
       variant?.sale_price > 0 && variant.sale_price < variant.price
@@ -96,8 +153,22 @@ export const useCartStore = create((set, get) => ({
     set({ items, ...computeTotals(items) })
   },
 
-  updateQuantity: (itemId, nextQuantity) => {
+  updateQuantity: async (itemId, nextQuantity) => {
     const qty = Number(nextQuantity)
+    if (hasRealToken() && Number.isInteger(Number(itemId))) {
+      try {
+        const res =
+          qty <= 0
+            ? await cartApi.removeItem(itemId)
+            : await cartApi.updateItem(itemId, { quantity: qty })
+        const mapped = mapApiCartItems(res?.data?.items || [])
+        get().setCart(mapped)
+        return
+      } catch {
+        // Fallback local
+      }
+    }
+
     if (qty <= 0) {
       get().removeItem(itemId)
       return
@@ -109,7 +180,18 @@ export const useCartStore = create((set, get) => ({
     set({ items, ...computeTotals(items) })
   },
 
-  removeItem: (itemId) => {
+  removeItem: async (itemId) => {
+    if (hasRealToken() && Number.isInteger(Number(itemId))) {
+      try {
+        const res = await cartApi.removeItem(itemId)
+        const mapped = mapApiCartItems(res?.data?.items || [])
+        get().setCart(mapped)
+        return
+      } catch {
+        // Fallback local
+      }
+    }
+
     const items = get().items.filter((it) => it.id !== itemId)
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items))
     set({ items, ...computeTotals(items) })

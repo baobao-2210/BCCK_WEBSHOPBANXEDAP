@@ -1,4 +1,10 @@
 import { create } from 'zustand'
+import { adminApi } from '@/api/adminApi'
+
+function hasRealToken() {
+  const token = localStorage.getItem('access_token')
+  return Boolean(token && !token.startsWith('mock-jwt-'))
+}
 
 const KEYS = {
   orders: 'velozone_admin_orders_v1',
@@ -76,54 +82,222 @@ const persist = (key, value) => {
 
 export const useAdminMockStore = create((set, get) => ({
   ...Object.fromEntries(Object.entries(initial).map(([key, value]) => [key, read(key, value)])),
-  updateOrderStatus: (id, status) => {
+  apiSynced: false,
+  syncAdminFromApi: async (force = false) => {
+    if (!hasRealToken() || (get().apiSynced && !force)) return
+    try {
+      const [ordersRes, usersRes, reviewsRes, faqsRes, catsRes, brandsRes] = await Promise.all([
+        adminApi.getOrders({ limit: 50 }),
+        adminApi.getUsers({ limit: 50 }),
+        adminApi.getReviews({ limit: 50 }),
+        adminApi.getFaqs(),
+        adminApi.getCategories(),
+        adminApi.getBrands(),
+      ])
+
+      const orders = (ordersRes?.data || []).map((o) => ({
+        id: o.id,
+        order_code: o.order_code,
+        createdAt: o.created_at,
+        customer: {
+          fullName: o.receiver_name || o.user?.name || 'Khách hàng',
+          email: o.user?.email || '',
+          phone: o.receiver_phone || '',
+          address: o.shipping_address || '',
+        },
+        items: (o.items || []).map((it) => ({
+          name: it.product_name,
+          quantity: it.quantity,
+          unit_price: Number(it.unit_price || 0),
+        })),
+        total: Number(o.total_amount || 0),
+        paymentMethod: o.payment_method || 'stripe',
+        status: o.status || 'pending',
+      }))
+
+      const users = (usersRes?.data || []).map((u) => ({
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        phone: u.phone || '',
+        joinedAt: String(u.created_at || '').slice(0, 10),
+        orders: u.orders_count ?? 0,
+        spent: 0,
+        role: u.role || 'user',
+        active: Boolean(u.is_active),
+      }))
+
+      const reviews = (reviewsRes?.data || []).map((r) => ({
+        id: r.id,
+        customer: r.user?.name || 'Khách hàng',
+        email: r.user?.email || '',
+        product: r.product?.name || '',
+        rating: Number(r.rating || 5),
+        date: String(r.created_at || '').slice(0, 10),
+        comment: r.comment || '',
+        visible: Boolean(r.is_visible),
+        verified: true,
+      }))
+
+      const faqs = (faqsRes?.data || []).map((f) => ({
+        id: f.id,
+        question: f.question,
+        answer: f.answer,
+        category: 'FAQ',
+        active: Boolean(f.is_active),
+      }))
+
+      const categories = (catsRes?.data || []).map((c) => ({
+        id: c.id,
+        name: c.name,
+        slug: c.slug,
+        products: c.products_count ?? 0,
+        active: Boolean(c.is_active),
+      }))
+
+      const brands = (brandsRes?.data || []).map((b) => ({
+        id: b.id,
+        name: b.name,
+        tagline: b.slug,
+        products: b.products_count ?? 0,
+        active: Boolean(b.is_active),
+      }))
+
+      set({
+        orders: persist('orders', orders),
+        users: persist('users', users),
+        reviews: persist('reviews', reviews),
+        faqs: persist('faqs', faqs),
+        categories: persist('categories', categories),
+        brands: persist('brands', brands),
+        apiSynced: true,
+      })
+    } catch {
+      // Giữ mock data nếu Backend chưa bật
+    }
+  },
+  updateOrderStatus: async (id, status) => {
+    if (hasRealToken() && Number.isInteger(Number(id))) {
+      await adminApi.updateOrderStatus(id, { status }).catch(() => {})
+    }
     const next = get().orders.map((order) => (order.id === id ? { ...order, status } : order))
     set({ orders: persist('orders', next) })
   },
-  toggleUserActive: (id) => {
+  toggleUserActive: async (id) => {
+    const target = get().users.find((u) => u.id === id)
+    if (hasRealToken() && target && Number.isInteger(Number(id))) {
+      await adminApi.updateUserStatus(id, { is_active: !target.active }).catch(() => {})
+    }
     const next = get().users.map((user) => (user.id === id ? { ...user, active: !user.active } : user))
     set({ users: persist('users', next) })
   },
-  setUserRole: (id, role) => {
+  setUserRole: async (id, role) => {
+    if (hasRealToken() && Number.isInteger(Number(id))) {
+      await adminApi.updateUserRole(id, { role }).catch(() => {})
+    }
     const next = get().users.map((user) => (user.id === id ? { ...user, role } : user))
     set({ users: persist('users', next) })
   },
-  setReviewVisible: (id, visible) => {
+  setReviewVisible: async (id, visible) => {
+    if (hasRealToken() && Number.isInteger(Number(id))) {
+      await adminApi.updateReviewVisibility(id, { is_visible: visible }).catch(() => {})
+    }
     const next = get().reviews.map((review) => (review.id === id ? { ...review, visible } : review))
     set({ reviews: persist('reviews', next) })
   },
-  deleteReview: (id) => {
+  deleteReview: async (id) => {
+    if (hasRealToken() && Number.isInteger(Number(id))) {
+      await adminApi.deleteReview(id).catch(() => {})
+    }
     const next = get().reviews.filter((review) => review.id !== id)
     set({ reviews: persist('reviews', next) })
   },
-  saveFaq: (faq) => {
+  saveFaq: async (faq) => {
+    if (hasRealToken()) {
+      try {
+        const res = faq.id && Number.isInteger(Number(faq.id))
+          ? await adminApi.updateFaq(faq.id, { question: faq.question, answer: faq.answer, is_active: faq.active ?? true })
+          : await adminApi.createFaq({ question: faq.question, answer: faq.answer, is_active: true })
+        const saved = res?.data
+        if (saved) {
+          const rows = get().faqs
+          const mapped = { id: saved.id, question: saved.question, answer: saved.answer, category: 'FAQ', active: Boolean(saved.is_active) }
+          const next = faq.id ? rows.map((row) => (row.id === faq.id ? mapped : row)) : [mapped, ...rows]
+          set({ faqs: persist('faqs', next) })
+          return
+        }
+      } catch {}
+    }
     const rows = get().faqs
     const next = faq.id ? rows.map((row) => (row.id === faq.id ? faq : row)) : [{ ...faq, id: Date.now(), active: true }, ...rows]
     set({ faqs: persist('faqs', next) })
   },
-  toggleFaq: (id) => {
+  toggleFaq: async (id) => {
+    const target = get().faqs.find((f) => f.id === id)
+    if (hasRealToken() && target && Number.isInteger(Number(id))) {
+      await adminApi.updateFaq(id, { is_active: !target.active }).catch(() => {})
+    }
     const next = get().faqs.map((faq) => (faq.id === id ? { ...faq, active: !faq.active } : faq))
     set({ faqs: persist('faqs', next) })
   },
-  deleteFaq: (id) => {
+  deleteFaq: async (id) => {
+    if (hasRealToken() && Number.isInteger(Number(id))) {
+      await adminApi.deleteFaq(id).catch(() => {})
+    }
     const next = get().faqs.filter((faq) => faq.id !== id)
     set({ faqs: persist('faqs', next) })
   },
-  saveCategory: (row) => {
+  saveCategory: async (row) => {
+    if (hasRealToken()) {
+      try {
+        const res = row.id && Number.isInteger(Number(row.id))
+          ? await adminApi.updateCategory(row.id, { name: row.name, slug: row.slug })
+          : await adminApi.createCategory({ name: row.name, slug: row.slug })
+        const saved = res?.data
+        if (saved) {
+          const rows = get().categories
+          const mapped = { id: saved.id, name: saved.name, slug: saved.slug, products: 0, active: Boolean(saved.is_active) }
+          const next = row.id ? rows.map((item) => (item.id === row.id ? { ...item, ...mapped } : item)) : [mapped, ...rows]
+          set({ categories: persist('categories', next) })
+          return
+        }
+      } catch {}
+    }
     const rows = get().categories
     const next = row.id ? rows.map((item) => (item.id === row.id ? { ...item, ...row } : item)) : [{ ...row, id: row.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), products: 0, active: true }, ...rows]
     set({ categories: persist('categories', next) })
   },
-  deleteCategory: (id) => {
+  deleteCategory: async (id) => {
+    if (hasRealToken() && Number.isInteger(Number(id))) {
+      await adminApi.deleteCategory(id).catch(() => {})
+    }
     const next = get().categories.filter((row) => row.id !== id)
     set({ categories: persist('categories', next) })
   },
-  saveBrand: (row) => {
+  saveBrand: async (row) => {
+    if (hasRealToken()) {
+      try {
+        const res = row.id && Number.isInteger(Number(row.id))
+          ? await adminApi.updateBrand(row.id, { name: row.name })
+          : await adminApi.createBrand({ name: row.name })
+        const saved = res?.data
+        if (saved) {
+          const rows = get().brands
+          const mapped = { id: saved.id, name: saved.name, tagline: saved.slug, products: 0, active: Boolean(saved.is_active) }
+          const next = row.id ? rows.map((item) => (item.id === row.id ? { ...item, ...mapped } : item)) : [mapped, ...rows]
+          set({ brands: persist('brands', next) })
+          return
+        }
+      } catch {}
+    }
     const rows = get().brands
     const next = row.id ? rows.map((item) => (item.id === row.id ? { ...item, ...row } : item)) : [{ ...row, id: row.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), products: 0, active: true }, ...rows]
     set({ brands: persist('brands', next) })
   },
-  deleteBrand: (id) => {
+  deleteBrand: async (id) => {
+    if (hasRealToken() && Number.isInteger(Number(id))) {
+      await adminApi.deleteBrand(id).catch(() => {})
+    }
     const next = get().brands.filter((row) => row.id !== id)
     set({ brands: persist('brands', next) })
   },

@@ -1,5 +1,7 @@
 import { create } from 'zustand'
+import { productApi } from '@/api/productApi'
 import { DEFAULT_PRODUCTS, DEFAULT_SITE_CONFIG } from '@/data/mockData'
+import { adaptApiProduct } from '@/utils/productAdapter'
 
 const STORAGE_KEY_CONFIG = 'velozone_mock_site_config_v4'
 const STORAGE_KEY_PRODUCTS = 'velozone_mock_products_v4'
@@ -19,8 +21,23 @@ export const useMockStore = create((set, get) => ({
   siteConfig: loadJSON(STORAGE_KEY_CONFIG, DEFAULT_SITE_CONFIG),
   products: loadJSON(STORAGE_KEY_PRODUCTS, DEFAULT_PRODUCTS),
   orders: loadJSON(STORAGE_KEY_ORDERS, []),
+  apiSynced: false,
   editorOpen: false,
   toast: null,
+
+  fetchProductsFromApi: async (force = false) => {
+    if (get().apiSynced && !force) return
+    try {
+      const res = await productApi.getProducts({ limit: 50 })
+      const list = Array.isArray(res?.data) ? res.data.map(adaptApiProduct).filter(Boolean) : []
+      if (list.length > 0) {
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(list))
+        set({ products: list, apiSynced: true })
+      }
+    } catch {
+      // Backend offline: giữ nguyên dữ liệu hiện có để không lỗi UI
+    }
+  },
 
   setEditorOpen: (open) => set({ editorOpen: open }),
   toggleEditor: () => set((s) => ({ editorOpen: !s.editorOpen })),

@@ -6,18 +6,22 @@ import {
   Lock,
   Truck,
 } from 'lucide-react'
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { orderApi } from '@/api/orderApi'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useCartStore } from '@/store/useCartStore'
 import { useMockStore } from '@/store/useMockStore'
 import { formatCurrency } from '@/utils/format'
 
 const FREE_SHIPPING_THRESHOLD = 5000000
-const SHIPPING_FEE = 150000
+const SHIPPING_FEE = 50000
 
 export default function CheckoutPage() {
+  const location = useLocation()
+  const [searchParams] = useSearchParams()
   const user = useAuthStore((s) => s.user)
+  const token = useAuthStore((s) => s.token)
   const { items, subtotal, promoCode, discountRate, clearCart } = useCartStore()
   const addOrder = useMockStore((s) => s.addOrder)
   const showToast = useMockStore((s) => s.showToast)
@@ -37,6 +41,50 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false)
   const [completedOrder, setCompletedOrder] = useState(null)
 
+  const isStripeSuccess = location.pathname.includes('/checkout/success')
+  const isStripeCancel = location.pathname.includes('/checkout/cancel')
+  const callbackOrderCode = searchParams.get('order_code')
+
+  useEffect(() => {
+    if (isStripeSuccess && callbackOrderCode) {
+      clearCart()
+      orderApi
+        .getOrderDetail(callbackOrderCode)
+        .then((res) => {
+          const o = res?.data
+          if (o) {
+            setCompletedOrder({
+              id: o.order_code,
+              createdAt: o.created_at,
+              customer: {
+                fullName: o.receiver_name,
+                phone: o.receiver_phone,
+                address: o.shipping_address,
+              },
+              paymentMethod: o.payment_method,
+              items: o.items || [],
+              subtotal: Number(o.subtotal || 0),
+              shippingFee: Number(o.shipping_fee || 0),
+              total: Number(o.total_amount || 0),
+              status: o.status,
+            })
+          }
+        })
+        .catch(() => {
+          setCompletedOrder({
+            id: callbackOrderCode,
+            customer: { fullName: user?.name || 'Khách hàng', address: user?.address || '' },
+            paymentMethod: 'stripe',
+            items: [],
+            total: 0,
+            status: 'confirmed',
+          })
+        })
+    } else if (isStripeCancel && callbackOrderCode) {
+      showToast(`Bạn đã hủy thanh toán Stripe cho đơn ${callbackOrderCode}.`)
+    }
+  }, [isStripeSuccess, isStripeCancel, callbackOrderCode, clearCart, showToast, user])
+
   const discountAmount = Math.round(subtotal * discountRate)
   const shippingFee = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE
   const grandTotal = Math.max(0, subtotal - discountAmount + shippingFee)
@@ -45,11 +93,62 @@ export default function CheckoutPage() {
     setForm((prev) => ({ ...prev, [field]: e.target.value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (items.length === 0) return
 
     setSubmitting(true)
+
+    if (token && !token.startsWith('mock-jwt-')) {
+      try {
+        const orderRes = await orderApi.createOrder({
+          receiver_name: form.fullName,
+          receiver_phone: form.phone,
+          shipping_address: `${form.address}, ${form.city}`,
+          note: form.note || null,
+          payment_method: form.paymentMethod === 'cod' ? 'cod' : 'stripe',
+        })
+        const created = orderRes?.data
+
+        if (form.paymentMethod === 'stripe' && created?.order_code) {
+          const stripeRes = await orderApi.createStripeCheckout({
+            order_code: created.order_code,
+          })
+          if (stripeRes?.data?.checkout_url) {
+            window.location.href = stripeRes.data.checkout_url
+            return
+          }
+        }
+
+        clearCart()
+        setCompletedOrder({
+          id: created?.order_code || `VZ-${Date.now().toString().slice(-6)}`,
+          createdAt: created?.created_at || new Date().toISOString(),
+          customer: {
+            fullName: form.fullName,
+            email: form.email,
+            phone: form.phone,
+            address: `${form.address}, ${form.city}`,
+            note: form.note,
+          },
+          paymentMethod: form.paymentMethod,
+          items: [...items],
+          subtotal: Number(created?.subtotal ?? subtotal),
+          discountAmount,
+          shippingFee: Number(created?.shipping_fee ?? shippingFee),
+          total: Number(created?.total_amount ?? grandTotal),
+          status: created?.status || 'pending',
+        })
+        setSubmitting(false)
+        showToast(`Đặt hàng thành công · Mã đơn ${created?.order_code}`)
+        return
+      } catch (err) {
+        setSubmitting(false)
+        showToast(err?.message || 'Đặt hàng thất bại. Vui lòng thử lại.')
+        return
+      }
+    }
+
     setTimeout(() => {
       const orderCode = `VZ-${Date.now().toString().slice(-6)}`
       const order = {
