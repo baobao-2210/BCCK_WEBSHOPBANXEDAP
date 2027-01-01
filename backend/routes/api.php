@@ -80,6 +80,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/orders/{order_code}', [OrderController::class, 'show']);
         Route::post('/orders/{order_code}/cancel', [OrderController::class, 'cancel']);
         Route::post('/payments/stripe/checkout', [StripePaymentController::class, 'checkout']);
+        Route::post('/payments/stripe/verify', [StripePaymentController::class, 'verify']);
 
         // Admin Portal Routes
         Route::prefix('admin')->middleware('admin')->group(function (): void {
