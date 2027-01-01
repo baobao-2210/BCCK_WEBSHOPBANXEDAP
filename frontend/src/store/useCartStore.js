@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { cartApi } from '@/api/cartApi'
 import { INITIAL_CART_ITEMS } from '@/data/mockData'
+import { resolveImageUrl } from '@/utils/productAdapter'
 
 const CART_STORAGE_KEY = 'velozone_mock_cart_v2'
 const PROMO_STORAGE_KEY = 'velozone_mock_promo_v2'
@@ -48,10 +49,9 @@ function mapApiCartItems(apiItems = []) {
   return apiItems.map((it) => {
     const v = it.variant || {}
     const p = v.product || {}
-    const primaryImage =
-      p.images?.find((img) => img.is_primary)?.image_url ||
-      p.images?.[0]?.image_url ||
-      '/clean/homesheel-b1.png'
+    const primaryImage = resolveImageUrl(
+      p.images?.find((img) => img.is_primary)?.image_url || p.images?.[0]?.image_url,
+    )
 
     return {
       id: it.id,
@@ -106,9 +106,12 @@ export const useCartStore = create((set, get) => ({
         const res = await cartApi.addItem({ variant_id: variant.id, quantity })
         const mapped = mapApiCartItems(res?.data?.items || [])
         get().setCart(mapped)
-        return
-      } catch {
-        // Fallback local nếu offline
+        return { ok: true }
+      } catch (err) {
+        if (err?.success === false || err?.message) {
+          return { ok: false, message: err.message }
+        }
+        // Fallback local nếu backend offline
       }
     }
 

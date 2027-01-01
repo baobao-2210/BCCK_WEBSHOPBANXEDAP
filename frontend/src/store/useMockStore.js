@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { productApi } from '@/api/productApi'
-import { DEFAULT_PRODUCTS, DEFAULT_SITE_CONFIG } from '@/data/mockData'
+import { BRANDS, CATEGORIES, DEFAULT_PRODUCTS, DEFAULT_SITE_CONFIG } from '@/data/mockData'
 import { adaptApiProduct } from '@/utils/productAdapter'
 
 const STORAGE_KEY_CONFIG = 'velozone_mock_site_config_v4'
@@ -20,6 +20,8 @@ function loadJSON(key, fallback) {
 export const useMockStore = create((set, get) => ({
   siteConfig: loadJSON(STORAGE_KEY_CONFIG, DEFAULT_SITE_CONFIG),
   products: loadJSON(STORAGE_KEY_PRODUCTS, DEFAULT_PRODUCTS),
+  categories: CATEGORIES,
+  brands: BRANDS,
   orders: loadJSON(STORAGE_KEY_ORDERS, []),
   apiSynced: false,
   editorOpen: false,
@@ -28,11 +30,48 @@ export const useMockStore = create((set, get) => ({
   fetchProductsFromApi: async (force = false) => {
     if (get().apiSynced && !force) return
     try {
-      const res = await productApi.getProducts({ limit: 50 })
-      const list = Array.isArray(res?.data) ? res.data.map(adaptApiProduct).filter(Boolean) : []
+      const [productsRes, categoriesRes, brandsRes] = await Promise.all([
+        productApi.getProducts({ limit: 50 }),
+        productApi.getCategories().catch(() => null),
+        productApi.getBrands().catch(() => null),
+      ])
+
+      const list = Array.isArray(productsRes?.data)
+        ? productsRes.data.map(adaptApiProduct).filter(Boolean)
+        : []
+
+      const nextState = {}
+
       if (list.length > 0) {
         localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(list))
-        set({ products: list, apiSynced: true })
+        nextState.products = list
+        nextState.apiSynced = true
+      }
+
+      if (Array.isArray(categoriesRes?.data) && categoriesRes.data.length > 0) {
+        nextState.categories = [
+          { id: 'all', slug: 'all', name: 'Tất cả' },
+          ...categoriesRes.data.map((c) => ({
+            id: c.slug || String(c.id),
+            numericId: c.id,
+            slug: c.slug,
+            name: c.name,
+            description: c.description || '',
+          })),
+        ]
+      }
+
+      if (Array.isArray(brandsRes?.data) && brandsRes.data.length > 0) {
+        nextState.brands = brandsRes.data.map((b) => ({
+          id: b.slug || String(b.id),
+          numericId: b.id,
+          slug: b.slug,
+          name: b.name,
+        }))
+      }
+
+      if (Object.keys(nextState).length > 0) {
+        set(nextState)
       }
     } catch {
       // Backend offline: giữ nguyên dữ liệu hiện có để không lỗi UI
@@ -84,13 +123,17 @@ export const useMockStore = create((set, get) => ({
   },
 
   setProductActive: (productId, active) => {
-    const nextProducts = get().products.map((product) => product.id === productId ? { ...product, is_active: active } : product)
+    const nextProducts = get().products.map((product) =>
+      product.id === productId ? { ...product, is_active: active } : product,
+    )
     localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(nextProducts))
     set({ products: nextProducts })
   },
 
   updateOrderStatus: (orderId, status) => {
-    const nextOrders = get().orders.map((order) => order.id === orderId ? { ...order, status } : order)
+    const nextOrders = get().orders.map((order) =>
+      order.id === orderId ? { ...order, status } : order,
+    )
     localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(nextOrders))
     set({ orders: nextOrders })
   },
@@ -135,6 +178,9 @@ export const useMockStore = create((set, get) => ({
     set({
       siteConfig: DEFAULT_SITE_CONFIG,
       products: DEFAULT_PRODUCTS,
+      categories: CATEGORIES,
+      brands: BRANDS,
+      apiSynced: false,
     })
   },
 }))

@@ -22,7 +22,7 @@ export default function CheckoutPage() {
   const [searchParams] = useSearchParams()
   const user = useAuthStore((s) => s.user)
   const token = useAuthStore((s) => s.token)
-  const { items, subtotal, promoCode, discountRate, clearCart } = useCartStore()
+  const { items, subtotal, promoCode, discountRate, clearCart, syncFromApi } = useCartStore()
   const addOrder = useMockStore((s) => s.addOrder)
   const showToast = useMockStore((s) => s.showToast)
 
@@ -39,11 +39,35 @@ export default function CheckoutPage() {
     cardCsc: '',
   })
   const [submitting, setSubmitting] = useState(false)
+  const [retryingStripe, setRetryingStripe] = useState(false)
   const [completedOrder, setCompletedOrder] = useState(null)
 
   const isStripeSuccess = location.pathname.includes('/checkout/success')
   const isStripeCancel = location.pathname.includes('/checkout/cancel')
   const callbackOrderCode = searchParams.get('order_code')
+
+  useEffect(() => {
+    if (token && !token.startsWith('mock-jwt-') && !isStripeSuccess) {
+      syncFromApi()
+    }
+  }, [token, isStripeSuccess, syncFromApi])
+
+  const handleRetryStripe = async () => {
+    if (!callbackOrderCode) return
+    setRetryingStripe(true)
+    try {
+      const res = await orderApi.createStripeCheckout({ order_code: callbackOrderCode })
+      if (res?.data?.checkout_url) {
+        window.location.href = res.data.checkout_url
+        return
+      }
+      showToast('Không thể tạo lại phiên Stripe.', 'error')
+    } catch (err) {
+      showToast(err?.message || 'Không thể khởi tạo thanh toán Stripe.', 'error')
+    } finally {
+      setRetryingStripe(false)
+    }
+  }
 
   useEffect(() => {
     if (isStripeSuccess && callbackOrderCode) {
@@ -257,6 +281,35 @@ export default function CheckoutPage() {
       </section>
 
       <div className="mx-auto max-w-[1280px] px-4 pt-6 sm:px-8 lg:px-10">
+        {isStripeCancel && callbackOrderCode && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-6 py-4 text-xs text-amber-900">
+            <div>
+              <p className="font-semibold">
+                Thanh toán Stripe cho đơn #{callbackOrderCode} đã bị hủy.
+              </p>
+              <p className="mt-0.5 text-amber-800/80">
+                Đơn hàng vẫn đang được giữ ở trạng thái chờ thanh toán. Bạn có thể thanh toán lại ngay hoặc xem trong Lịch sử đơn hàng.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={retryingStripe}
+                onClick={handleRetryStripe}
+                className="bg-[#111214] px-4 py-2 font-medium text-white disabled:opacity-60"
+              >
+                {retryingStripe ? 'Đang chuyển Stripe...' : 'Thanh toán lại Stripe'}
+              </button>
+              <Link
+                to="/orders"
+                className="border border-amber-300 bg-white px-4 py-2 font-medium text-[#111214]"
+              >
+                Xem đơn hàng
+              </Link>
+            </div>
+          </div>
+        )}
+
         {items.length === 0 ? (
           <div className="glass-panel px-6 py-16 text-center">
             <p className="font-display text-lg font-medium text-[#111214]">

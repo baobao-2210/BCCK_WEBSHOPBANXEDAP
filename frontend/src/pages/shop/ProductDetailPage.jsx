@@ -30,7 +30,8 @@ export default function ProductDetailPage() {
   const token = useAuthStore((s) => s.token)
 
   const [apiProduct, setApiProduct] = useState(null)
-  const product = apiProduct || products.find((p) => p.slug === slug) || products[0]
+  const matchedApiProduct = apiProduct?.slug === slug ? apiProduct : null
+  const product = matchedApiProduct || products.find((p) => p.slug === slug) || products[0]
   const [prevProductId, setPrevProductId] = useState(product.id)
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0])
   const [activeImageIdx, setActiveImageIdx] = useState(0)
@@ -82,13 +83,21 @@ export default function ProductDetailPage() {
     .sort((a, b) => (a.category === product.category ? -1 : b.category === product.category ? 1 : 0))
     .slice(0, 4)
 
-  const handleAddToCart = () => {
-    addItem(product, selectedVariant, quantity)
+  const handleAddToCart = async () => {
+    const res = await addItem(product, selectedVariant, quantity)
+    if (res?.ok === false) {
+      showToast(res.message || 'Không thể thêm vào giỏ hàng.', 'error')
+      return
+    }
     showToast(`Đã thêm ${quantity} × "${product.name}" vào giỏ hàng`)
   }
 
-  const handleBuyNow = () => {
-    addItem(product, selectedVariant, quantity)
+  const handleBuyNow = async () => {
+    const res = await addItem(product, selectedVariant, quantity)
+    if (res?.ok === false) {
+      showToast(res.message || 'Không thể thêm vào giỏ hàng.', 'error')
+      return
+    }
     navigate('/checkout')
   }
 
@@ -103,19 +112,33 @@ export default function ProductDetailPage() {
           comment: reviewComment.trim(),
         })
         const created = res?.data
-        addReview(product.id, {
+        const newReview = {
           id: created?.id || `rev-${Date.now()}`,
           author: created?.user?.name || reviewAuthor.trim(),
           rating: reviewRating,
           date: new Date().toISOString().slice(0, 10),
           comment: reviewComment.trim(),
+        }
+        addReview(product.id, newReview)
+        setApiProduct((prev) => {
+          if (!prev) return prev
+          const nextReviews = [newReview, ...(prev.reviews || [])]
+          const nextAvg = Number(
+            (nextReviews.reduce((sum, r) => sum + r.rating, 0) / nextReviews.length).toFixed(1),
+          )
+          return {
+            ...prev,
+            reviews: nextReviews,
+            reviewCount: nextReviews.length,
+            rating: nextAvg,
+          }
         })
         setReviewAuthor('')
         setReviewComment('')
         setReviewRating(5)
         showToast('Cảm ơn bạn đã gửi đánh giá sản phẩm!')
       } catch (err) {
-        showToast(err?.message || 'Không thể gửi đánh giá.')
+        showToast(err?.message || 'Không thể gửi đánh giá.', 'error')
       }
       return
     }

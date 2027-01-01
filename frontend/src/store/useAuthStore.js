@@ -52,6 +52,7 @@ export const useAuthStore = create((set, get) => ({
     }
     localStorage.removeItem('access_token')
     localStorage.removeItem('auth_user')
+    localStorage.removeItem('velozone_mock_cart_v2')
     set({ user: null, token: null })
   },
 }))

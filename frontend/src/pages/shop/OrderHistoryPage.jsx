@@ -27,29 +27,38 @@ export default function OrderHistoryPage() {
   const mockOrders = useMockStore((s) => s.orders)
   const showToast = useMockStore((s) => s.showToast)
 
-  const [orders, setOrders] = useState([])
+  const isRealAuth = Boolean(token && !token.startsWith('mock-jwt-'))
+  const [apiOrders, setApiOrders] = useState([])
   const [statusFilter, setStatusFilter] = useState('')
   const [loading, setLoading] = useState(false)
+  const [refreshTick, setRefreshTick] = useState(0)
 
-  const fetchOrders = useCallback(async () => {
-    if (!token || token.startsWith('mock-jwt-')) {
-      setOrders(mockOrders)
-      return
-    }
-    setLoading(true)
-    try {
-      const res = await orderApi.getOrders(statusFilter ? { status: statusFilter } : undefined)
-      setOrders(Array.isArray(res?.data) ? res.data : [])
-    } catch {
-      setOrders(mockOrders)
-    } finally {
-      setLoading(false)
-    }
-  }, [token, statusFilter, mockOrders])
+  const orders = isRealAuth ? apiOrders : mockOrders
+
+  const fetchOrders = useCallback(() => {
+    setRefreshTick((t) => t + 1)
+  }, [])
 
   useEffect(() => {
-    fetchOrders()
-  }, [fetchOrders])
+    if (!isRealAuth) return
+    let cancelled = false
+    orderApi
+      .getOrders(statusFilter ? { status: statusFilter } : undefined)
+      .then((res) => {
+        if (cancelled) return
+        setApiOrders(Array.isArray(res?.data) ? res.data : [])
+      })
+      .catch(() => {
+        if (cancelled) return
+        setApiOrders([])
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [isRealAuth, statusFilter, refreshTick])
 
   const handleCancel = async (orderCode) => {
     try {
