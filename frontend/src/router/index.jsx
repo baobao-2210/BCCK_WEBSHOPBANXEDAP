@@ -11,6 +11,7 @@ import ForgotPasswordPage from '@/pages/auth/ForgotPasswordPage'
 import LoginPage from '@/pages/auth/LoginPage'
 import OAuthCallbackPage from '@/pages/auth/OAuthCallbackPage'
 import RegisterPage from '@/pages/auth/RegisterPage'
+import VerifyEmailPage from '@/pages/auth/VerifyEmailPage'
 import CartPage from '@/pages/shop/CartPage'
 import CheckoutPage from '@/pages/shop/CheckoutPage'
 import HomePage from '@/pages/shop/HomePage'
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
       { path: 'checkout/cancel', element: <CheckoutPage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
+      { path: 'verify-email', element: <VerifyEmailPage /> },
       { path: 'forgot-password', element: <ForgotPasswordPage /> },
       { path: 'reset-password', element: <ForgotPasswordPage /> },
       { path: 'oauth/callback', element: <OAuthCallbackPage /> },
