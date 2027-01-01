@@ -33,6 +33,19 @@ export default function UserManagePage() {
       <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left"><thead className="border-y border-black/[0.045] bg-[#f8f9fa] text-[9px] font-semibold uppercase tracking-[.12em] text-neutral-400"><tr><th className="px-5 py-3.5">Khách hàng</th><th className="px-3 py-3.5">Thành viên từ</th><th className="px-3 py-3.5">Đơn hàng</th><th className="px-3 py-3.5">Chi tiêu</th><th className="px-3 py-3.5">Vai trò</th><th className="px-3 py-3.5">Trạng thái</th><th className="px-5 py-3.5 text-right">Hồ sơ</th></tr></thead><tbody className="divide-y divide-black/[0.045]">{list.map((user, index) => <tr key={user.id} className="text-[11px] hover:bg-neutral-50/70"><td className="px-5 py-3.5"><div className="flex items-center gap-3"><span className={`flex h-9 w-9 items-center justify-center rounded-xl text-[10px] font-semibold ${colors[index % colors.length]}`}>{initials(user.name)}</span><div><p className="font-semibold">{user.name}</p><p className="mt-1 text-[10px] text-neutral-400">{user.email}</p></div></div></td><td className="px-3 py-3.5 text-neutral-500">{user.joinedAt}</td><td className="px-3 py-3.5">{user.orders}</td><td className="px-3 py-3.5 font-medium">{formatCurrency(user.spent)}</td><td className="px-3 py-3.5"><span className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[10px] ${user.role === 'admin' ? 'bg-[#f4f0db] text-[#725c09]' : 'bg-[#f3f4f5] text-neutral-600'}`}>{user.role === 'admin' ? <Crown className="h-3 w-3" /> : <UserRound className="h-3 w-3" />}{user.role === 'admin' ? 'Admin' : 'Khách hàng'}</span></td><td className="px-3 py-3.5"><StatusBadge status={user.active ? 'active' : 'inactive'} /></td><td className="px-5 py-3.5 text-right"><IconButton label="Xem hồ sơ" onClick={() => setSelected(user)}><MoreHorizontal className="h-4 w-4" /></IconButton></td></tr>)}</tbody></table>{list.length === 0 && <EmptyState title="Không có tài khoản phù hợp" description="Hãy thử thay đổi từ khóa hoặc bộ lọc." />}</div>
       <div className="flex items-center justify-between border-t border-black/[0.05] px-5 py-3.5 text-[10px] text-neutral-400"><span>{list.length} tài khoản hiển thị</span><span>Thông tin liên hệ chỉ dùng trong giao diện quản trị demo.</span></div>
     </Panel>
-    {selected && <CustomerDetails user={selected} onClose={() => setSelected(null)} onToggle={(id) => { toggleActive(id); setNotice('Đã cập nhật trạng thái tài khoản.') }} onRole={setRole} />}
+    {selected && (
+      <CustomerDetails
+        user={selected}
+        onClose={() => setSelected(null)}
+        onToggle={async (id) => {
+          const res = await toggleActive(id)
+          setNotice(res?.ok === false ? res.message : 'Đã cập nhật trạng thái tài khoản.')
+        }}
+        onRole={async (id, role) => {
+          const res = await setRole(id, role)
+          setNotice(res?.ok === false ? res.message : 'Đã cập nhật vai trò người dùng.')
+        }}
+      />
+    )}
   </>
 }

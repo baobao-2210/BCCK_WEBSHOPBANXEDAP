@@ -141,11 +141,15 @@ function buildSmoothPath(points) {
 export default function DashboardPage() {
   const orders = useAdminMockStore((state) => state.orders)
   const users = useAdminMockStore((state) => state.users)
-  const products = useMockStore((state) => state.products)
+  const dashboard = useAdminMockStore((state) => state.dashboard)
+  const adminProducts = useAdminMockStore((state) => state.adminProducts)
+  const storeProducts = useMockStore((state) => state.products)
+  const products = adminProducts.length > 0 ? adminProducts : storeProducts
   const siteConfig = useMockStore((state) => state.siteConfig)
   const showToast = useMockStore((state) => state.showToast)
 
   const [periodKey, setPeriodKey] = useState('week')
+  const [todayPrefix] = useState(() => new Date().toISOString().slice(0, 10))
   const [periodMenuOpen, setPeriodMenuOpen] = useState(false)
   const [spotlightIdx, setSpotlightIdx] = useState(0)
   const [activeBarIdx, setActiveBarIdx] = useState(4)
@@ -172,9 +176,13 @@ export default function DashboardPage() {
     const paidOrders = orders.filter((order) =>
       ['completed', 'shipping', 'confirmed'].includes(order.status)
     )
-    const rawRevenue = paidOrders.reduce((sum, order) => sum + (order.total || 0), 0)
+    const fallbackRevenue = paidOrders.reduce((sum, order) => sum + (order.total || 0), 0)
+    const rawRevenue =
+      dashboard && dashboard.total_revenue !== undefined
+        ? Number(dashboard.total_revenue)
+        : fallbackRevenue
     const scaledRevenue = Math.round(rawRevenue * period.trendScale)
-    const todayOrders = orders.filter((order) => String(order.createdAt).startsWith('2026-12-16'))
+    const todayOrders = orders.filter((order) => String(order.createdAt).startsWith(todayPrefix))
     const todayRevenue =
       todayOrders.reduce((sum, order) => sum + (order.total || 0), 0) || rawRevenue / 3
 
@@ -182,25 +190,27 @@ export default function DashboardPage() {
     const onlinePct = orders.length ? Math.round((onlineCount / orders.length) * 100) : 72
     const codPct = Math.max(0, 100 - onlinePct)
 
-    const bikeCount = products.filter((item) => item.category === 'bikes').length
-    const partsCount = products.filter((item) => item.category === 'parts').length
-    const equipCount = products.filter((item) => item.category === 'equipment').length
+    // Group products dynamically by real category (supports both API & mock categories)
+    const catMap = new Map()
+    for (const item of products) {
+      const id = item.category || 'other'
+      const label = item.categoryName || id
+      const v = item.variants?.[0]
+      const price = v?.sale_price > 0 ? v.sale_price : v?.price || 0
+      const prev = catMap.get(id) || { id, label, count: 0, value: 0 }
+      catMap.set(id, {
+        id,
+        label,
+        count: prev.count + 1,
+        value: prev.value + (price || 1),
+      })
+    }
 
-    // Compute value share by category so the flagship category ("Xe đạp") naturally leads the bubble chart
-    const sumCategoryValue = (cat) =>
-      products
-        .filter((item) => item.category === cat)
-        .reduce((acc, item) => {
-          const v = item.variants?.[0]
-          const price = v?.sale_price > 0 ? v.sale_price : v?.price || 0
-          return acc + price
-        }, 0)
-
-    const rawShares = [
-      { id: 'bikes', label: 'Xe đạp', count: bikeCount, value: sumCategoryValue('bikes') || bikeCount },
-      { id: 'parts', label: 'Phụ tùng', count: partsCount, value: sumCategoryValue('parts') || partsCount },
-      { id: 'equipment', label: 'Phụ kiện', count: equipCount, value: sumCategoryValue('equipment') || equipCount },
-    ].sort((a, b) => b.value - a.value)
+    const sortedCats = [...catMap.values()].sort((a, b) => b.value - a.value)
+    while (sortedCats.length < 3) {
+      sortedCats.push({ id: `empty-${sortedCats.length}`, label: 'Khác', count: 0, value: 0 })
+    }
+    const rawShares = sortedCats.slice(0, 3)
 
     const totalShareVal = Math.max(
       1,
@@ -208,7 +218,7 @@ export default function DashboardPage() {
     )
     const primaryPct = Math.round((rawShares[0].value / totalShareVal) * 100)
     const secondaryPct = Math.round((rawShares[1].value / totalShareVal) * 100)
-    const tertiaryPct = Math.max(1, 100 - primaryPct - secondaryPct)
+    const tertiaryPct = Math.max(0, 100 - primaryPct - secondaryPct)
     const categoryMix = [
       { ...rawShares[0], pct: primaryPct },
       { ...rawShares[1], pct: secondaryPct },
@@ -217,9 +227,12 @@ export default function DashboardPage() {
 
     const lowStock = products
       .flatMap((product) => (product.variants || []).map((variant) => ({ ...variant, product })))
-      .filter((variant) => variant.stock <= 6)
+      .filter((variant) => variant.stock <= 5)
 
-    const pendingCount = orders.filter((order) => order.status === 'pending').length
+    const pendingCount =
+      dashboard?.orders_by_status?.pending !== undefined
+        ? Number(dashboard.orders_by_status.pending)
+        : orders.filter((order) => order.status === 'pending').length
     const netCompletedRevenue = Math.round(scaledRevenue * 0.84)
 
     return {
@@ -233,14 +246,14 @@ export default function DashboardPage() {
       lowStock,
       pendingCount,
     }
-  }, [orders, products, period.trendScale])
+  }, [orders, products, period.trendScale, dashboard, todayPrefix])
 
   const filteredOrders = useMemo(() => {
     const q = quickQuery.trim().toLowerCase()
     if (!q) return orders.slice(0, 5)
     return orders
       .filter((order) =>
-        `${order.id} ${order.customer?.fullName || ''} ${order.customer?.email || ''}`
+        `${order.order_code || order.id} ${order.customer?.fullName || ''} ${order.customer?.email || ''}`
           .toLowerCase()
           .includes(q)
       )
@@ -1031,7 +1044,7 @@ export default function DashboardPage() {
                 {filteredOrders.map((order) => (
                   <tr key={order.id} className="text-xs transition hover:bg-[#F8F9FC]">
                     <td className="px-5 py-3.5 font-semibold text-[#111214] sm:px-6">
-                      {order.id}
+                      {order.order_code || order.id}
                     </td>
                     <td className="px-3 py-3.5">
                       <span className="block font-medium text-[#111214]">
