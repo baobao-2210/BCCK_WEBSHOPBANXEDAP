@@ -1,9 +1,9 @@
 import {
-  Building2,
   CheckCircle2,
   ChevronRight,
   CreditCard,
   Lock,
+  ShieldCheck,
   Truck,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -16,6 +16,21 @@ import { formatCurrency } from '@/utils/format'
 
 const FREE_SHIPPING_THRESHOLD = 5000000
 const SHIPPING_FEE = 50000
+
+const ORDER_STATUS_LABELS = {
+  pending: 'Chờ xác nhận',
+  confirmed: 'Đã xác nhận',
+  shipping: 'Đang giao',
+  completed: 'Hoàn thành',
+  cancelled: 'Đã hủy',
+}
+
+const PAYMENT_STATUS_LABELS = {
+  unpaid: 'Chưa thanh toán',
+  paid: 'Đã thanh toán',
+  failed: 'Thanh toán thất bại',
+  refunded: 'Đã hoàn tiền',
+}
 
 export default function CheckoutPage() {
   const location = useLocation()
@@ -34,23 +49,22 @@ export default function CheckoutPage() {
     city: 'TP. Hồ Chí Minh',
     note: '',
     paymentMethod: 'stripe',
-    cardNumber: '',
-    cardExp: '',
-    cardCsc: '',
   })
   const [submitting, setSubmitting] = useState(false)
   const [retryingStripe, setRetryingStripe] = useState(false)
   const [completedOrder, setCompletedOrder] = useState(null)
 
+  const isRealAuth = Boolean(token && !token.startsWith('mock-jwt-'))
   const isStripeSuccess = location.pathname.includes('/checkout/success')
   const isStripeCancel = location.pathname.includes('/checkout/cancel')
   const callbackOrderCode = searchParams.get('order_code')
+  const callbackSessionId = searchParams.get('session_id')
 
   useEffect(() => {
-    if (token && !token.startsWith('mock-jwt-') && !isStripeSuccess) {
+    if (isRealAuth && !isStripeSuccess) {
       syncFromApi()
     }
-  }, [token, isStripeSuccess, syncFromApi])
+  }, [isRealAuth, isStripeSuccess, syncFromApi])
 
   const handleRetryStripe = async () => {
     if (!callbackOrderCode) return
@@ -72,9 +86,18 @@ export default function CheckoutPage() {
   useEffect(() => {
     if (isStripeSuccess && callbackOrderCode) {
       clearCart()
-      orderApi
-        .getOrderDetail(callbackOrderCode)
-        .then((res) => {
+      const loadOrder = async () => {
+        try {
+          const res =
+            isRealAuth && callbackSessionId
+              ? await orderApi
+                  .verifyStripeSession({
+                    order_code: callbackOrderCode,
+                    session_id: callbackSessionId,
+                  })
+                  .catch(() => orderApi.getOrderDetail(callbackOrderCode))
+              : await orderApi.getOrderDetail(callbackOrderCode)
+
           const o = res?.data
           if (o) {
             setCompletedOrder({
@@ -82,32 +105,46 @@ export default function CheckoutPage() {
               createdAt: o.created_at,
               customer: {
                 fullName: o.receiver_name,
+                email: user?.email || '',
                 phone: o.receiver_phone,
                 address: o.shipping_address,
               },
               paymentMethod: o.payment_method,
+              paymentStatus: o.payment_status,
               items: o.items || [],
               subtotal: Number(o.subtotal || 0),
               shippingFee: Number(o.shipping_fee || 0),
               total: Number(o.total_amount || 0),
               status: o.status,
+              isMock: false,
             })
+            return
           }
+        } catch {
+          // Fallback below when unable to load order detail
+        }
+
+        setCompletedOrder({
+          id: callbackOrderCode,
+          customer: {
+            fullName: user?.name || 'Khách hàng',
+            email: user?.email || '',
+            address: user?.address || '',
+          },
+          paymentMethod: 'stripe',
+          paymentStatus: 'paid',
+          items: [],
+          total: 0,
+          status: 'confirmed',
+          isMock: false,
         })
-        .catch(() => {
-          setCompletedOrder({
-            id: callbackOrderCode,
-            customer: { fullName: user?.name || 'Khách hàng', address: user?.address || '' },
-            paymentMethod: 'stripe',
-            items: [],
-            total: 0,
-            status: 'confirmed',
-          })
-        })
+      }
+
+      loadOrder()
     } else if (isStripeCancel && callbackOrderCode) {
       showToast(`Bạn đã hủy thanh toán Stripe cho đơn ${callbackOrderCode}.`)
     }
-  }, [isStripeSuccess, isStripeCancel, callbackOrderCode, clearCart, showToast, user])
+  }, [isStripeSuccess, isStripeCancel, callbackOrderCode, callbackSessionId, isRealAuth, clearCart, showToast, user])
 
   const discountAmount = Math.round(subtotal * discountRate)
   const shippingFee = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE
@@ -123,7 +160,7 @@ export default function CheckoutPage() {
 
     setSubmitting(true)
 
-    if (token && !token.startsWith('mock-jwt-')) {
+    if (isRealAuth) {
       try {
         const orderRes = await orderApi.createOrder({
           receiver_name: form.fullName,
@@ -156,19 +193,21 @@ export default function CheckoutPage() {
             note: form.note,
           },
           paymentMethod: form.paymentMethod,
+          paymentStatus: created?.payment_status || 'unpaid',
           items: [...items],
           subtotal: Number(created?.subtotal ?? subtotal),
           discountAmount,
           shippingFee: Number(created?.shipping_fee ?? shippingFee),
           total: Number(created?.total_amount ?? grandTotal),
           status: created?.status || 'pending',
+          isMock: false,
         })
         setSubmitting(false)
         showToast(`Đặt hàng thành công · Mã đơn ${created?.order_code}`)
         return
       } catch (err) {
         setSubmitting(false)
-        showToast(err?.message || 'Đặt hàng thất bại. Vui lòng thử lại.')
+        showToast(err?.message || 'Đặt hàng thất bại. Vui lòng thử lại.', 'error')
         return
       }
     }
@@ -186,12 +225,14 @@ export default function CheckoutPage() {
           note: form.note,
         },
         paymentMethod: form.paymentMethod,
+        paymentStatus: form.paymentMethod === 'cod' ? 'unpaid' : 'paid',
         items: [...items],
         subtotal,
         discountAmount,
         shippingFee,
         total: grandTotal,
         status: form.paymentMethod === 'cod' ? 'Chờ giao hàng' : 'Đã thanh toán (Mock)',
+        isMock: true,
       }
       addOrder(order)
       clearCart()
@@ -213,9 +254,14 @@ export default function CheckoutPage() {
           </h1>
           <p className="mt-2 text-sm text-neutral-500">
             Mã đơn hàng của bạn là{' '}
-            <strong className="font-display text-[#111214]">{completedOrder.id}</strong>. Biên lai
-            xác nhận (mock) đã sẵn sàng cho địa chỉ{' '}
-            <strong className="text-[#111214]">{completedOrder.customer.email}</strong>.
+            <strong className="font-display text-[#111214]">{completedOrder.id}</strong>.
+            {completedOrder.customer.email ? (
+              <>
+                {' '}
+                Email xác nhận{completedOrder.isMock ? ' (mock)' : ''} đã được gửi tới{' '}
+                <strong className="text-[#111214]">{completedOrder.customer.email}</strong>.
+              </>
+            ) : null}
           </p>
 
           <div className="mt-8 space-y-3 border-y border-black/[0.06] py-6 text-sm">
@@ -230,9 +276,19 @@ export default function CheckoutPage() {
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-neutral-500">Trạng thái</span>
-              <span className="font-medium text-emerald-700">{completedOrder.status}</span>
+              <span className="text-neutral-500">Trạng thái đơn</span>
+              <span className="font-medium text-emerald-700">
+                {ORDER_STATUS_LABELS[completedOrder.status] || completedOrder.status}
+              </span>
             </div>
+            {completedOrder.paymentStatus && (
+              <div className="flex justify-between">
+                <span className="text-neutral-500">Thanh toán</span>
+                <span className="font-medium text-[#111214]">
+                  {PAYMENT_STATUS_LABELS[completedOrder.paymentStatus] || completedOrder.paymentStatus}
+                </span>
+              </div>
+            )}
             <div className="flex justify-between pt-2 text-base font-semibold text-[#111214]">
               <span>Tổng thanh toán</span>
               <span className="font-display">{formatCurrency(completedOrder.total)}</span>
@@ -241,16 +297,16 @@ export default function CheckoutPage() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/products"
+              to="/orders"
               className="bg-[#111214] px-7 py-3.5 text-xs font-medium text-white transition hover:bg-[#1f2937]"
             >
-              Tiếp tục mua sắm
+              Xem lịch sử đơn hàng
             </Link>
             <Link
-              to="/"
+              to="/products"
               className="border border-black/10 bg-white px-7 py-3.5 text-xs font-medium text-[#111214]"
             >
-              Về trang chủ
+              Tiếp tục mua sắm
             </Link>
           </div>
         </div>
@@ -448,8 +504,8 @@ export default function CheckoutPage() {
                   {[
                     {
                       id: 'stripe',
-                      title: 'Thẻ tín dụng / Ghi nợ (Stripe)',
-                      desc: 'Visa, Mastercard, JCB — xác nhận tức thì (giao diện mock)',
+                      title: 'Thẻ tín dụng / Ghi nợ (Stripe Checkout)',
+                      desc: 'Visa, Mastercard, JCB — chuyển sang cổng thanh toán bảo mật Stripe',
                       Icon: CreditCard,
                     },
                     {
@@ -457,12 +513,6 @@ export default function CheckoutPage() {
                       title: 'Thanh toán khi nhận hàng (COD)',
                       desc: 'Kiểm tra xe & phụ kiện trước khi thanh toán tiền mặt',
                       Icon: Truck,
-                    },
-                    {
-                      id: 'bank',
-                      title: 'Chuyển khoản ngân hàng QR',
-                      desc: 'Chuyển khoản nhanh 24/7 tới tài khoản Velozone Cycling',
-                      Icon: Building2,
                     },
                   ].map(({ id, title, desc, Icon }) => {
                     const selected = form.paymentMethod === id
@@ -494,70 +544,16 @@ export default function CheckoutPage() {
                 </div>
 
                 {form.paymentMethod === 'stripe' && (
-                  <div className="mt-5 space-y-4 border-t border-black/[0.06] pt-5">
+                  <div className="glass-sage mt-5 flex items-start gap-3 p-4 text-xs leading-relaxed text-[#111214]">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                     <div>
-                      <label htmlFor="chk-cc-num" className="block text-xs text-neutral-600">
-                        Số thẻ (Demo — nhập bất kỳ)
-                      </label>
-                      <input
-                        id="chk-cc-num"
-                        name="cardNumber"
-                        type="text"
-                        inputMode="numeric"
-                        autoComplete="cc-number"
-                        value={form.cardNumber}
-                        onChange={handleChange('cardNumber')}
-                        placeholder="4242 4242 4242 4242"
-                        className="mt-1.5 min-h-[48px] w-full border border-black/10 bg-white px-3.5 text-sm"
-                      />
+                      <p className="font-semibold">Thanh toán bảo mật qua Stripe Checkout</p>
+                      <p className="mt-1 text-neutral-600">
+                        {isRealAuth
+                          ? 'Sau khi nhấn Đặt hàng, bạn sẽ được chuyển sang trang thanh toán chính thức của Stripe để nhập thông tin thẻ an toàn.'
+                          : 'Bạn đang ở chế độ xem trước (chưa đăng nhập tài khoản Backend). Hãy đăng nhập để chuyển sang cổng Stripe Test Mode thật.'}
+                      </p>
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <label htmlFor="chk-cc-exp" className="block text-xs text-neutral-600">
-                          Ngày hết hạn (MM/YY)
-                        </label>
-                        <input
-                          id="chk-cc-exp"
-                          name="cardExp"
-                          type="text"
-                          inputMode="numeric"
-                          autoComplete="cc-exp"
-                          value={form.cardExp}
-                          onChange={handleChange('cardExp')}
-                          placeholder="12 / 29"
-                          className="mt-1.5 min-h-[48px] w-full border border-black/10 bg-white px-3.5 text-sm"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="chk-cc-csc" className="block text-xs text-neutral-600">
-                          Mã bảo mật (CVC)
-                        </label>
-                        <input
-                          id="chk-cc-csc"
-                          name="cardCsc"
-                          type="text"
-                          inputMode="numeric"
-                          autoComplete="cc-csc"
-                          value={form.cardCsc}
-                          onChange={handleChange('cardCsc')}
-                          placeholder="424"
-                          className="mt-1.5 min-h-[48px] w-full border border-black/10 bg-white px-3.5 text-sm"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {form.paymentMethod === 'bank' && (
-                  <div className="glass-sage mt-5 p-4 text-xs leading-relaxed text-[#111214]">
-                    <p className="font-semibold">Thông tin chuyển khoản:</p>
-                    <p className="mt-1">Ngân hàng: Vietcombank · Chi nhánh TP.HCM</p>
-                    <p>
-                      Số tài khoản: <strong>0071 0088 99668</strong> — VELOZONE CYCLING VN
-                    </p>
-                    <p>
-                      Nội dung: <strong>SĐT + Tên người đặt</strong>
-                    </p>
                   </div>
                 )}
               </fieldset>

@@ -6,4 +6,5 @@ export const orderApi = {
   getOrderDetail: (orderCode) => axiosClient.get(`/orders/${orderCode}`),
   cancelOrder: (orderCode) => axiosClient.post(`/orders/${orderCode}/cancel`),
   createStripeCheckout: (payload) => axiosClient.post('/payments/stripe/checkout', payload),
+  verifyStripeSession: (payload) => axiosClient.post('/payments/stripe/verify', payload),
 }

@@ -1,4 +1,4 @@
-import { PackageCheck, RefreshCw, XCircle } from 'lucide-react'
+import { CreditCard, PackageCheck, RefreshCw, XCircle } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { orderApi } from '@/api/orderApi'
@@ -22,6 +22,20 @@ const STATUS_STYLES = {
   cancelled: 'bg-neutral-200 text-neutral-600',
 }
 
+const PAYMENT_STATUS_LABELS = {
+  unpaid: 'Chưa thanh toán',
+  paid: 'Đã thanh toán',
+  failed: 'Thanh toán lỗi',
+  refunded: 'Đã hoàn tiền',
+}
+
+const PAYMENT_STATUS_STYLES = {
+  unpaid: 'bg-amber-50 text-amber-700 border border-amber-200',
+  paid: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  failed: 'bg-red-50 text-red-700 border border-red-200',
+  refunded: 'bg-neutral-100 text-neutral-600 border border-neutral-200',
+}
+
 export default function OrderHistoryPage() {
   const token = useAuthStore((s) => s.token)
   const mockOrders = useMockStore((s) => s.orders)
@@ -31,6 +45,7 @@ export default function OrderHistoryPage() {
   const [apiOrders, setApiOrders] = useState([])
   const [statusFilter, setStatusFilter] = useState('')
   const [loading, setLoading] = useState(false)
+  const [payingOrderCode, setPayingOrderCode] = useState('')
   const [refreshTick, setRefreshTick] = useState(0)
 
   const orders = isRealAuth ? apiOrders : mockOrders
@@ -67,6 +82,22 @@ export default function OrderHistoryPage() {
       fetchOrders()
     } catch (err) {
       showToast(err?.message || 'Không thể hủy đơn hàng.')
+    }
+  }
+
+  const handlePayStripe = async (orderCode) => {
+    setPayingOrderCode(orderCode)
+    try {
+      const res = await orderApi.createStripeCheckout({ order_code: orderCode })
+      if (res?.data?.checkout_url) {
+        window.location.href = res.data.checkout_url
+        return
+      }
+      showToast('Không thể khởi tạo phiên thanh toán Stripe.', 'error')
+    } catch (err) {
+      showToast(err?.message || 'Không thể khởi tạo thanh toán Stripe.', 'error')
+    } finally {
+      setPayingOrderCode('')
     }
   }
 
@@ -124,7 +155,14 @@ export default function OrderHistoryPage() {
           {orders.map((order) => {
             const code = order.order_code || order.id
             const status = order.status || 'pending'
+            const paymentMethod = order.payment_method || order.paymentMethod || 'stripe'
+            const paymentStatus = order.payment_status || order.paymentStatus || 'unpaid'
             const total = Number(order.total_amount ?? order.total ?? 0)
+            const canPayStripe =
+              isRealAuth &&
+              paymentMethod === 'stripe' &&
+              paymentStatus !== 'paid' &&
+              status === 'pending'
             return (
               <div key={code} className="glass-panel rounded-2xl bg-white/90 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] pb-4">
@@ -136,9 +174,16 @@ export default function OrderHistoryPage() {
                       {String(order.created_at || order.createdAt || '').slice(0, 10)}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="bg-neutral-100 px-2.5 py-1 text-[11px] font-medium uppercase text-neutral-700">
-                      {order.payment_method || order.paymentMethod || 'stripe'}
+                      {paymentMethod}
+                    </span>
+                    <span
+                      className={`px-2.5 py-1 text-[11px] font-medium ${
+                        PAYMENT_STATUS_STYLES[paymentStatus] || 'bg-neutral-100 text-neutral-700'
+                      }`}
+                    >
+                      {PAYMENT_STATUS_LABELS[paymentStatus] || paymentStatus}
                     </span>
                     <span
                       className={`px-2.5 py-1 text-[11px] font-semibold ${
@@ -171,11 +216,22 @@ export default function OrderHistoryPage() {
                   <div className="text-xs text-neutral-500">
                     Giao tới: <strong className="text-[#111214]">{order.shipping_address || order.customer?.address}</strong>
                   </div>
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
                     <span className="font-display text-base font-semibold text-[#111214]">
                       {formatCurrency(total)}
                     </span>
-                    {status === 'pending' && token && !token.startsWith('mock-jwt-') && (
+                    {canPayStripe && (
+                      <button
+                        type="button"
+                        disabled={payingOrderCode === code}
+                        onClick={() => handlePayStripe(code)}
+                        className="inline-flex items-center gap-1.5 bg-[#111214] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#1f2937] disabled:opacity-60"
+                      >
+                        <CreditCard className="h-3.5 w-3.5 text-[#D9F95F]" />
+                        {payingOrderCode === code ? 'Đang chuyển Stripe...' : 'Thanh toán Stripe'}
+                      </button>
+                    )}
+                    {status === 'pending' && isRealAuth && (
                       <button
                         type="button"
                         onClick={() => handleCancel(code)}
