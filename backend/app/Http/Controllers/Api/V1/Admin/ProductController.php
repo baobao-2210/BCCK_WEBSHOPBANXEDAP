@@ -105,7 +105,7 @@ class ProductController extends Controller
 
         $validated = $request->validate([
             'image' => ['required_without:image_url', 'image', 'max:4096'],
-            'image_url' => ['required_without:image', 'url', 'max:500'],
+            'image_url' => ['required_without:image', 'string', 'max:500'],
             'is_primary' => ['boolean'],
             'sort_order' => ['integer', 'min:0'],
         ]);
@@ -113,7 +113,7 @@ class ProductController extends Controller
         $url = $validated['image_url'] ?? null;
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('products', 'public');
-            $url = Storage::url($path);
+            $url = url(Storage::url($path));
         }
 
         if (! empty($validated['is_primary'])) {

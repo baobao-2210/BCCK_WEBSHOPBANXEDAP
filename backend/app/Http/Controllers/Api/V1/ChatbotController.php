@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\ChatSession;
+use App\Models\Product;
 use App\Services\ChatbotService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -44,9 +45,54 @@ class ChatbotController extends Controller
             ]);
         }
 
+        $allProductIds = $session->messages
+            ->flatMap(fn ($m) => is_array($m->suggested_product_ids) ? $m->suggested_product_ids : [])
+            ->unique()
+            ->values();
+
+        $productMap = $allProductIds->isNotEmpty()
+            ? Product::whereIn('id', $allProductIds)
+                ->with(['images', 'variants' => fn ($q) => $q->where('is_active', true)])
+                ->get()
+                ->keyBy('id')
+            : collect();
+
+        $messages = $session->messages->map(function ($m) use ($productMap): array {
+            $ids = is_array($m->suggested_product_ids) ? $m->suggested_product_ids : [];
+            $suggested = collect($ids)
+                ->map(function ($id) use ($productMap): ?array {
+                    $product = $productMap->get($id);
+                    if (! $product) {
+                        return null;
+                    }
+                    $firstVariant = $product->variants->first();
+                    $primaryImage = $product->images->firstWhere('is_primary', true) ?? $product->images->first();
+
+                    return [
+                        'id' => $product->id,
+                        'name' => $product->name,
+                        'slug' => $product->slug,
+                        'price' => $firstVariant ? $firstVariant->effective_price : 0,
+                        'image_url' => $primaryImage?->image_url,
+                        'url' => "/products/{$product->slug}",
+                    ];
+                })
+                ->filter()
+                ->values()
+                ->all();
+
+            return [
+                'id' => $m->id,
+                'sender' => $m->sender,
+                'message' => $m->message,
+                'suggested_products' => $suggested,
+                'created_at' => $m->created_at,
+            ];
+        });
+
         return $this->success([
             'session_token' => $session->session_token,
-            'messages' => $session->messages,
+            'messages' => $messages,
         ]);
     }
 }
