@@ -81,6 +81,7 @@
 | `GET` | `/orders/{order_code}` | User | Xem chi tiết đơn hàng |
 | `POST` | `/orders/{order_code}/cancel` | User | Hủy đơn hàng (chỉ khi `status = pending`) |
 | `POST` | `/payments/stripe/checkout` | User | Tạo Stripe Checkout Session cho đơn hàng, trả về `checkout_url` |
+| `POST` | `/payments/stripe/verify` | User | Xác thực `session_id` trực tiếp với Stripe API sau khi thanh toán, cập nhật đơn & trừ tồn kho (idempotent) |
 | `POST` | `/payments/stripe/webhook` | Stripe | Nhận Webhook từ Stripe (`Stripe-Signature`), xác nhận thanh toán, trừ kho & gửi mail qua Mailtrap |
 
 ---
