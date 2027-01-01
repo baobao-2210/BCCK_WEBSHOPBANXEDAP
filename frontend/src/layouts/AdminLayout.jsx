@@ -11,7 +11,7 @@ import {
   Store,
   Users,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import Sidebar from '@/components/admin/Sidebar'
 import BrandWordmark from '@/components/common/BrandWordmark'
@@ -57,6 +57,13 @@ export default function AdminLayout() {
   const users = useAdminMockStore((state) => state.users)
   const reviews = useAdminMockStore((state) => state.reviews)
   const location = useLocation()
+  const syncAdminFromApi = useAdminMockStore((state) => state.syncAdminFromApi)
+  const fetchProductsFromApi = useMockStore((state) => state.fetchProductsFromApi)
+
+  useEffect(() => {
+    syncAdminFromApi()
+    fetchProductsFromApi()
+  }, [syncAdminFromApi, fetchProductsFromApi])
 
   const [menuOpen, setMenuOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)

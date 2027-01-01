@@ -1,13 +1,14 @@
 import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { authApi } from '@/api/authApi'
 import BrandWordmark from '@/components/common/BrandWordmark'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useMockStore } from '@/store/useMockStore'
 
 export default function RegisterPage() {
   const navigate = useNavigate()
-  const mockLogin = useAuthStore((s) => s.mockLogin)
+  const setAuth = useAuthStore((s) => s.setAuth)
   const brandName = useMockStore((s) => s.siteConfig.brandName)
   const showToast = useMockStore((s) => s.showToast)
 
@@ -17,22 +18,42 @@ export default function RegisterPage() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [agreed, setAgreed] = useState(true)
+  const [loading, setLoading] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!fullName.trim() || !email.trim() || password.length < 8) return
-    mockLogin({ email: email.trim(), name: fullName.trim() })
-    showToast(`Đăng ký thành công! Chào mừng ${fullName.trim()} gia nhập ${brandName}`)
-    navigate('/')
+
+    setLoading(true)
+    setErrorMsg('')
+    try {
+      const res = await authApi.register({
+        name: fullName.trim(),
+        email: email.trim(),
+        phone: phone.trim() || null,
+        password,
+      })
+      const user = res?.data?.user
+      const token = res?.data?.token
+      if (user && token) {
+        setAuth(user, token)
+        showToast(res?.message || `Đăng ký thành công! Mã OTP xác thực đã gửi về ${user.email}`)
+        navigate(`/verify-email?email=${encodeURIComponent(user.email)}`)
+      }
+    } catch (err) {
+      const firstFieldError = err?.errors ? Object.values(err.errors).flat()[0] : null
+      const msg = firstFieldError || err?.message || 'Đăng ký thất bại. Vui lòng thử lại.'
+      setErrorMsg(msg)
+      showToast(msg)
+    } finally {
+      setLoading(false)
+    }
   }
 
-  const handleSocialMock = (provider) => {
-    mockLogin({
-      email: `member.${provider.toLowerCase()}@velozone.vn`,
-      name: `${provider} Member`,
-    })
-    showToast(`Đã tạo tài khoản nhanh với ${provider}`)
-    navigate('/')
+  const handleSocialRedirect = (provider) => {
+    window.location.href =
+      provider === 'Google' ? authApi.getGoogleOAuthUrl() : authApi.getFacebookOAuthUrl()
   }
 
   return (
@@ -73,6 +94,12 @@ export default function RegisterPage() {
           <p className="mt-2 text-sm text-neutral-500">
             Chỉ mất 30 giây để mở khóa trải nghiệm mua sắm và bảo hành chính hãng.
           </p>
+
+          {errorMsg && (
+            <div className="mt-5 border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+              {errorMsg}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5">
             <div>
@@ -180,9 +207,10 @@ export default function RegisterPage() {
 
             <button
               type="submit"
-              className="vz-cta-asym vz-btn-lime-shadow w-full bg-[#111214] py-3.5 font-display text-xs font-medium text-white"
+              disabled={loading}
+              className="vz-cta-asym vz-btn-lime-shadow w-full bg-[#111214] py-3.5 font-display text-xs font-medium text-white disabled:opacity-60"
             >
-              Tạo tài khoản
+              {loading ? 'Đang tạo tài khoản...' : 'Tạo tài khoản'}
             </button>
           </form>
 
@@ -196,17 +224,26 @@ export default function RegisterPage() {
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => handleSocialMock('Google')}
-              className="border border-black/10 bg-white py-3 text-xs font-medium text-[#111214] transition hover:bg-[#F4F6F9]"
+              onClick={() => handleSocialRedirect('Google')}
+              className="flex items-center justify-center gap-2 border border-black/10 bg-white py-3 text-xs font-medium text-[#111214] transition hover:bg-[#F4F6F9]"
             >
-              Google
+              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z" />
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24z" />
+                <path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09z" />
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96z" />
+              </svg>
+              Đăng ký Google
             </button>
             <button
               type="button"
-              onClick={() => handleSocialMock('Facebook')}
-              className="border border-black/10 bg-white py-3 text-xs font-medium text-[#111214] transition hover:bg-[#F4F6F9]"
+              onClick={() => handleSocialRedirect('Facebook')}
+              className="flex items-center justify-center gap-2 border border-black/10 bg-white py-3 text-xs font-medium text-[#111214] transition hover:bg-[#F4F6F9]"
             >
-              Facebook
+              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z" />
+              </svg>
+              Đăng ký Facebook
             </button>
           </div>
 

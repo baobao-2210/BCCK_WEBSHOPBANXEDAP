@@ -9,13 +9,16 @@ import {
   Star,
   Truck,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { productApi } from '@/api/productApi'
 import ProductCard from '@/components/product/ProductCard'
 import VariantSelector from '@/components/product/VariantSelector'
+import { useAuthStore } from '@/store/useAuthStore'
 import { useCartStore } from '@/store/useCartStore'
 import { useMockStore } from '@/store/useMockStore'
 import { formatCurrency, getEffectivePrice } from '@/utils/format'
+import { adaptApiProduct } from '@/utils/productAdapter'
 
 export default function ProductDetailPage() {
   const { slug } = useParams()
@@ -24,13 +27,37 @@ export default function ProductDetailPage() {
   const addReview = useMockStore((s) => s.addReview)
   const showToast = useMockStore((s) => s.showToast)
   const addItem = useCartStore((s) => s.addItem)
+  const token = useAuthStore((s) => s.token)
 
-  const product = products.find((p) => p.slug === slug) || products[0]
+  const [apiProduct, setApiProduct] = useState(null)
+  const matchedApiProduct = apiProduct?.slug === slug ? apiProduct : null
+  const product = matchedApiProduct || products.find((p) => p.slug === slug) || products[0]
   const [prevProductId, setPrevProductId] = useState(product.id)
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0])
   const [activeImageIdx, setActiveImageIdx] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [activeTab, setActiveTab] = useState('description')
+
+  useEffect(() => {
+    if (!slug) return
+    let cancelled = false
+    productApi
+      .getProductBySlug(slug)
+      .then((res) => {
+        if (cancelled) return
+        const adapted = adaptApiProduct(res?.data)
+        if (adapted) {
+          setApiProduct(adapted)
+          setSelectedVariant(adapted.variants[0])
+        }
+      })
+      .catch(() => {
+        // Fallback to local store when API offline
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [slug])
 
   if (prevProductId !== product.id) {
     setPrevProductId(product.id)
@@ -56,19 +83,66 @@ export default function ProductDetailPage() {
     .sort((a, b) => (a.category === product.category ? -1 : b.category === product.category ? 1 : 0))
     .slice(0, 4)
 
-  const handleAddToCart = () => {
-    addItem(product, selectedVariant, quantity)
+  const handleAddToCart = async () => {
+    const res = await addItem(product, selectedVariant, quantity)
+    if (res?.ok === false) {
+      showToast(res.message || 'Không thể thêm vào giỏ hàng.', 'error')
+      return
+    }
     showToast(`Đã thêm ${quantity} × "${product.name}" vào giỏ hàng`)
   }
 
-  const handleBuyNow = () => {
-    addItem(product, selectedVariant, quantity)
+  const handleBuyNow = async () => {
+    const res = await addItem(product, selectedVariant, quantity)
+    if (res?.ok === false) {
+      showToast(res.message || 'Không thể thêm vào giỏ hàng.', 'error')
+      return
+    }
     navigate('/checkout')
   }
 
-  const handleReviewSubmit = (e) => {
+  const handleReviewSubmit = async (e) => {
     e.preventDefault()
     if (!reviewAuthor.trim() || !reviewComment.trim()) return
+
+    if (token && !token.startsWith('mock-jwt-')) {
+      try {
+        const res = await productApi.createReview(product.id, {
+          rating: reviewRating,
+          comment: reviewComment.trim(),
+        })
+        const created = res?.data
+        const newReview = {
+          id: created?.id || `rev-${Date.now()}`,
+          author: created?.user?.name || reviewAuthor.trim(),
+          rating: reviewRating,
+          date: new Date().toISOString().slice(0, 10),
+          comment: reviewComment.trim(),
+        }
+        addReview(product.id, newReview)
+        setApiProduct((prev) => {
+          if (!prev) return prev
+          const nextReviews = [newReview, ...(prev.reviews || [])]
+          const nextAvg = Number(
+            (nextReviews.reduce((sum, r) => sum + r.rating, 0) / nextReviews.length).toFixed(1),
+          )
+          return {
+            ...prev,
+            reviews: nextReviews,
+            reviewCount: nextReviews.length,
+            rating: nextAvg,
+          }
+        })
+        setReviewAuthor('')
+        setReviewComment('')
+        setReviewRating(5)
+        showToast('Cảm ơn bạn đã gửi đánh giá sản phẩm!')
+      } catch (err) {
+        showToast(err?.message || 'Không thể gửi đánh giá.', 'error')
+      }
+      return
+    }
+
     addReview(product.id, {
       id: `rev-${Date.now()}`,
       author: reviewAuthor.trim(),

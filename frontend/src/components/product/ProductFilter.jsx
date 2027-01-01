@@ -1,5 +1,5 @@
 import { RotateCcw, Search } from 'lucide-react'
-import { BRANDS, CATEGORIES } from '@/data/mockData'
+import { useMockStore } from '@/store/useMockStore'
 
 const PRICE_RANGES = [
   { id: 'all', label: 'Tất cả mức giá' },
@@ -9,6 +9,8 @@ const PRICE_RANGES = [
 ]
 
 export default function ProductFilter({ filters = {}, onChange, onReset }) {
+  const categories = useMockStore((s) => s.categories)
+  const brands = useMockStore((s) => s.brands)
   const selectedBrands = filters.brands || []
 
   const toggleBrand = (brandId) => {
@@ -57,7 +59,7 @@ export default function ProductFilter({ filters = {}, onChange, onReset }) {
       <fieldset className="space-y-2 border-t border-black/[0.05] pt-5">
         <legend className="text-xs text-neutral-500">Danh mục</legend>
         <div className="space-y-1.5 pt-1">
-          {CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const active = (filters.category || 'all') === cat.slug
             return (
               <button
@@ -81,7 +83,7 @@ export default function ProductFilter({ filters = {}, onChange, onReset }) {
       <fieldset className="space-y-2 border-t border-black/[0.05] pt-5">
         <legend className="text-xs text-neutral-500">Thương hiệu</legend>
         <div className="space-y-2 pt-1">
-          {BRANDS.map((brand) => {
+          {brands.map((brand) => {
             const checked = selectedBrands.includes(brand.id)
             return (
               <label

@@ -11,22 +11,25 @@ import {
   Trash2,
   Truck,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuthStore } from '@/store/useAuthStore'
 import { useCartStore } from '@/store/useCartStore'
 import { useMockStore } from '@/store/useMockStore'
 import { formatCurrency } from '@/utils/format'
 
 const FREE_SHIPPING_THRESHOLD = 5000000
-const SHIPPING_FEE = 150000
+const SHIPPING_FEE = 50000
 
 export default function CartPage() {
+  const token = useAuthStore((s) => s.token)
   const {
     items,
     totalQuantity,
     subtotal,
     promoCode,
     discountRate,
+    syncFromApi,
     updateQuantity,
     removeItem,
     applyPromoCode,
@@ -34,6 +37,12 @@ export default function CartPage() {
     restoreDemoCart,
   } = useCartStore()
   const showToast = useMockStore((s) => s.showToast)
+
+  useEffect(() => {
+    if (token && !token.startsWith('mock-jwt-')) {
+      syncFromApi()
+    }
+  }, [token, syncFromApi])
 
   const [promoInput, setPromoInput] = useState(promoCode || '')
   const [promoFeedback, setPromoFeedback] = useState(null)

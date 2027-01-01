@@ -15,7 +15,10 @@ class UserController extends Controller
     public function index(Request $request): JsonResponse
     {
         $limit = min(max((int) $request->integer('limit', 15), 1), 50);
-        $query = User::query()->latest();
+        $query = User::query()
+            ->withCount('orders')
+            ->withSum(['orders as total_spent' => fn ($q) => $q->where('status', '!=', 'cancelled')], 'total_amount')
+            ->latest();
 
         if ($search = trim((string) $request->query('search', ''))) {
             $query->where(function ($q) use ($search): void {

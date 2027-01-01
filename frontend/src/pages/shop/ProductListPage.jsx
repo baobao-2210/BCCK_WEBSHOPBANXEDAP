@@ -1,10 +1,9 @@
 import { ChevronRight, SlidersHorizontal, X } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Pagination from '@/components/common/Pagination'
 import ProductCard from '@/components/product/ProductCard'
 import ProductFilter from '@/components/product/ProductFilter'
-import { CATEGORIES } from '@/data/mockData'
 import { useMockStore } from '@/store/useMockStore'
 import { getEffectivePrice } from '@/utils/format'
 
@@ -13,6 +12,12 @@ const ITEMS_PER_PAGE = 6
 export default function ProductListPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const products = useMockStore((s) => s.products)
+  const categories = useMockStore((s) => s.categories)
+  const fetchProductsFromApi = useMockStore((s) => s.fetchProductsFromApi)
+
+  useEffect(() => {
+    fetchProductsFromApi()
+  }, [fetchProductsFromApi])
 
   const queryKey = searchParams.toString()
   const [prevQueryKey, setPrevQueryKey] = useState(queryKey)
@@ -98,7 +103,9 @@ export default function ProductListPage() {
     return filteredProducts.slice(start, start + ITEMS_PER_PAGE)
   }, [filteredProducts, filters.page])
 
-  const activeCategoryObj = CATEGORIES.find((c) => c.slug === filters.category) || CATEGORIES[0]
+  const activeCategoryObj =
+    categories.find((c) => c.slug === filters.category) ||
+    categories[0] || { slug: 'all', name: 'Tất cả sản phẩm' }
 
   return (
     <div className="pb-20">

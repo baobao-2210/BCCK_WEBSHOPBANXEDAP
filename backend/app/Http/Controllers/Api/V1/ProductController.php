@@ -19,7 +19,9 @@ class ProductController extends Controller
         $query = Product::query()
             ->where('is_active', true)
             ->whereHas('category', fn ($q) => $q->where('is_active', true))
-            ->with(['category:id,name,slug', 'brand:id,name,slug', 'images', 'variants' => fn ($q) => $q->where('is_active', true)]);
+            ->with(['category:id,name,slug', 'brand:id,name,slug', 'images', 'variants' => fn ($q) => $q->where('is_active', true)])
+            ->withCount(['reviews as reviews_count' => fn ($q) => $q->where('is_visible', true)])
+            ->withAvg(['reviews as reviews_avg_rating' => fn ($q) => $q->where('is_visible', true)], 'rating');
 
         if ($search = trim((string) $request->query('search', ''))) {
             $query->where(function ($q) use ($search): void {
@@ -31,10 +33,14 @@ class ProductController extends Controller
 
         if ($categoryId = $request->query('category_id')) {
             $query->where('category_id', $categoryId);
+        } elseif ($categorySlug = $request->query('category')) {
+            $query->whereHas('category', fn ($cq) => $cq->where('slug', $categorySlug));
         }
 
         if ($brandId = $request->query('brand_id')) {
             $query->where('brand_id', $brandId);
+        } elseif ($brandSlug = $request->query('brand')) {
+            $query->whereHas('brand', fn ($bq) => $bq->where('slug', $brandSlug));
         }
 
         $minPrice = $request->query('min_price');

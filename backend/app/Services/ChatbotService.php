@@ -99,9 +99,15 @@ class ChatbotService
         } elseif (Str::contains($normalized, ['trẻ em', 'bé', 'junior', 'kids'])) {
             $query->whereHas('category', fn ($q) => $q->where('slug', 'xe-dap-tre-em'));
             $matched = true;
+        } elseif (Str::contains($normalized, ['gấp', 'gập', 'folding', 'compact'])) {
+            $query->whereHas('category', fn ($q) => $q->where('slug', 'xe-dap-gap'));
+            $matched = true;
+        } elseif (Str::contains($normalized, ['phụ kiện', 'linh kiện', 'groupset', 'deore', 'shimano'])) {
+            $query->whereHas('category', fn ($q) => $q->where('slug', 'phu-kien-xe-dap'));
+            $matched = true;
         }
 
-        foreach (['giant', 'trek', 'specialized', 'trinx'] as $brand) {
+        foreach (['giant', 'trek', 'specialized', 'trinx', 'cannondale', 'shimano'] as $brand) {
             if (str_contains($normalized, $brand)) {
                 $query->whereHas('brand', fn ($q) => $q->where('slug', $brand));
                 $matched = true;

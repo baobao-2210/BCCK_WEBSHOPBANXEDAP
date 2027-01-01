@@ -19,6 +19,8 @@ class CatalogSeeder extends Seeder
             ['name' => 'Xe đạp đua (Road)', 'slug' => 'xe-dap-dua', 'description' => 'Trọng lượng nhẹ, tối ưu tốc độ trên đường nhựa.'],
             ['name' => 'Xe đạp phố (City)', 'slug' => 'xe-dap-pho', 'description' => 'Thoải mái đi làm, đi học và dạo phố hằng ngày.'],
             ['name' => 'Xe đạp trẻ em', 'slug' => 'xe-dap-tre-em', 'description' => 'An toàn, nhiều kích thước cho bé từ 4 đến 12 tuổi.'],
+            ['name' => 'Xe đạp gấp (Folding)', 'slug' => 'xe-dap-gap', 'description' => 'Gấp gọn trong 15 giây, tiện mang lên tàu điện hoặc cốp ô tô.'],
+            ['name' => 'Phụ kiện & Linh kiện', 'slug' => 'phu-kien-xe-dap', 'description' => 'Bộ truyền động, mũ bảo hiểm, đèn chiếu sáng và phụ kiện chính hãng.'],
         ];
 
         $categoryMap = [];
@@ -31,6 +33,8 @@ class CatalogSeeder extends Seeder
             ['name' => 'Trek', 'slug' => 'trek'],
             ['name' => 'Specialized', 'slug' => 'specialized'],
             ['name' => 'Trinx', 'slug' => 'trinx'],
+            ['name' => 'Cannondale', 'slug' => 'cannondale'],
+            ['name' => 'Shimano', 'slug' => 'shimano'],
         ];
 
         $brandMap = [];
@@ -44,7 +48,7 @@ class CatalogSeeder extends Seeder
                 'category' => 'xe-dap-dia-hinh',
                 'brand' => 'giant',
                 'name' => 'Giant Talon 2 2026',
-                'description' => 'Xe đạp địa hình khung nhôm ALUXX bền nhẹ, phanh đĩa thủy lực an toàn.',
+                'description' => 'Xe đạp địa hình khung nhôm ALUXX bền nhẹ, phanh đĩa thủy lực an toàn cho cung đường đồi núi.',
                 'specifications' => [
                     'frame' => 'ALUXX-Grade Aluminum',
                     'gear' => 'Shimano Alivio 2x9',
@@ -54,7 +58,6 @@ class CatalogSeeder extends Seeder
                 ],
                 'images' => [
                     'https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=1000&q=80',
-                    'https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1000&q=80',
                 ],
                 'variants' => [
                     ['sku' => 'GIANT-TL2-BLK-M', 'color' => 'Đen nhám', 'size' => 'M (27.5in)', 'price' => 13500000, 'sale_price' => 12490000, 'stock' => 15],
@@ -66,7 +69,7 @@ class CatalogSeeder extends Seeder
                 'category' => 'xe-dap-dua',
                 'brand' => 'trek',
                 'name' => 'Trek Domane AL 2 Gen 4',
-                'description' => 'Xe đạp đua đường trường êm ái, phuộc carbon hấp thụ rung chấn tốt.',
+                'description' => 'Xe đạp đua đường trường êm ái, phuộc carbon hấp thụ rung chấn tốt cho hành trình dài.',
                 'specifications' => [
                     'frame' => '100 Series Alpha Aluminum',
                     'gear' => 'Shimano Claris R2000 2x8',
@@ -142,7 +145,6 @@ class CatalogSeeder extends Seeder
                 ],
                 'variants' => [
                     ['sku' => 'GIANT-ESC2-GRY-M', 'color' => 'Xám xi măng', 'size' => 'M (700c)', 'price' => 11900000, 'sale_price' => 10990000, 'stock' => 12],
-                    ['sku' => 'GIANT-ESC2-NVY-S', 'color' => 'Xanh Navy', 'size' => 'S (700c)', 'price' => 11900000, 'sale_price' => null, 'stock' => 9],
                 ],
             ],
             [
@@ -182,8 +184,7 @@ class CatalogSeeder extends Seeder
                     'https://images.unsplash.com/photo-1559348349-86f1f65817fe?auto=format&fit=crop&w=1000&q=80',
                 ],
                 'variants' => [
-                    ['sku' => 'GIANT-XTC20-ORG', 'color' => 'Cam thể thao', 'size' => '20 inch', 'price' => 6900000, 'sale_price' => 6490000, 'stock' => 14],
-                    ['sku' => 'GIANT-XTC20-BLU', 'color' => 'Xanh biển', 'size' => '20 inch', 'price' => 6900000, 'sale_price' => null, 'stock' => 2],
+                    ['sku' => 'GIANT-XTC20-ORG', 'color' => 'Cam thể thao', 'size' => '20 inch', 'price' => 6900000, 'sale_price' => 6490000, 'stock' => 2],
                 ],
             ],
             [
@@ -204,6 +205,46 @@ class CatalogSeeder extends Seeder
                 ],
                 'variants' => [
                     ['sku' => 'TRINX-JR16-PNK', 'color' => 'Hồng Pastel', 'size' => '16 inch', 'price' => 2950000, 'sale_price' => 2690000, 'stock' => 18],
+                ],
+            ],
+            [
+                'slug' => 'cannondale-compact-fold-20',
+                'category' => 'xe-dap-gap',
+                'brand' => 'cannondale',
+                'name' => 'Cannondale Compact Fold 20',
+                'description' => 'Xe đạp gấp đô thị khung nhôm SmartForm C3 siêu bền, chốt gập 2 lớp an toàn, kèm baga sau.',
+                'specifications' => [
+                    'frame' => 'SmartForm C3 Alloy Folding',
+                    'gear' => 'Shimano Sora 9-Speed',
+                    'brake' => 'Tektro Hydraulic Disc',
+                    'wheel_size' => '20 inch',
+                    'weight' => '11.8 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'CAN-FOLD20-SLV', 'color' => 'Bạc ánh kim', 'size' => '20 inch', 'price' => 14200000, 'sale_price' => 13490000, 'stock' => 4],
+                ],
+            ],
+            [
+                'slug' => 'shimano-deore-m5100-11s-groupset',
+                'category' => 'phu-kien-xe-dap',
+                'brand' => 'shimano',
+                'name' => 'Bộ truyền động Shimano Deore M5100 11S',
+                'description' => 'Bộ groupset MTB 1x11 chính hãng Shimano gồm củ đề Shadow RD+, tay đề, líp 11-51T và xích HG601.',
+                'specifications' => [
+                    'frame' => 'Tương thích khung MTB 135/142/148mm',
+                    'gear' => '1x11 Speed (11-51T)',
+                    'brake' => 'Không bao gồm cụm phanh',
+                    'wheel_size' => 'Tương thích 26 / 27.5 / 29 inch',
+                    'weight' => '1.15 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'SHM-M5100-11S', 'color' => 'Đen Anthracite', 'size' => '11-51T', 'price' => 4200000, 'sale_price' => 3690000, 'stock' => 9],
                 ],
             ],
         ];
@@ -247,19 +288,35 @@ class CatalogSeeder extends Seeder
         $faqs = [
             [
                 'question' => 'Chính sách bảo hành xe đạp như thế nào?',
-                'answer' => 'BikeShop bảo hành khung sườn 5 năm và phụ tùng truyền động 12 tháng chính hãng.',
+                'answer' => 'BikeShop bảo hành khung sườn 5 năm và phụ tùng truyền động 12 tháng chính hãng trên toàn quốc.',
             ],
             [
                 'question' => 'Shop hỗ trợ những hình thức thanh toán nào?',
-                'answer' => 'Khách hàng có thể thanh toán trực tuyến qua thẻ quốc tế (Stripe) hoặc thanh toán khi nhận hàng (COD).',
+                'answer' => 'Khách hàng có thể thanh toán trực tuyến an toàn qua thẻ quốc tế (Stripe) hoặc thanh toán khi nhận hàng (COD).',
             ],
             [
                 'question' => 'Phí vận chuyển và thời gian giao hàng là bao lâu?',
-                'answer' => 'Miễn phí vận chuyển cho đơn hàng từ 5.000.000đ trở lên. Giao hàng nội thành 1-2 ngày, toàn quốc 3-5 ngày.',
+                'answer' => 'Miễn phí vận chuyển cho đơn hàng từ 5.000.000đ trở lên (dưới 5 triệu phí đồng giá 50.000đ). Giao nội thành 1–2 ngày, toàn quốc 3–5 ngày.',
             ],
             [
                 'question' => 'Tôi cao 1m70 thì nên chọn xe đạp size nào?',
-                'answer' => 'Với chiều cao 1m68 - 1m78, bạn phù hợp nhất với khung size M (bánh 27.5in/29in cho MTB hoặc 52-54cm cho Road).',
+                'answer' => 'Với chiều cao 1m65 – 1m76, bạn phù hợp nhất với khung size M (bánh 27.5in/29in cho MTB hoặc 52–54cm cho Road).',
+            ],
+            [
+                'question' => 'Chính sách đổi trả sản phẩm ra sao?',
+                'answer' => 'Hỗ trợ đổi mới trong 7 ngày nếu có lỗi kỹ thuật từ nhà sản xuất, sản phẩm còn nguyên tem và chưa qua sử dụng ngoài trời.',
+            ],
+            [
+                'question' => 'Xe giao tới đã được lắp ráp sẵn chưa?',
+                'answer' => 'Đơn nội thành TP.HCM được kỹ thuật viên lắp ráp, căn chỉnh phanh và đề hoàn chỉnh 100%. Đơn tỉnh được lắp sẵn 85% kèm bộ lục giác hướng dẫn.',
+            ],
+            [
+                'question' => 'BikeShop có bảo dưỡng định kỳ miễn phí không?',
+                'answer' => 'Mọi mẫu xe mua tại BikeShop đều được tặng gói bảo dưỡng, căn chỉnh phanh/đề và tra dầu miễn phí trong 12 tháng đầu.',
+            ],
+            [
+                'question' => 'Địa chỉ showroom xem và chạy thử xe ở đâu?',
+                'answer' => 'Showroom chính tọa lạc tại 128 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh, mở cửa từ 08:30 đến 21:00 tất cả các ngày trong tuần.',
             ],
         ];
 

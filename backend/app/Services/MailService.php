@@ -10,31 +10,63 @@ use Throwable;
 
 class MailService
 {
-    public function sendVerificationEmail(User $user, string $token): void
+    public function sendVerificationEmail(User $user, string $otp): bool
     {
-        $frontendUrl = rtrim((string) config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173')), '/');
-        $verifyUrl = "{$frontendUrl}/verify-email?email=" . urlencode($user->email) . "&token={$token}";
+        $frontendUrl = $this->frontendUrl();
+        $verifyUrl = "{$frontendUrl}/verify-email?email=" . urlencode($user->email) . "&token=" . urlencode($otp);
 
-        $body = "Xin chào {$user->name},\n\n"
-            . "Cảm ơn bạn đã đăng ký tài khoản tại BikeShop (VeloZone).\n"
-            . "Vui lòng xác thực email bằng liên kết sau (hoặc nhập mã: {$token}):\n{$verifyUrl}\n\n"
-            . "Trân trọng,\nĐội ngũ BikeShop";
+        $html = $this->wrapEmailHtml(
+            'Xác thực email tài khoản',
+            "Xin chào <strong>" . e($user->name) . "</strong>,",
+            'Cảm ơn bạn đã đăng ký tài khoản tại <strong>BikeShop (VeloZone)</strong>. Vui lòng nhập mã OTP bên dưới (hoặc bấm nút xác thực) để kích hoạt tài khoản của bạn.',
+            $otp,
+            'Mã xác thực có hiệu lực trong 24 giờ.',
+            'Xác thực email ngay',
+            $verifyUrl
+        );
 
-        $this->safeSend($user->email, 'Xác thực tài khoản BikeShop', $body);
+        return $this->safeSendHtml($user->email, "[BikeShop] Mã OTP xác thực email: {$otp}", $html);
     }
 
-    public function sendPasswordResetEmail(User $user, string $token): void
+    public function sendWelcomeSocialEmail(User $user, string $provider): bool
     {
-        $frontendUrl = rtrim((string) config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173')), '/');
-        $resetUrl = "{$frontendUrl}/reset-password?email=" . urlencode($user->email) . "&token={$token}";
+        $providerLabel = ucfirst($provider);
+        $frontendUrl = $this->frontendUrl();
 
-        $body = "Xin chào {$user->name},\n\n"
-            . "Bạn vừa yêu cầu đặt lại mật khẩu tài khoản BikeShop.\n"
-            . "Liên kết đặt lại mật khẩu (hiệu lực 15 phút):\n{$resetUrl}\n\n"
-            . "Mã xác nhận: {$token}\n\n"
-            . "Nếu bạn không thực hiện yêu cầu này, vui lòng bỏ qua email này.";
+        $html = $this->wrapEmailHtml(
+            "Chào mừng gia nhập BikeShop qua {$providerLabel}",
+            "Xin chào <strong>" . e($user->name) . "</strong>,",
+            "Tài khoản của bạn đã được đăng ký thành công thông qua <strong>{$providerLabel}</strong> và đã được xác thực tự động. Bạn có thể mua sắm, lưu giỏ hàng và theo dõi đơn hàng ngay bây giờ.",
+            null,
+            'Nếu bạn không thực hiện đăng ký này, vui lòng liên hệ đội ngũ hỗ trợ BikeShop.',
+            'Khám phá xe đạp ngay',
+            "{$frontendUrl}/products"
+        );
 
-        $this->safeSend($user->email, 'Đặt lại mật khẩu tài khoản BikeShop', $body);
+        return $this->safeSendHtml($user->email, "[BikeShop] Đăng ký thành công bằng {$providerLabel}", $html);
+    }
+
+    public function sendPasswordResetOtpEmail(User $user, string $otp): bool
+    {
+        $frontendUrl = $this->frontendUrl();
+        $resetUrl = "{$frontendUrl}/reset-password?email=" . urlencode($user->email) . "&otp=" . urlencode($otp);
+
+        $html = $this->wrapEmailHtml(
+            'Mã OTP đặt lại mật khẩu',
+            "Xin chào <strong>" . e($user->name) . "</strong>,",
+            'Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản BikeShop của bạn. Hãy nhập mã OTP 6 chữ số dưới đây trên trang <strong>Quên mật khẩu</strong> để tạo mật khẩu mới:',
+            $otp,
+            'Mã OTP có hiệu lực tối đa 15 phút và chỉ sử dụng 1 lần. Không chia sẻ mã này cho bất kỳ ai.',
+            'Đặt lại mật khẩu ngay',
+            $resetUrl
+        );
+
+        return $this->safeSendHtml($user->email, "[BikeShop] Mã OTP đặt lại mật khẩu: {$otp}", $html);
+    }
+
+    public function sendPasswordResetEmail(User $user, string $token): bool
+    {
+        return $this->sendPasswordResetOtpEmail($user, $token);
     }
 
     public function sendOrderConfirmation(Order $order): void
@@ -77,12 +109,81 @@ class MailService
         $this->safeSend($email, "Cập nhật đơn hàng {$order->order_code}", $body);
     }
 
-    private function safeSend(string $to, string $subject, string $body): void
+    private function frontendUrl(): string
+    {
+        return rtrim((string) config('app.frontend_url', env('FRONTEND_URL', 'http://localhost:5173')), '/');
+    }
+
+    private function wrapEmailHtml(
+        string $title,
+        string $greetingHtml,
+        string $introHtml,
+        ?string $otp,
+        string $note,
+        ?string $ctaLabel = null,
+        ?string $ctaUrl = null
+    ): string {
+        $otpBlock = $otp !== null
+            ? '<div style="margin:24px 0;padding:18px 24px;background:#111214;border-radius:12px;text-align:center;">'
+                . '<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9CA3AF;margin-bottom:8px;">MÃ OTP CỦA BẠN</div>'
+                . '<div style="font-family:Consolas,Monaco,monospace;font-size:32px;font-weight:700;letter-spacing:10px;color:#D9F95F;">' . e($otp) . '</div>'
+                . '</div>'
+            : '';
+
+        $ctaBlock = ($ctaLabel && $ctaUrl)
+            ? '<div style="margin:24px 0;text-align:center;">'
+                . '<a href="' . e($ctaUrl) . '" style="display:inline-block;padding:12px 26px;background:#111214;color:#ffffff;text-decoration:none;border-radius:8px;font-size:13px;font-weight:600;">' . e($ctaLabel) . '</a>'
+                . '</div>'
+            : '';
+
+        return '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"></head>'
+            . '<body style="margin:0;padding:24px;background:#F4F6F9;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#111214;">'
+            . '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #E5E7EB;">'
+            . '<div style="background:#111214;padding:20px 28px;color:#ffffff;">'
+            . '<span style="font-weight:700;letter-spacing:1px;font-size:15px;">VELOZONE</span>'
+            . '<span style="margin-left:8px;background:#D9F95F;color:#111214;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">BIKESHOP</span>'
+            . '</div>'
+            . '<div style="padding:28px;">'
+            . '<h1 style="margin:0 0 12px;font-size:20px;color:#111214;">' . e($title) . '</h1>'
+            . '<p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#374151;">' . $greetingHtml . '</p>'
+            . '<p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">' . $introHtml . '</p>'
+            . $otpBlock
+            . $ctaBlock
+            . '<p style="margin:18px 0 0;font-size:12px;line-height:1.6;color:#6B7280;">' . e($note) . '</p>'
+            . '</div>'
+            . '<div style="padding:14px 28px;background:#F9FAFB;border-top:1px solid #F3F4F6;font-size:11px;color:#9CA3AF;">'
+            . '© BikeShop / VeloZone · Email tự động từ hệ thống (Mailtrap SMTP).'
+            . '</div></div></body></html>';
+    }
+
+    private function safeSendHtml(string $to, string $subject, string $html): bool
+    {
+        try {
+            Mail::html($html, function ($message) use ($to, $subject): void {
+                $message->to($to)->subject($subject);
+            });
+
+            return true;
+        } catch (Throwable $e) {
+            // BR-MAIL-02: Lỗi gửi mail không được làm gián đoạn luồng chính
+            Log::warning('Mailtrap HTML send failed', [
+                'to' => $to,
+                'subject' => $subject,
+                'error' => $e->getMessage(),
+            ]);
+
+            return false;
+        }
+    }
+
+    private function safeSend(string $to, string $subject, string $body): bool
     {
         try {
             Mail::raw($body, function ($message) use ($to, $subject): void {
                 $message->to($to)->subject($subject);
             });
+
+            return true;
         } catch (Throwable $e) {
             // BR-MAIL-02: Lỗi gửi mail không được làm gián đoạn luồng chính
             Log::warning('Mailtrap send failed', [
@@ -90,7 +191,8 @@ class MailService
                 'subject' => $subject,
                 'error' => $e->getMessage(),
             ]);
+
+            return false;
         }
     }
 }
-
