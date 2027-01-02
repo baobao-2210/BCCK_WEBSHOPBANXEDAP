@@ -18,6 +18,27 @@ services:
       timeout: 5s
       retries: 10
 
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: webshop_xedap_backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${MYSQL_DATABASE:-webshop_xedap}
+      DB_USERNAME: ${MYSQL_USER:-webshop_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-webshop_secret}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www/html
+
   phpmyadmin:
     image: phpmyadmin:latest
     container_name: webshop_xedap_phpmyadmin

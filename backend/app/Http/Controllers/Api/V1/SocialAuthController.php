@@ -154,11 +154,14 @@ class SocialAuthController extends Controller
 
         $token = $user->createToken("oauth-{$provider}")->plainTextToken;
 
+        $needsSetup = $user->password === null;
+
         if ($request->expectsJson()) {
             return $this->success([
                 'user' => $user,
                 'token' => $token,
                 'is_new_user' => $isNewUser,
+                'needs_setup' => $needsSetup,
                 'provider' => $provider,
             ], $isNewUser ? 'Đăng ký mạng xã hội thành công.' : 'Đăng nhập mạng xã hội thành công.');
         }
@@ -168,6 +171,7 @@ class SocialAuthController extends Controller
             'token' => $token,
             'provider' => $provider,
             'is_new' => $isNewUser ? '1' : '0',
+            'needs_setup' => $needsSetup ? '1' : '0',
         ]);
 
         return redirect()->away("{$frontendUrl}/oauth/callback?{$query}");

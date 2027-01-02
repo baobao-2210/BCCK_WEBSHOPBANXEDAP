@@ -1,8 +1,4 @@
--- =============================================================================
--- CSDL: Website Thương Mại Điện Tử - Shop Bán Xe Đạp (VeloZone / BikeShop)
--- Hệ quản trị: MySQL 8.0+ (utf8mb4_unicode_ci)
--- Khớp 100% với Laravel Migrations trong backend/database/migrations/
--- =============================================================================
+
 
 CREATE DATABASE IF NOT EXISTS `webshop_xedap`
   CHARACTER SET utf8mb4
