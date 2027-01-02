@@ -247,6 +247,206 @@ class CatalogSeeder extends Seeder
                     ['sku' => 'SHM-M5100-11S', 'color' => 'Đen Anthracite', 'size' => '11-51T', 'price' => 4200000, 'sale_price' => 3690000, 'stock' => 9],
                 ],
             ],
+            [
+                'slug' => 'specialized-rockhopper-comp-29',
+                'category' => 'xe-dap-dia-hinh',
+                'brand' => 'specialized',
+                'name' => 'Specialized Rockhopper Comp 29',
+                'description' => 'Xe đạp địa hình bánh 29 inch khung nhôm A1 Premium, phuộc SR SunTour XCM mượt mà.',
+                'specifications' => [
+                    'frame' => 'Specialized A1 Premium Butted Alloy',
+                    'gear' => 'MicroSHIFT Advent 1x9',
+                    'brake' => 'Shimano BR-MT200 Hydraulic Disc',
+                    'wheel_size' => '29 inch',
+                    'weight' => '13.8 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'SPEC-RH-BLK-M', 'color' => 'Đen Satin', 'size' => 'M (29in)', 'price' => 19500000, 'sale_price' => 18200000, 'stock' => 7],
+                ],
+            ],
+            [
+                'slug' => 'cannondale-trail-5-2026',
+                'category' => 'xe-dap-dia-hinh',
+                'brand' => 'cannondale',
+                'name' => 'Cannondale Trail 5 2026',
+                'description' => 'Khung SmartForm C3 Alloy đi dây âm sườn, bộ truyền động Shimano Deore 10 tốc độ bền bỉ.',
+                'specifications' => [
+                    'frame' => 'SmartForm C3 Alloy SAVE',
+                    'gear' => 'Shimano Deore M4100 1x10',
+                    'brake' => 'Tektro M275 Hydraulic Disc',
+                    'wheel_size' => '29 inch',
+                    'weight' => '13.9 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'CAN-TR5-GRY-M', 'color' => 'Xám Graphite', 'size' => 'M (29in)', 'price' => 16800000, 'sale_price' => 15490000, 'stock' => 9],
+                ],
+            ],
+            [
+                'slug' => 'giant-contend-ar-3',
+                'category' => 'xe-dap-dua',
+                'brand' => 'giant',
+                'name' => 'Giant Contend AR 3',
+                'description' => 'Xe đạp đua All-Road linh hoạt đường nhựa lẫn đường sỏi nhẹ, phuộc carbon D-Fuse êm ái.',
+                'specifications' => [
+                    'frame' => 'ALUXX-Grade Aluminum',
+                    'gear' => 'Shimano Sora 2x9',
+                    'brake' => 'Tektro MD-C550 Mechanical Disc',
+                    'wheel_size' => '700x32c',
+                    'weight' => '10.1 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'GIANT-CAR3-BLK-M', 'color' => 'Đen Asphalt', 'size' => 'M (54cm)', 'price' => 23900000, 'sale_price' => 22500000, 'stock' => 5],
+                ],
+            ],
+            [
+                'slug' => 'cannondale-caad-optimo-1',
+                'category' => 'xe-dap-dua',
+                'brand' => 'cannondale',
+                'name' => 'Cannondale CAAD Optimo 1',
+                'description' => 'Xe đạp đua khung nhôm hiệu năng cao trang bị groupset Shimano 105 2x11 sắc bén.',
+                'specifications' => [
+                    'frame' => 'SmartForm C2 Alloy',
+                    'gear' => 'Shimano 105 R7000 2x11',
+                    'brake' => 'Promax RC-476 Dual Pivot',
+                    'wheel_size' => '700x25c',
+                    'weight' => '9.2 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'CAN-OPT1-BLU-52', 'color' => 'Xanh Alpine', 'size' => 'S (52cm)', 'price' => 31500000, 'sale_price' => 29900000, 'stock' => 4],
+                ],
+            ],
+            [
+                'slug' => 'trek-fx-2-disc',
+                'category' => 'xe-dap-pho',
+                'brand' => 'trek',
+                'name' => 'Trek FX 2 Disc',
+                'description' => 'Xe đạp Hybrid đường phố nhẹ nhàng, phanh đĩa thủy lực Tektro an toàn trong mọi thời tiết.',
+                'specifications' => [
+                    'frame' => 'Alpha Gold Aluminum',
+                    'gear' => 'Shimano Altus 2x9',
+                    'brake' => 'Tektro HD-R280 Hydraulic Disc',
+                    'wheel_size' => '700x35c',
+                    'weight' => '11.7 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'TREK-FX2-RED-M', 'color' => 'Đỏ Viper', 'size' => 'M (700c)', 'price' => 14500000, 'sale_price' => 13600000, 'stock' => 11],
+                ],
+            ],
+            [
+                'slug' => 'trinx-flybird-2-0-folding',
+                'category' => 'xe-dap-gap',
+                'brand' => 'trinx',
+                'name' => 'Trinx Flybird 2.0 Folding',
+                'description' => 'Xe đạp gấp gọn bánh 20 inch khung nhôm nhẹ, phù hợp mang đi làm và du lịch cuối tuần.',
+                'specifications' => [
+                    'frame' => 'Trinx Alloy 6061 Folding',
+                    'gear' => 'Shimano Tourney 7-Speed',
+                    'brake' => 'Alloy Mechanical Disc',
+                    'wheel_size' => '20 inch',
+                    'weight' => '12.1 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'TRINX-FB20-WHT', 'color' => 'Trắng ngọc', 'size' => '20 inch', 'price' => 6490000, 'sale_price' => 5990000, 'stock' => 13],
+                ],
+            ],
+            [
+                'slug' => 'specialized-riprock-20-kids',
+                'category' => 'xe-dap-tre-em',
+                'brand' => 'specialized',
+                'name' => 'Specialized Riprock 20',
+                'description' => 'Xe đạp trẻ em lốp bản rộng bám đường tốt, tay phanh vừa tầm tay trẻ từ 6–9 tuổi.',
+                'specifications' => [
+                    'frame' => 'Specialized A1 Premium Aluminum',
+                    'gear' => 'MicroSHIFT 8-Speed',
+                    'brake' => 'Promax Mechanical Disc',
+                    'wheel_size' => '20 inch',
+                    'weight' => '10.6 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1559348349-86f1f65817fe?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'SPEC-RR20-YEL', 'color' => 'Vàng Neon', 'size' => '20 inch', 'price' => 9800000, 'sale_price' => 8990000, 'stock' => 6],
+                ],
+            ],
+            [
+                'slug' => 'giant-control-tower-2-pump',
+                'category' => 'phu-kien-xe-dap',
+                'brand' => 'giant',
+                'name' => 'Bơm đứng Giant Control Tower 2',
+                'description' => 'Bơm sàn có đồng hồ đo áp suất chính xác tới 160 PSI, tương thích cả van Pháp (Presta) và van Mỹ (Schrader).',
+                'specifications' => [
+                    'frame' => 'Thân thép bền bỉ, đế composite',
+                    'gear' => 'Áp suất tối đa 160 PSI',
+                    'brake' => 'Đầu van AutoHead II',
+                    'wheel_size' => 'Phù hợp mọi loại lốp',
+                    'weight' => '1.3 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'GIANT-PUMP-CT2', 'color' => 'Đen', 'size' => 'Standard', 'price' => 790000, 'sale_price' => 690000, 'stock' => 25],
+                ],
+            ],
+            [
+                'slug' => 'specialized-align-ii-mips-helmet',
+                'category' => 'phu-kien-xe-dap',
+                'brand' => 'specialized',
+                'name' => 'Mũ bảo hiểm Specialized Align II MIPS',
+                'description' => 'Mũ bảo hiểm đạt chuẩn 5 sao Virginia Tech tích hợp công nghệ chống xoay MIPS bảo vệ tối đa.',
+                'specifications' => [
+                    'frame' => 'Vỏ Polycarbonate + Lớp MIPS',
+                    'gear' => 'Hệ thống chỉnh kích thước Headset SX',
+                    'brake' => 'Khóa cài nhanh Tri-Fix',
+                    'wheel_size' => 'Chu vi đầu 55–59cm',
+                    'weight' => '0.37 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'SPEC-HLM-BLK-M', 'color' => 'Đen Matte', 'size' => 'M/L (55-59cm)', 'price' => 1450000, 'sale_price' => 1290000, 'stock' => 18],
+                ],
+            ],
+            [
+                'slug' => 'shimano-br-mt200-hydraulic-brake',
+                'category' => 'phu-kien-xe-dap',
+                'brand' => 'shimano',
+                'name' => 'Bộ phanh đĩa dầu Shimano BR-MT200',
+                'description' => 'Bộ phanh đĩa thủy lực trước + sau đã châm sẵn dầu khoáng Shimano, lực bóp nhẹ và ổn định.',
+                'specifications' => [
+                    'frame' => 'Hợp kim nhôm Anodized',
+                    'gear' => 'Dây dầu trước 800mm / sau 1450mm',
+                    'brake' => 'Hydraulic Mineral Oil',
+                    'wheel_size' => 'Tương thích Rotor 160/180mm',
+                    'weight' => '0.62 kg',
+                ],
+                'images' => [
+                    'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=1000&q=80',
+                ],
+                'variants' => [
+                    ['sku' => 'SHM-MT200-SET', 'color' => 'Đen', 'size' => 'Cặp trước + sau', 'price' => 1250000, 'sale_price' => 1090000, 'stock' => 16],
+                ],
+            ],
         ];
 
         foreach ($productsData as $item) {

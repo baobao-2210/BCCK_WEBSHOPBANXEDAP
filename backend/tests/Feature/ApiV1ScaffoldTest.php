@@ -43,11 +43,11 @@ class ApiV1ScaffoldTest extends TestCase
         $this->getJson('/api/v1/products')
             ->assertOk()
             ->assertJsonPath('success', true)
-            ->assertJsonPath('meta.total', 10);
+            ->assertJsonPath('meta.total', 20);
 
         $this->getJson('/api/v1/products?category=xe-dap-dia-hinh')
             ->assertOk()
-            ->assertJsonPath('meta.total', 2);
+            ->assertJsonPath('meta.total', 4);
 
         $this->getJson('/api/v1/products/giant-talon-2-2026')
             ->assertOk()

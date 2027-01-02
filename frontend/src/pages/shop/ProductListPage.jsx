@@ -131,7 +131,7 @@ export default function ProductListPage() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => {
+              {categories.map((cat) => {
                 const active = filters.category === cat.slug
                 return (
                   <button
